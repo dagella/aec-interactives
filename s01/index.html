@@ -1,0 +1,2825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="sonnet">
+  <title>Judged by Results - Only the Just Are Free</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Palette - strictly limited to the eight specified colors */
+      --background: #F5EFE0;
+      --surface-container-low: #F8F3E7;
+      --on-surface: #1F1A17;
+      --primary: #6B1424;
+      --term-accent: #0D666C;
+      --positive: #264938;
+      --outline: #A8843F;
+      --outline-variant: #D8C7A3;
+
+      /* Derived tints from the eight palette colors */
+      --hl-gold: color-mix(in srgb, #A8843F 26%, transparent);
+      --hl-teal: color-mix(in srgb, #0D666C 19%, transparent);
+      --hl-green: color-mix(in srgb, #264938 19%, transparent);
+      --hl-burgundy: color-mix(in srgb, #6B1424 16%, transparent);
+      --paper-vignette: inset 0 0 80px color-mix(in srgb, #A8843F 14%, transparent);
+      --popover-shadow: 0 8px 24px color-mix(in srgb, #1F1A17 14%, transparent);
+
+      /* Fonts */
+      --font-headline: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Crimson Pro', Georgia, serif;
+      --font-label: 'Cormorant Garamond', Georgia, serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+
+      /* Heading scale - strictly one size per level */
+      --h1-size: 2.6rem;
+      --h2-size: 1.9rem;
+      --h3-size: 1.3rem;
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --label-size: 1rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+
+      /* Rules */
+      --gilt-rule: 1px solid var(--outline);
+      --hairline-rule: 1px solid var(--outline-variant);
+      --gilt-frame-inset: 5px;
+      --focus-ring: 2px solid var(--primary);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      box-shadow: var(--paper-vignette);
+      min-height: 100vh;
+    }
+
+    :focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+    }
+
+    /* Layout shell */
+    .site-wrap {
+      max-width: 78rem;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-lg) var(--space-2xl);
+    }
+
+    header.masthead-wrap {
+      position: static !important;
+      max-width: 56rem;
+      margin: 0 auto var(--space-xl);
+      text-align: center;
+    }
+
+    .masthead {
+      background-color: var(--surface-container-low);
+      border: var(--gilt-rule);
+      outline: var(--gilt-rule);
+      outline-offset: calc(-1 * var(--gilt-frame-inset));
+      padding: var(--space-lg) var(--space-lg) var(--space-xl);
+    }
+
+    .masthead-series {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .masthead-unit {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+    }
+
+    h1 {
+      font-family: var(--font-headline);
+      font-size: var(--h1-size);
+      font-weight: 500;
+      font-style: italic;
+      line-height: 1.08;
+      letter-spacing: -0.005em;
+      color: var(--primary);
+      margin: 0;
+    }
+
+    h2 {
+      font-family: var(--font-headline);
+      font-size: var(--h2-size);
+      font-weight: 600;
+      font-style: italic;
+      line-height: 1.18;
+      color: var(--primary);
+      margin: var(--space-2xl) 0 var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline-rule);
+      text-align: center;
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-size: var(--h3-size);
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--primary);
+      margin: var(--space-xl) 0 var(--space-sm);
+    }
+
+    .reading-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 18.5rem;
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .reading-grid * {
+      min-width: 0;
+    }
+
+    .reading-column {
+      max-width: 54rem;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* Prose blocks stay at ~70ch while figures may break wider */
+    .prose-measure {
+      max-width: 70ch;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    p {
+      margin: 0 0 var(--space-md);
+      font-variant-numeric: oldstyle-nums;
+    }
+
+    .drop-cap::first-letter {
+      float: left;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 3.4em;
+      line-height: 0.84;
+      padding: 0.06em 0.09em 0 0;
+      color: var(--primary);
+    }
+
+    ul.reading-list, ol.reading-list {
+      margin: 0 0 var(--space-lg);
+      padding-left: var(--space-lg);
+    }
+
+    ul.reading-list li, ol.reading-list li {
+      margin-bottom: var(--space-md);
+    }
+
+    .para-audio {
+      display: none;
+    }
+
+    /* Key term inline chips */
+    .term-chip {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      margin: 0;
+      font: inherit;
+      font-weight: inherit;
+      color: inherit;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .term-chip:hover {
+      background-color: var(--hl-teal);
+    }
+
+    .term-chip[aria-expanded="true"] {
+      background-color: var(--hl-teal);
+    }
+
+    /* Highlights */
+    mark.hl-mark {
+      color: inherit;
+      padding: 0.04em 0;
+      border-radius: 0;
+    }
+
+    mark.hl-mark[data-color="gold"] { background-color: var(--hl-gold); }
+    mark.hl-mark[data-color="teal"] { background-color: var(--hl-teal); }
+    mark.hl-mark[data-color="green"] { background-color: var(--hl-green); }
+    mark.hl-mark[data-color="burgundy"] { background-color: var(--hl-burgundy); }
+
+    /* Callouts & Source Spotlights */
+    .callout-box {
+      background-color: var(--surface-container-low);
+      border-top: var(--gilt-rule);
+      border-bottom: var(--gilt-rule);
+      border-left: 3px solid var(--outline);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-lg) auto;
+      max-width: 70ch;
+    }
+
+    .callout-box.primary-quote {
+      border-left: 3px solid var(--positive);
+    }
+
+    .callout-title {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .callout-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .quote-text {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.15em;
+      color: var(--positive);
+    }
+
+    .source-line {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--on-surface);
+      margin-top: var(--space-sm);
+      padding-top: var(--space-xs);
+      border-top: var(--hairline-rule);
+    }
+
+    /* Portrait slots */
+    figure.portrait {
+      margin: 0 0 var(--space-md);
+      width: 10.5rem;
+      background-color: var(--surface-container-low);
+      border: var(--hairline-rule);
+      padding: var(--space-sm);
+      text-align: center;
+    }
+
+    figure.portrait-right {
+      float: right;
+      margin-left: var(--space-lg);
+      clear: right;
+    }
+
+    figure.portrait-left {
+      float: left;
+      margin-right: var(--space-lg);
+      clear: left;
+    }
+
+    .portrait-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background-color: var(--background);
+      border: var(--gilt-rule);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .portrait-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      width: 100%;
+      height: 100%;
+      padding: var(--space-sm);
+      color: var(--primary);
+    }
+
+    .portrait-frame.is-missing img {
+      display: none;
+    }
+
+    .portrait-frame.is-missing .portrait-fallback {
+      display: flex;
+    }
+
+    .portrait-monogram {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.75rem;
+      font-weight: 600;
+      color: var(--primary);
+      line-height: 1;
+    }
+
+    figure.portrait figcaption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin-top: var(--space-xs);
+    }
+
+    .clearfix::after {
+      content: "";
+      display: table;
+      clear: both;
+    }
+
+    /* Predict-then-reveal & Figures */
+    .predict-box {
+      background-color: var(--surface-container-low);
+      border: var(--hairline-rule);
+      border-left: 3px solid var(--term-accent);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-xl) auto var(--space-md);
+      max-width: 70ch;
+    }
+
+    .predict-kicker {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--term-accent);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .predict-question {
+      margin: 0 0 var(--space-sm);
+      font-weight: 500;
+    }
+
+    .predict-answer {
+      margin: var(--space-sm) 0 0;
+      padding-top: var(--space-sm);
+      border-top: var(--hairline-rule);
+      color: var(--positive);
+    }
+
+    .figure-card {
+      background-color: var(--surface-container-low);
+      border-top: var(--gilt-rule);
+      border-bottom: var(--gilt-rule);
+      border-left: var(--hairline-rule);
+      border-right: var(--hairline-rule);
+      padding: var(--space-lg);
+      margin: 0 0 var(--space-xl);
+      width: 100%;
+    }
+
+    .figure-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--hairline-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .figure-header h3 {
+      margin: 0;
+    }
+
+    .figure-tag {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--term-accent);
+    }
+
+    .formula-band {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background-color: var(--background);
+      border: var(--hairline-rule);
+      margin-bottom: var(--space-md);
+    }
+
+    .formula-item {
+      font-size: 0.95rem;
+    }
+
+    .formula-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--primary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    .formula-math {
+      font-family: var(--font-body);
+    }
+
+    .mono-num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .slider-group {
+      flex: 1 1 16rem;
+    }
+
+    .slider-group label {
+      display: block;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .slider-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--primary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    .speed-readout {
+      font-family: var(--font-mono);
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--primary);
+      min-width: 5.5rem;
+      text-align: right;
+    }
+
+    .preset-group {
+      display: flex;
+      gap: var(--space-sm);
+    }
+
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+      gap: var(--space-md);
+      border-top: var(--hairline-rule);
+      border-bottom: var(--hairline-rule);
+      padding: var(--space-md) 0;
+      margin-bottom: var(--space-md);
+    }
+
+    .metric-cell {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .metric-name {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--on-surface);
+    }
+
+    .metric-val {
+      font-family: var(--font-mono);
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .metric-val.is-teal { color: var(--term-accent); }
+    .metric-val.is-green { color: var(--positive); }
+
+    .svg-stage {
+      width: 100%;
+      overflow: hidden;
+      background-color: var(--background);
+      border: var(--hairline-rule);
+      padding: var(--space-sm);
+    }
+
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .figure-caption {
+      font-size: 0.95rem;
+      font-style: italic;
+      margin: var(--space-md) 0 0;
+    }
+
+    /* Figure 2 schematic controls */
+    .mode-switch {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      background-color: transparent;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      padding: 0.45rem 0.9rem;
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover {
+      background-color: var(--primary);
+      color: var(--background);
+    }
+
+    .btn.btn-primary,
+    .btn[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--background);
+    }
+
+    .btn-compact {
+      min-height: 36px;
+      padding: 0.3rem 0.7rem;
+    }
+
+    /* Checks */
+    .check-card {
+      background-color: var(--surface-container-low);
+      border: var(--gilt-rule);
+      padding: var(--space-lg);
+      margin: var(--space-xl) auto;
+      max-width: 70ch;
+    }
+
+    .check-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .check-card h3 {
+      margin-top: 0;
+    }
+
+    .check-options {
+      display: grid;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+
+    .check-option {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      background-color: var(--background);
+      color: var(--on-surface);
+      border: var(--hairline-rule);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      font-size: 1rem;
+      line-height: 1.45;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .check-option:hover {
+      border-color: var(--outline);
+      background-color: var(--surface-container-low);
+    }
+
+    .check-option.is-correct {
+      border-color: var(--positive);
+      border-left: 4px solid var(--positive);
+      background-color: var(--hl-green);
+    }
+
+    .check-option.is-incorrect {
+      border-color: var(--primary);
+      border-left: 4px solid var(--primary);
+      background-color: var(--hl-burgundy);
+    }
+
+    .check-feedback {
+      margin: var(--space-sm) 0 0;
+      padding: var(--space-sm) var(--space-md);
+      border-left: 3px solid var(--outline);
+      background-color: var(--background);
+      font-size: 0.98rem;
+    }
+
+    .check-feedback.is-correct {
+      border-left-color: var(--positive);
+      color: var(--positive);
+    }
+
+    .check-feedback.is-incorrect {
+      border-left-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Reference Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin: var(--space-lg) 0;
+      border-top: var(--gilt-rule);
+      border-bottom: var(--gilt-rule);
+    }
+
+    table.pillars-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.98rem;
+      text-align: left;
+    }
+
+    table.pillars-table th {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--primary);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--gilt-rule);
+      background-color: var(--surface-container-low);
+    }
+
+    table.pillars-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline-rule);
+      vertical-align: top;
+    }
+
+    table.pillars-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    /* Sticky Side Rail (desktop) / Bottom Sheet (phones) */
+    .side-rail {
+      position: sticky;
+      top: var(--space-lg);
+      align-self: start;
+      background-color: var(--surface-container-low);
+      border: var(--gilt-rule);
+      padding: var(--space-md);
+      max-height: calc(100vh - 2 * var(--space-lg));
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .rail-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: var(--hairline-rule);
+      padding-bottom: var(--space-xs);
+    }
+
+    .rail-title {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: 0;
+    }
+
+    .progress-pct {
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 4px;
+      background-color: var(--outline-variant);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      transition: width var(--dur-micro) var(--ease-out);
+    }
+
+    .active-section-name {
+      font-size: 0.92rem;
+      font-style: italic;
+      color: var(--on-surface);
+      margin: 0;
+      line-height: 1.35;
+    }
+
+    .counts-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-sm);
+      border-top: var(--hairline-rule);
+      border-bottom: var(--hairline-rule);
+      padding: var(--space-sm) 0;
+    }
+
+    .count-box {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .count-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--on-surface);
+    }
+
+    .count-num {
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .rail-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .rail-actions .btn {
+      flex: 1 1 auto;
+    }
+
+    .notepad-panel {
+      border-top: var(--hairline-rule);
+      padding-top: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .notepad-panel[hidden] {
+      display: none;
+    }
+
+    .notepad-panel h3 {
+      margin: 0;
+    }
+
+    .notepad-empty {
+      font-size: 0.92rem;
+      font-style: italic;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .notepad-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .note-item {
+      background-color: var(--background);
+      border: var(--hairline-rule);
+      border-left: 4px solid var(--outline);
+      padding: var(--space-sm);
+      font-size: 0.9rem;
+    }
+
+    .note-item[data-color="gold"] { border-left-color: var(--outline); }
+    .note-item[data-color="teal"] { border-left-color: var(--term-accent); }
+    .note-item[data-color="green"] { border-left-color: var(--positive); }
+    .note-item[data-color="burgundy"] { border-left-color: var(--primary); }
+
+    .note-item-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-xs);
+    }
+
+    .note-color-tag {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .note-quote {
+      margin: 0 0 var(--space-xs);
+      font-style: italic;
+      line-height: 1.4;
+    }
+
+    .note-body {
+      margin: 0 0 var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      background-color: var(--surface-container-low);
+      border-left: 2px solid var(--outline-variant);
+      line-height: 1.4;
+    }
+
+    .note-item-actions {
+      display: flex;
+      gap: var(--space-xs);
+    }
+
+    .note-edit-area {
+      width: 100%;
+      min-height: 4.5rem;
+      padding: var(--space-xs);
+      border: var(--gilt-rule);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.9rem;
+      margin-bottom: var(--space-xs);
+      resize: vertical;
+    }
+
+    .rail-status {
+      font-size: 0.85rem;
+      color: var(--positive);
+      min-height: 1.2em;
+      margin: 0;
+    }
+
+    /* Key Term Popover */
+    .term-popover {
+      position: fixed;
+      z-index: 60;
+      width: min(21rem, calc(100vw - 24px));
+      background-color: var(--surface-container-low);
+      border: var(--gilt-rule);
+      box-shadow: var(--popover-shadow);
+      padding: var(--space-md);
+      color: var(--on-surface);
+    }
+
+    .term-popover[hidden] {
+      display: none;
+    }
+
+    .term-popover-head {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--hairline-rule);
+      padding-bottom: var(--space-xs);
+      margin-bottom: var(--space-xs);
+    }
+
+    .term-popover-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.2rem;
+      color: var(--term-accent);
+      margin: 0;
+    }
+
+    .term-popover-close {
+      appearance: none;
+      background: transparent;
+      border: var(--hairline-rule);
+      color: var(--on-surface);
+      min-width: 32px;
+      min-height: 32px;
+      font-size: 1rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .term-popover-close:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .term-popover-def {
+      margin: 0;
+      font-size: 0.98rem;
+      line-height: 1.5;
+    }
+
+    /* Selection Floating Toolbar */
+    .selection-toolbar {
+      position: fixed;
+      z-index: 55;
+      background-color: var(--surface-container-low);
+      border: var(--gilt-rule);
+      box-shadow: var(--popover-shadow);
+      padding: var(--space-xs) var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      max-width: min(20rem, calc(100vw - 24px));
+    }
+
+    .selection-toolbar[hidden] {
+      display: none;
+    }
+
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .swatch-btn {
+      appearance: none;
+      width: 32px;
+      height: 32px;
+      border: 1px solid var(--on-surface);
+      cursor: pointer;
+      position: relative;
+    }
+
+    .swatch-btn[data-color="gold"] { background-color: var(--outline); }
+    .swatch-btn[data-color="teal"] { background-color: var(--term-accent); }
+    .swatch-btn[data-color="green"] { background-color: var(--positive); }
+    .swatch-btn[data-color="burgundy"] { background-color: var(--primary); }
+
+    .toolbar-note-box {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      border-top: var(--hairline-rule);
+      padding-top: var(--space-xs);
+    }
+
+    .toolbar-note-box[hidden] {
+      display: none;
+    }
+
+    .toolbar-note-box label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .toolbar-note-box textarea {
+      width: 100%;
+      min-height: 4rem;
+      padding: var(--space-xs);
+      border: var(--gilt-rule);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-size: 0.92rem;
+    }
+
+    /* Footer */
+    footer.site-footer {
+      max-width: 70ch;
+      margin: var(--space-2xl) auto 0;
+      padding-top: var(--space-md);
+      border-top: var(--gilt-rule);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--on-surface);
+    }
+
+    /* Mobile bottom sheet */
+    @media (max-width: 859px) {
+      .site-wrap {
+        padding: var(--space-md) var(--space-md) 7.5rem;
+      }
+
+      .reading-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .side-rail {
+        position: fixed;
+        top: auto;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 50;
+        max-height: 62vh;
+        border-left: 0;
+        border-right: 0;
+        border-bottom: 0;
+        padding: var(--space-sm) var(--space-md);
+        gap: var(--space-sm);
+      }
+
+      .active-section-name {
+        display: none;
+      }
+
+      .counts-row {
+        display: flex;
+        align-items: center;
+        gap: var(--space-md);
+        padding: var(--space-xs) 0;
+      }
+
+      .count-box {
+        flex-direction: row;
+        align-items: baseline;
+        gap: var(--space-xs);
+      }
+
+      .count-num {
+        font-size: 1rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      figure.portrait,
+      figure.portrait-right,
+      figure.portrait-left {
+        float: none;
+        margin: 0 auto var(--space-md);
+      }
+    }
+
+    @media print {
+      body {
+        background: transparent;
+        box-shadow: none;
+      }
+
+      .side-rail,
+      .term-popover,
+      .selection-toolbar,
+      .predict-box,
+      .check-card,
+      .controls-row,
+      .mode-switch,
+      .para-audio {
+        display: none !important;
+      }
+
+      .reading-grid {
+        display: block;
+      }
+
+      .site-wrap {
+        padding: 0;
+      }
+
+      .term-chip {
+        color: inherit;
+        border-bottom: none;
+      }
+
+      .figure-card,
+      .callout-box {
+        break-inside: avoid;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    .tracker-list { border-top: var(--hairline-rule); padding-top: var(--space-sm); display: flex; flex-direction: column; gap: var(--space-xs); }
+    .tracker-row { display: flex; justify-content: space-between; font-size: 0.95rem; }
+    .share-bars { display: flex; flex-direction: column; gap: var(--space-sm); margin: var(--space-md) 0; }
+    .share-row { display: grid; grid-template-columns: 5rem 1fr; align-items: center; gap: var(--space-sm); }
+    .share-name { font-family: var(--font-label); font-size: var(--label-size); text-transform: uppercase; letter-spacing: 0.08em; }
+    .share-track { background: var(--outline-variant); height: 14px; }
+    .share-fill { height: 100%; background: var(--primary); width: 0%; transition: width var(--dur-micro) var(--ease-out); }
+    .share-fill.is-teal { background: var(--term-accent); }
+    .share-note { font-style: italic; min-height: 2.6em; margin: 0; }
+    .bookshelf-list { list-style: none; padding: 0; margin: 0; }
+    .bookshelf-list li { border-bottom: var(--hairline-rule); padding: var(--space-sm) 0; }
+    .bookshelf-link { color: var(--term-accent); text-decoration: none; }
+    .bookshelf-link:hover { text-decoration: underline; }
+    .assess-item { margin: var(--space-lg) 0; }
+    .assess-legend { font-weight: 600; padding: 0 var(--space-xs); }
+    .assess-opt { display: flex; gap: var(--space-xs); align-items: flex-start; padding: var(--space-xs) 0; cursor: pointer; }
+    .assess-letter { font-family: var(--font-mono); }
+    .assess-text { width: 100%; font: inherit; padding: var(--space-sm); border: var(--hairline-rule); background: var(--background); }
+    .assess-count { font-family: var(--font-mono); font-size: 0.85rem; margin: var(--space-xs) 0 0; }
+    .assess-identity { display: flex; flex-wrap: wrap; gap: var(--space-md); margin: var(--space-lg) 0; }
+    .assess-field { display: flex; flex-direction: column; gap: var(--space-xs); font-family: var(--font-label); text-transform: uppercase; letter-spacing: 0.08em; font-size: var(--label-size); }
+    .assess-field input { font: inherit; padding: var(--space-xs) var(--space-sm); border: var(--gilt-rule); background: var(--background); min-width: 14rem; text-transform: none; letter-spacing: 0; }
+    .assess-submit-row { display: flex; align-items: center; gap: var(--space-md); }
+    .assess-submit-row .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .assess-result { margin-top: var(--space-md); font-size: 1.15rem; color: var(--positive); }
+  </style>
+</head>
+<body>
+  <div class="site-wrap">
+    <header class="masthead-wrap">
+      <div class="masthead">
+        <p class="masthead-series">ONLY THE JUST ARE FREE</p>
+        <p class="masthead-unit">Applied Ethics &middot; Unit 3 &middot; Chapter 5</p>
+        <h1>Judged by Results</h1>
+      </div>
+    </header>
+
+    <div class="reading-grid">
+      <main id="reading-content" class="reading-column">
+        <section data-section-title="Section I. Judged by Results">
+          <div class="prose-measure">
+            <p class="drop-cap" data-block-id="b-0">Drive through any area where there’s a school and you’ll usually see the same type of sign. <em>School zone -  reduce speed</em>. This one says 25. A few hundred yards back, on the stretch of road leading up to the school, the sign said 45. Nobody thinks twice about why it would change.</p>
+            <audio class="para-audio" data-para="b-0" preload="none"></audio>
+
+            <p data-block-id="b-1">If an alien visitor were to ask why the number suddenly dropped, they’d get a quick answer. <em>Kids, obviously</em>. Kids dart out from between parked cars. They chase balls, miss curbs, forget to look both ways. A pedestrian that gets hit at forty miles an hour is way more likely to die than one that’s struck at twenty. So naturally, the speed limit comes down in the places where the children are. We’re just changing what we do in proportion to what’s at stake.</p>
+            <audio class="para-audio" data-para="b-1" preload="none"></audio>
+
+            <p data-block-id="b-2">Nobody actually thinks that driving forty is somehow wicked in itself. It’s not an evil speed. It’s still the same car, the same driver, and the same foot on the same pedal that was perfectly legal a quarter mile back. Because if you really think about it, it’s not the act of traveling at a certain speed that was changed. The intrinsic nature of going forty miles per hour didn’t suddenly transform into something bad. What changed here is the spectrum of possible outcomes - what the act is likely to do, and to whom it’s likely to happen. A road sign is just the physical messenger for a traffic law - a rule. But any real rule is grounded in a reason, good or bad. And that reason is often a sort of forecast of what we fear.</p>
+            <audio class="para-audio" data-para="b-2" preload="none"></audio>
+
+            <p data-block-id="b-3">We reason this way all day long. We buckle up because of what happens in a crash. We finish the antibiotics we’ve been prescribed because of what happens if we don’t. Smoke detectors go in bedrooms, salt goes on icy steps, and a fence goes up around the pool. If you were to ask why any of these rules is supposed to be a good one, people will tell you to just picture the alternative. Nobody needed an abstract lecture on cosmic duty to revise that speed limit; a neighborhood simply watched what the standing rule produced for children stepping off the curb, and the evidence did the talking.</p>
+            <audio class="para-audio" data-para="b-3" preload="none"></audio>
+          </div>
+
+          <div class="predict-box" id="predict-fig-1">
+            <p class="predict-kicker">Predict</p>
+            <p class="predict-question">At 45 mph rather than 25 mph, is total stopping distance (reaction plus braking) under 120 feet or nearly 200 feet?</p>
+            <button type="button" class="btn btn-compact" id="btn-reveal-1" aria-expanded="false" onclick="toggleReveal('predict-ans-1', 'btn-reveal-1')">Reveal</button>
+            <p class="predict-answer" id="predict-ans-1" hidden>At 45 mph, total stopping distance reaches 195.8 feet (99.0 ft reaction plus 96.8 ft braking), compared with 84.9 feet at 25 mph.</p>
+          </div>
+
+          <figure class="figure-card" aria-labelledby="fig-1-title">
+            <div class="figure-header">
+              <h3 id="fig-1-title">Figure 1: School-Zone Stopping Distance</h3>
+              
+            </div>
+
+            <div class="formula-band">
+              <div class="formula-item">
+                <span class="formula-label">Reaction Distance</span>
+                <span class="formula-math">Reaction distance = speed in ft/s &times; <span class="mono-num">1.5 s</span></span>
+              </div>
+              <div class="formula-item">
+                <span class="formula-label">Braking Distance</span>
+                <span class="formula-math">Braking distance = (speed in ft/s)<span class="mono-num">&sup2; / (2 &times; 22.5)</span></span>
+              </div>
+            </div>
+
+            <div class="controls-row">
+              <div class="slider-group">
+                <label for="speed-slider">Vehicle Speed (15 to 50 mph)</label>
+                <div class="slider-wrap">
+                  <input type="range" id="speed-slider" min="15" max="50" step="1" value="25" oninput="updateStoppingFigure(this.value)">
+                  <span class="speed-readout" id="speed-mph-out">25 mph</span>
+                </div>
+              </div>
+              <div class="preset-group">
+                <button type="button" class="btn btn-compact" id="preset-25" onclick="setSpeedPreset(25)">25 mph</button>
+                <button type="button" class="btn btn-compact" id="preset-45" onclick="setSpeedPreset(45)">45 mph</button>
+              </div>
+            </div>
+
+            <div class="metrics-strip">
+              <div class="metric-cell">
+                <span class="metric-name">Speed (ft/s)</span>
+                <span class="metric-val" id="out-fps">36.7 ft/s</span>
+              </div>
+              <div class="metric-cell">
+                <span class="metric-name">Reaction Distance</span>
+                <span class="metric-val is-teal" id="out-reaction">55.0 ft</span>
+              </div>
+              <div class="metric-cell">
+                <span class="metric-name">Braking Distance</span>
+                <span class="metric-val" id="out-braking">29.9 ft</span>
+              </div>
+              <div class="metric-cell">
+                <span class="metric-name">Total Stopping</span>
+                <span class="metric-val is-green" id="out-total">84.9 ft</span>
+              </div>
+            </div>
+
+            <div class="svg-stage">
+              <svg id="stopping-svg" viewBox="0 0 760 220" role="img" aria-label="Diagram of a road with a school-zone crosswalk showing reaction distance, braking distance, and total stopping point from 0 to 240 feet.">
+                <!-- Curb and road surface -->
+                <rect x="30" y="48" width="700" height="96" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="1.5"></rect>
+                <!-- Dashed center lane divider -->
+                <line x1="30" y1="96" x2="730" y2="96" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="14 10"></line>
+                <!-- Crosswalk (110 ft to 124 ft on 0-240 ft scale: x = 50 + ft * 2.75) -->
+                <g id="crosswalk-group">
+                  <rect x="352.5" y="52" width="38.5" height="10" fill="var(--on-surface)"></rect>
+                  <rect x="352.5" y="68" width="38.5" height="10" fill="var(--on-surface)"></rect>
+                  <rect x="352.5" y="84" width="38.5" height="10" fill="var(--on-surface)"></rect>
+                  <rect x="352.5" y="100" width="38.5" height="10" fill="var(--on-surface)"></rect>
+                  <rect x="352.5" y="116" width="38.5" height="10" fill="var(--on-surface)"></rect>
+                  <rect x="352.5" y="132" width="38.5" height="10" fill="var(--on-surface)"></rect>
+                </g>
+                <text x="371.75" y="38" text-anchor="middle" fill="var(--primary)" font-family="Cormorant Garamond, serif" font-size="13" font-weight="600">CROSSWALK</text>
+
+                <!-- Reaction bar -->
+                <rect id="svg-reaction-bar" x="50" y="72" width="151.25" height="18" fill="var(--term-accent)"></rect>
+                <!-- Braking bar -->
+                <rect id="svg-braking-bar" x="201.25" y="72" width="82.2" height="18" fill="var(--primary)"></rect>
+
+                <!-- Car marker at brake start (x=50) and stop point -->
+                <rect x="36" y="104" width="24" height="12" fill="var(--on-surface)"></rect>
+                <text x="48" y="133" text-anchor="middle" fill="var(--on-surface)" font-family="IBM Plex Mono, monospace" font-size="11">0 ft</text>
+
+                <!-- Stop marker line -->
+                <line id="svg-stop-line" x1="283.45" y1="54" x2="283.45" y2="144" stroke="var(--positive)" stroke-width="2.5"></line>
+                <rect id="svg-stop-car" x="271.45" y="104" width="24" height="12" fill="var(--positive)"></rect>
+                <text id="svg-stop-label" x="283.45" y="164" text-anchor="middle" fill="var(--positive)" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600">84.9 ft</text>
+
+                <!-- Distance scale -->
+                <line x1="50" y1="184" x2="710" y2="184" stroke="var(--on-surface)" stroke-width="1"></line>
+                <line x1="50" y1="180" x2="50" y2="188" stroke="var(--on-surface)" stroke-width="1"></line>
+                <line x1="187.5" y1="180" x2="187.5" y2="188" stroke="var(--on-surface)" stroke-width="1"></line>
+                <line x1="325" y1="180" x2="325" y2="188" stroke="var(--on-surface)" stroke-width="1"></line>
+                <line x1="462.5" y1="180" x2="462.5" y2="188" stroke="var(--on-surface)" stroke-width="1"></line>
+                <line x1="600" y1="180" x2="600" y2="188" stroke="var(--on-surface)" stroke-width="1"></line>
+                <line x1="710" y1="180" x2="710" y2="188" stroke="var(--on-surface)" stroke-width="1"></line>
+
+                <text x="50" y="203" text-anchor="middle" fill="var(--on-surface)" font-family="IBM Plex Mono, monospace" font-size="11">0</text>
+                <text x="187.5" y="203" text-anchor="middle" fill="var(--on-surface)" font-family="IBM Plex Mono, monospace" font-size="11">50</text>
+                <text x="325" y="203" text-anchor="middle" fill="var(--on-surface)" font-family="IBM Plex Mono, monospace" font-size="11">100</text>
+                <text x="462.5" y="203" text-anchor="middle" fill="var(--on-surface)" font-family="IBM Plex Mono, monospace" font-size="11">150</text>
+                <text x="600" y="203" text-anchor="middle" fill="var(--on-surface)" font-family="IBM Plex Mono, monospace" font-size="11">200</text>
+                <text x="710" y="203" text-anchor="middle" fill="var(--on-surface)" font-family="IBM Plex Mono, monospace" font-size="11">240 ft</text>
+
+                <!-- Inline Legend -->
+                <rect x="50" y="16" width="12" height="10" fill="var(--term-accent)"></rect>
+                <text x="68" y="25" fill="var(--term-accent)" font-family="Cormorant Garamond, serif" font-size="13" font-weight="600">Reaction</text>
+                <rect x="135" y="16" width="12" height="10" fill="var(--primary)"></rect>
+                <text x="153" y="25" fill="var(--primary)" font-family="Cormorant Garamond, serif" font-size="13" font-weight="600">Braking</text>
+              </svg>
+            </div>
+
+            
+          </figure>
+        </section>
+
+        <section data-section-title="Two Readings of One Pattern">
+          <div class="prose-measure">
+            <h2>Two Readings of One Pattern</h2>
+
+            <p data-block-id="b-4">A follower of Kant could grant you every word of that explanation. Speed limits are policy, they’ll say, and a policy ought to answer to its consequences. Nobody thinks that the number 25 is deeply written into any kind of universal moral law. What the Kantian denies is that the rest of morality works in the same way. Some acts, in their view, are wrong whatever they bring about: lying to a friend because it’ll go over well, or treating a person as a handle because the numbers favor what it gets you. Their wrongness lives in the act itself and in the duty that it breaks. Even Ross, who did give results a real place among our duties, denied that results are all there is to it.</p>
+            <audio class="para-audio" data-para="b-4" preload="none"></audio>
+
+            <p data-block-id="b-5">But someone on the other side of moral reasoning hears the school zone differently. For them, it’s not an exception to morality. It’s just the pattern of how morality works. Take any moral rule - keep your promises, don’t lie, don’t hurt people - and ask why it’s a good rule. Press the question far enough and the answers keep arriving at the same place: because of what happens to people when the rule is kept, and what happens to them when it isn’t. From the utilitarian point of view, duties are still real and enormously useful, but they’re also just a condensed bundle of results that have been packed into a rule that’s short enough for us to remember.</p>
+            <audio class="para-audio" data-para="b-5" preload="none"></audio>
+
+            <p data-block-id="b-6">Each side of the Duty vs. Outcomes debate has evidence that the other has to answer. The Kantian points to the horror we feel at a surgeon who would harvest a healthy visitor’s organs to save five dying patients. That kind of horror is strong and widely shared, and it doesn’t really care how the arithmetic shakes out. So the consequentialist has to explain that horror another way. They can try to say that it’s a reliable perception that the act is wrong, though if they do, results can’t be the full story. Or they can say that it’s a reaction that was trained into us by habit, and that the real question is just whether the reaction actually tracks anything. The Kantian, in turn, would have to explain the school zone, and every other case like it, where we change our minds about a rule once we see what it does. Neither of these answers is a quick one.</p>
+            <audio class="para-audio" data-para="b-6" preload="none"></audio>
+          </div>
+        </section>
+
+        <section data-section-title="Testing Laws">
+          <div class="prose-measure clearfix">
+            <h2>Testing Laws</h2>
+
+            <figure class="portrait portrait-right">
+              <div class="portrait-frame">
+                <img src="imagery/bentham-R.png" alt="Watercolor portrait of Jeremy Bentham">
+                <div class="portrait-fallback" aria-hidden="true">
+                  <span class="portrait-monogram">JB</span>
+                </div>
+              </div>
+            </figure>
+
+            <figure class="portrait portrait-left">
+              <div class="portrait-frame">
+                <img src="imagery/driver-L.png" alt="Watercolor portrait of Julia Driver">
+                <div class="portrait-fallback" aria-hidden="true">
+                  <span class="portrait-monogram">JD</span>
+                </div>
+              </div>
+            </figure>
+
+            <p data-block-id="b-7">This idea came from somewhere - it has a birthplace. In the late 1700s, an English lawyer named Jeremy Bentham looked at the legal system around him and found that it was full of rules that nobody seemed able to explain. Stealing five shillings’ worth of goods from a shop could get you hanged. Old customs still stood simply because they were old. Privileges stood because the people who held those privileges said they were owed to them. And when Bentham asked why any certain law or rule existed, the answers he got back were usually about tradition, or rank, or what its defenders insisted must have been ordained by nature or God. But what he wanted was a different kind of answer altogether. He wanted to know what the law <em>did</em>, and for whom it was done. As Julia Driver notes, Bentham’s fundamental motivation was legal and social reform: if a law or an action does not do any good, then it is not any good.</p>
+            <audio class="para-audio" data-para="b-7" preload="none"></audio>
+
+            <p data-block-id="b-8">That question, it turned out, made Bentham into a kind of reformer - which of course made him plenty of enemies. His opponents said that he’d confused a rule’s usefulness with its inherent rightness. Some things, they said - like a person’s claim against being used by someone else - can’t really be balanced against anything else. Bentham’s response to this kind of reasoning was more than skeptical. Answering the French <em>Declaration of the Rights of Man</em> in the 1790s, he famously called the very idea of natural rights “nonsense upon stilts.” Whether he was right is a question people are still fighting over today.</p>
+            <audio class="para-audio" data-para="b-8" preload="none"></audio>
+          </div>
+        </section>
+
+        <section data-section-title="The Claim: Consequentialism and Its Modular Structure">
+          <div class="prose-measure clearfix">
+            <h2>The Claim: Consequentialism and Its Modular Structure</h2>
+
+            <p data-block-id="b-9">So now let’s see what happens when moral authority moves out of an act’s character or an agent’s duty, and recenters itself on outcomes. On the <em>results</em> of the act. No one thing can be right or wrong in itself. An act is considered “right” whenever it leaves the world with a higher level of general well-being than any other alternative act would have.</p>
+            <audio class="para-audio" data-para="b-9" preload="none"></audio>
+
+            <figure class="portrait portrait-right">
+              <div class="portrait-frame">
+                <img src="imagery/mill-R.png" alt="Watercolor portrait of John Stuart Mill">
+                <div class="portrait-fallback" aria-hidden="true">
+                  <span class="portrait-monogram">JSM</span>
+                </div>
+              </div>
+            </figure>
+
+            <p data-block-id="b-10">That genre of ethical thinking is called <button type="button" class="term-chip" data-term="consequentialism">consequentialism</button>. Its best-known and most carefully built form is <button type="button" class="term-chip" data-term="utilitarianism">utilitarianism</button>. It was developed in the late 1700s and 1800s by two English thinkers, Jeremy Bentham and John Stuart Mill. Classical utilitarianism wants to name the place where moral value actually lives. And for them, it lives within the concept of well-being, counted up, with everyone considered together as one. Act utilitarianism applies that same math one act at a time, with no exceptions.</p>
+            <audio class="para-audio" data-para="b-10" preload="none"></audio>
+
+            <figure class="portrait portrait-left">
+              <div class="portrait-frame">
+                <img src="imagery/kagan-L.png" alt="Watercolor portrait of Shelly Kagan">
+                <div class="portrait-fallback" aria-hidden="true">
+                  <span class="portrait-monogram">SK</span>
+                </div>
+              </div>
+            </figure>
+
+            <p data-block-id="b-11">Almost everyone agrees that results matter morally. As Julia Driver points out, consequentialism only turns controversial when it claims that producing the best effects is both <em>necessary and sufficient</em> for rightness. Shelly Kagan sharpens that edge: ordinary morality tells us to “promote good results, other things being equal,” whereas consequentialism drops that qualifying clause altogether and commands the <button type="button" class="term-chip" data-term="optimal act">optimal act</button> - what Kagan calls the overall <button type="button" class="term-chip" data-term="upshot">upshot</button> of everything that happens if you act one way rather than another (even when the act with the best upshot is doing nothing at all). That leaves zero room for “pretty good” or “above average”: every choice below the optimal act, or a first-place tie, is morally forbidden.</p>
+            <audio class="para-audio" data-para="b-11" preload="none"></audio>
+
+            <aside class="callout-box primary-quote">
+              <p class="callout-title" data-block-id="b-12"><strong>John Stuart Mill on the Greatest Happiness Principle</strong></p>
+              <p class="quote-text" data-block-id="b-13">From <em>Utilitarianism</em> (Chapter II): <em>“Actions are right in proportion as they tend to promote happiness, wrong as they tend to produce the reverse of happiness.”</em></p>
+              <p data-block-id="b-14">Mill leaves zero ambiguity about his terms: happiness means pleasure and the absence of pain; unhappiness means pain and the privation of pleasure.</p>
+            </aside>
+
+            <figure class="portrait portrait-right">
+              <div class="portrait-frame">
+                <img src="imagery/sidgwick-R.png" alt="Watercolor portrait of Henry Sidgwick">
+                <div class="portrait-fallback" aria-hidden="true">
+                  <span class="portrait-monogram">HS</span>
+                </div>
+              </div>
+            </figure>
+
+            <p data-block-id="b-15">That’s a compact claim, but each part of it points at a different part of what consequentialists think morality really is. It’s totally possible to accept one part of their claim and still reject another, which is why this whole branch of ethical theory has so many friends who disagree with each other. As Driver explains, consequentialism is <button type="button" class="term-chip" data-term="modular">modular</button>: every consequentialist theory combines two distinct modules - first, a theory of what has <em>intrinsic value</em>, and second, a rule for how to <em>promote or aggregate</em> that value across choices. Tweak whose good counts, and the family splits immediately. Ethical egoism, traced back to Epicurus’s focus on personal pleasure, actually qualifies structurally as a partial consequentialism because it judges acts strictly by outcomes for the agent. Kagan labels egoism <em>individualistic consequentialism</em> and utilitarianism <em>universalistic consequentialism</em>; Henry Sidgwick draws the same fork between seeking only your own happiness and seeking the happiness of all - extending concern to every sentient being capable of pleasure and pain, calling any narrower cutoff arbitrary.</p>
+            <audio class="para-audio" data-para="b-15" preload="none"></audio>
+
+            <aside class="callout-box">
+              <p class="callout-title" data-block-id="b-16"><strong>Does Ethical Egoism Belong in the Consequentialist Family?</strong></p>
+              <p data-block-id="b-17"><strong>The Puzzle:</strong> If ethical egoism treats harm to everyone else as morally irrelevant unless it affects the agent, does it genuinely belong in the same family as utilitarianism?</p>
+              <p data-block-id="b-18"><strong>The Structural Answer:</strong> Shelly Kagan agrees that treating harm to others as morally irrelevant makes egoism wildly implausible as a moral theory. Yet structurally, it still judges acts purely by outcomes - just outcomes for a constituency of one - making it a useful first stress test of how consequentialism’s scope module works.</p>
+            </aside>
+          </div>
+
+          <div class="check-card" id="check-1">
+            <p class="check-label">Check 1</p>
+            <h3>What makes consequentialism controversial compared with ordinary morality, according to the reading?</h3>
+            <div class="check-options">
+              <button type="button" class="check-option" onclick="selectCheckOption(1, 0, true)">It claims producing the best effects is necessary and sufficient for rightness.</button>
+              <button type="button" class="check-option" onclick="selectCheckOption(1, 1, false)">It holds that every speed limit is written into universal moral law.</button>
+              <button type="button" class="check-option" onclick="selectCheckOption(1, 2, false)">It insists that duties and promises can never provide useful practical guidance.</button>
+              <button type="button" class="check-option" onclick="selectCheckOption(1, 3, false)">It defines happiness strictly as personal gain while ignoring all sentient beings.</button>
+            </div>
+            <p class="check-feedback" id="check-1-feedback" hidden></p>
+          </div>
+        </section>
+
+        <section data-section-title="Four Things: The Four Pillars Under Stress">
+          <div class="prose-measure">
+            <h2>Four Things: The Four Pillars Under Stress</h2>
+
+            <p data-block-id="b-19">Once everyone’s good is on the table, consequentialism’s compact claim breaks into four distinct questions - four pillars that test what holds up and what fractures when morality judges every act solely by its results.</p>
+            <audio class="para-audio" data-para="b-19" preload="none"></audio>
+
+            <h3>Pillar 1: What Counts? Welfarism, Pleasure, Preferences, and Objective Goods</h3>
+
+            <p data-block-id="b-20">Okay, so what counts? Well-being. Got it. So that means that goodness is measured by how well people’s lives go: pleasure and pain, suffering and flourishing. A nation’s glory, the beauty of its monuments, and the obedience of its citizens matter only so far as they show up in a person’s life. This commitment is <button type="button" class="term-chip" data-term="welfarism">welfarism</button>. As Driver illustrates, when Sally buys a wheel of artisanal cheese, she does not value the cheese for its own cosmic sake; she values it instrumentally because enjoying its taste adds to her happiness. Combine consequentialism with welfarism counting everyone’s well-being equally, and you have utilitarianism.</p>
+            <audio class="para-audio" data-para="b-20" preload="none"></audio>
+
+            <p data-block-id="b-21">Whether pleasure is really the one thing that makes a life go well is a whole separate question. Thinkers who accept everything else in consequentialist theory still disagree with each other about whether pleasure is the only thing that counts. Even classical <button type="button" class="term-chip" data-term="hedonists">hedonists</button> split down the middle. <button type="button" class="term-chip" data-term="quantitative hedonists">Quantitative hedonists</button> (following Bentham) insist all pleasure shares one single currency, arguing that higher intellectual joys beat cheap thrills only when they yield more total pleasure (intensity times duration), not because quality adds extra intrinsic worth. <button type="button" class="term-chip" data-term="qualitative hedonists">Qualitative hedonists</button> (following Mill) argue that higher pleasures of intellect and imagination outrank bodily pleasures in kind. Yet Sidgwick spotted a sharp logical snag in qualitative hedonism: if pleasure simply means desirable feeling, preferring a less pleasant feeling because it is “higher” in quality smuggles in a second value besides pleasure.</p>
+            <audio class="para-audio" data-para="b-21" preload="none"></audio>
+
+            <aside class="callout-box">
+              <p class="callout-title" data-block-id="b-22"><strong>Hedonic Reversal and the Wanting/Liking Split</strong></p>
+              <p data-block-id="b-23"><strong>Lab Findings on Pleasure:</strong> Simple pleasure fractures under laboratory scrutiny. Humans come wired with very few innate likes - mostly sweet tastes and fatty textures, plus aversions to bitterness and irritation - while smell carries no built-in hedonic valence at all. Paul Rozin’s research on <button type="button" class="term-chip" data-term="hedonic reversal">hedonic reversal</button> shows how capsaicin in chili peppers triggers pain receptors directly, yet over a billion people learn to enjoy that very burn.</p>
+              <p data-block-id="b-24"><strong>Distinct Neural Circuits:</strong> Worse for any single-meter theory, Kent Berridge and Terry Robinson demonstrated that <button type="button" class="term-chip" data-term="wanting">wanting</button> (dopamine-driven incentive salience, shared with anticipatory fear) and <button type="button" class="term-chip" data-term="liking">liking</button> (opioid-mediated hedonic enjoyment) run on distinct neural circuits, while clinical depression research confirms that pleasure and distress are not opposite ends of one dial.</p>
+            </aside>
+
+            <p data-block-id="b-25">Suppose consequentialists pivot from raw pleasure toward satisfying people’s <strong>preferences</strong>. Economists themselves sound the alarm: raw tastes are unreliable when someone unshakably believes more money will help them even as evidence links excess wealth to alcoholism, when antisocial preferences must be filtered out, or when public policies like education actively reshape what people want. Worse, Jon Elster identifies <button type="button" class="term-chip" data-term="adaptive preferences">adaptive preferences</button> (“sour grapes”): people trapped in deprivation quietly lower their expectations to fit what seems possible, making unjust conditions look falsely satisfactory.</p>
+            <audio class="para-audio" data-para="b-25" preload="none"></audio>
+
+            <aside class="callout-box">
+              <p class="callout-title" data-block-id="b-26"><strong>Do Pleasant Feelings Alone Make a Flourishing Life?</strong></p>
+              <p data-block-id="b-27"><strong>The Challenge:</strong> Even if a person’s pleasures and desires remained completely steady, we ordinarily care about what we actually do and accomplish - not merely how our brain buzzes.</p>
+              <p data-block-id="b-28"><strong>Objective Value &amp; Pluralism:</strong> This intuition pushes toward <strong>objective value theories</strong>. Economist Amartya Sen assesses quality of life through <button type="button" class="term-chip" data-term="valued functionings">valued functionings</button> - what a person actually manages to do or be - and clinical studies of advance medical directives confirm that people judge a life worth sustaining by their ability to participate in valued activities, not merely avoiding discomfort. Rejecting welfarism altogether leads to <button type="button" class="term-chip" data-term="pluralistic consequentialism">pluralistic consequentialism</button> (such as G. E. Moore’s ideal utilitarianism, which treats beauty and equality or desert as intrinsic goods) - saving ethics from crude hedonism, while making measurement dramatically harder.</p>
+            </aside>
+
+            <h3>Pillar 2: How Is Well-Being Counted Up? Measurement, Memory, and Ignorance</h3>
+
+            <p data-block-id="b-29">So how is well-being, whatever that might be, supposed to be counted up? If results are supposed to be what make an act right, then it’s results that have to be compared with one another. And comparing things takes something like arithmetic. Pleasure here, pain there, now and later, likely and unlikely. Bentham thought this could actually be done, if done with real care. Plenty of others doubted that what matters most about a person’s experience can even be measured that way. Still others ask whether one kind of pleasure can be added to another. Even Henry Sidgwick admitted that a single person comparing their own pleasures and pains struggles to gauge intensity reliably.</p>
+            <audio class="para-audio" data-para="b-29" preload="none"></audio>
+
+            <aside class="callout-box clearfix">
+              <p class="callout-title" data-block-id="b-30"><strong>Peak-End Rule, Duration Neglect, and Treadmills</strong></p>
+              <figure class="portrait portrait-left">
+                <div class="portrait-frame">
+                  <img src="imagery/kahneman-L.png" alt="Watercolor portrait of Daniel Kahneman">
+                  <div class="portrait-fallback" aria-hidden="true">
+                    <span class="portrait-monogram">DK</span>
+                  </div>
+                </div>
+              </figure>
+              <p data-block-id="b-31"><strong>Lived vs. Remembered Utility:</strong> Daniel Kahneman defines <button type="button" class="term-chip" data-term="objective happiness">objective happiness</button> as the average of instant utility over time, scored moment by moment on a good-versus-bad scale with a natural zero point. Most surveys instead capture <button type="button" class="term-chip" data-term="remembered utility">remembered utility</button>, which follows the <button type="button" class="term-chip" data-term="peak-end rule">Peak-End rule</button>: memory weights the single most intense moment and the final moments while ignoring total length (<button type="button" class="term-chip" data-term="duration neglect">duration neglect</button>). In Kahneman and Redelmeier’s colonoscopy study (procedures ranging from 4 minutes to over an hour), remembered misery tracked peak and end pain rather than duration - leaving a consequentialist physician torn between minimizing lived pain or crafting a less painful memory.</p>
+              <p data-block-id="b-32"><strong>Adaptation &amp; Focusing Illusions:</strong> Forecasting future well-being also collides with the <button type="button" class="term-chip" data-term="hedonic treadmill">hedonic treadmill</button> (adapting back to baseline), the <button type="button" class="term-chip" data-term="satisfaction treadmill">satisfaction treadmill</button> (raising one’s internal bar), and the <button type="button" class="term-chip" data-term="focusing illusion">focusing illusion</button>: between 1970 and 1990, inflation-adjusted U.S. personal income quadrupled from $4,000 to $16,000 while average happiness barely budged.</p>
+            </aside>
+
+            <p data-block-id="b-33">Even if memory and adaptation did not distort personal forecasts, public policy hits a brick wall of <button type="button" class="term-chip" data-term="private information">private information</button> and <button type="button" class="term-chip" data-term="planner ignorance">planner ignorance</button>. State planners cannot see inside citizens’ heads to know their true values or innate abilities, and central command planning requires vastly more information than market prices just to coordinate ordinary choices. Across nations, national income tracks closely with both human rights and equality, making it nearly impossible to untangle which lever actually drove well-being.</p>
+            <audio class="para-audio" data-para="b-33" preload="none"></audio>
+
+            <h3>Pillar 3: Who Counts? Aggregation, Equality, and the Separateness of Persons</h3>
+
+            <p data-block-id="b-34">Who counts? Everyone, together as one. Your happiness gets added into the total, right next to everybody else’s. A friend doesn’t count more than a stranger, and a fellow citizen doesn’t count for more than a foreigner. Critics have asked whether this kind of blunt tally can really do justice to each of the separate persons who are added into it.</p>
+            <audio class="para-audio" data-para="b-34" preload="none"></audio>
+
+            <p data-block-id="b-35">Even granting perfect measurement, summing across lives immediately splits over whether to maximize <strong>total</strong> or <strong>average</strong> happiness. Choosing between saving two equally happy lives or one leaves average happiness flat while doubling the total, favoring the total view - yet total utilitarianism also rises simply by adding one extra happy person to a world of a billion equally happy people, creating what Driver calls a <button type="button" class="term-chip" data-term="reproductive burden">reproductive burden</button>. Moreover, as Kagan stresses, the famous slogan “the greatest happiness for the greatest number” does not mean majority rule: maximizing totals can favor massive gains for a tiny minority over modest gains for the vast majority.</p>
+            <audio class="para-audio" data-para="b-35" preload="none"></audio>
+
+            <p data-block-id="b-36">When two distributions tie, Sidgwick invokes Bentham’s dictum: <em>“everybody to count for one, nobody for more than one.”</em> Yet counting every unit equally does not make equal outcomes intrinsically valuable. Consequentialists try fixes like <button type="button" class="term-chip" data-term="prioritarianism">prioritarianism</button> (giving extra moral weight to the worst-off, such as the bottom 5%). Still, <strong>John Rawls</strong> argues in <em>A Theory of Justice</em> that utilitarianism denies the <button type="button" class="term-chip" data-term="separateness of persons">separateness of persons</button>, conflating all citizens into one impartial spectator - treating people as mere locations of utility (as Amartya Sen and Bernard Williams put it) rather than free and equal moral persons whose claims rest on basic liberties and fair rules no one could reasonably reject. <strong>Stuart Hampshire</strong> adds that local moral ties - around family, kinship, love, sexuality, death, and war - grow out of actually existing ways of life and cannot be reduced to a neutral utility score.</p>
+            <audio class="para-audio" data-para="b-36" preload="none"></audio>
+          </div>
+
+          <div class="predict-box" id="predict-fig-2">
+            <p class="predict-kicker">Predict</p>
+            <p class="predict-question">In utilitarian summation, does an individual's separate boundary restrict how their well-being can be traded against everyone else's total?</p>
+            <button type="button" class="btn btn-compact" id="btn-reveal-2" aria-expanded="false" onclick="toggleReveal('predict-ans-2', 'btn-reveal-2')">Reveal</button>
+            <p class="predict-answer" id="predict-ans-2" hidden>No - utilitarian summation combines all units into one aggregate total, whereas critics insist separate persons and basic rights cannot be traded away.</p>
+          </div>
+
+          <figure class="figure-card" aria-labelledby="fig-2-title">
+            <div class="figure-header">
+              <h3 id="fig-2-title">One Sum, Two People</h3>
+            </div>
+            <div class="slider-group">
+              <label for="share-slider">Share of $100 given to Sunny Sheila: <span id="share-out" class="mono-num">$50</span></label>
+              <div class="slider-wrap">
+                <input type="range" id="share-slider" min="0" max="100" step="1" value="50" oninput="updateSharing(this.value)">
+              </div>
+            </div>
+            <div class="metrics-strip">
+              <div class="metric-cell"><span class="metric-name">Sheila's well-being</span><span class="metric-val" id="sh-u">0</span></div>
+              <div class="metric-cell"><span class="metric-name">Gloria's well-being</span><span class="metric-val is-teal" id="gl-u">0</span></div>
+              <div class="metric-cell"><span class="metric-name">Total</span><span class="metric-val is-green" id="tot-u">0</span></div>
+            </div>
+            <div class="share-bars" aria-hidden="true">
+              <div class="share-row"><span class="share-name">Sheila</span><div class="share-track"><div class="share-fill is-primary" id="sh-bar"></div></div></div>
+              <div class="share-row"><span class="share-name">Gloria</span><div class="share-track"><div class="share-fill is-teal" id="gl-bar"></div></div></div>
+            </div>
+            <p class="share-note" id="share-note" aria-live="polite"></p>
+          </figure>
+
+          <div class="prose-measure">
+            <aside class="callout-box">
+              <p class="callout-title" data-block-id="b-37"><strong>Driver’s Sunny Sheila vs. Gloomy Gloria</strong></p>
+              <p data-block-id="b-38"><strong>The Case:</strong> Mary holds a modest gift of money and looks at two people. Sunny Sheila lights up at every dollar, turning small comforts into radiant joy. Gloomy Gloria barely registers any pleasure at all.</p>
+              <p data-block-id="b-39"><strong>The Utilitarian Verdict:</strong> Pure total maximizing commands Mary to hand every single cent to cheerful Sheila and leave Gloria empty-handed - inviting the specter of a “utility monster” who absorbs everyone else’s resources simply by being more efficient at converting wealth into pleasure.</p>
+            </aside>
+
+            <h3>Pillar 4: One Act at a Time - Constraints, Negative Responsibility, and Deliberation</h3>
+
+            <p data-block-id="b-40">What do you do with the total, once you have it? You act on it, say the utilitarians, one act at a time. The question you’re supposed to ask at any moment of choice is which available act is going to leave the most well-being behind. There’s no categorical list of forbidden acts to reference, and no special exception for those uncomfortable cases where following a preordained rule might feel better. Critics have asked whether anyone could run that kind of calculation in the middle of a real afternoon. And they wonder what becomes of something like a promise, once it’s just one more input for the sum total.</p>
+            <audio class="para-audio" data-para="b-40" preload="none"></audio>
+
+            <p data-block-id="b-41">This is where neutral arithmetic turns horrifying. Picture Driver’s <strong>sheriff</strong> facing a mob ready to burn the town unless an innocent prisoner is framed, or Kagan’s <strong>Chop-Up-Chuck transplant ward</strong>, where five dying patients need organs and healthy Chuck sits down the hall. When only outcomes matter, sacrificing one innocent life to save five is not merely permitted - it is morally required.</p>
+            <audio class="para-audio" data-para="b-41" preload="none"></audio>
+
+            <aside class="callout-box">
+              <p class="callout-title" data-block-id="b-42"><strong>Horror at the Transplant Ward vs. Deontological Constraints</strong></p>
+              <p data-block-id="b-43"><strong>The Deontological Objection:</strong> Harvesting a healthy visitor’s organs or framing an innocent prisoner strikes commonsense morality as monstrous regardless of how cleanly the five-for-one arithmetic works out.</p>
+              <p data-block-id="b-44"><strong>Three Consequentialist Replies:</strong> Consequentialists respond in one of three ways: (1) deny that killing Chuck maximizes good once hospital trust collapses; (2) bite the bullet if secrecy truly holds; or (3) dismiss gut horror as an evolutionary habit misfiring in freak cases. By contrast, <button type="button" class="term-chip" data-term="moderate deontology">moderate deontology</button> treats rules against killing, lying, and breaking promises as genuine <button type="button" class="term-chip" data-term="constraints">constraints</button> - barriers that carry intrinsic weight (tracking consent, as in leg amputation, and self-defense) unless stakes cross a genuinely high threshold.</p>
+            </aside>
+
+            <p data-block-id="b-45">Consequentialism’s sharpest counterpunch is <button type="button" class="term-chip" data-term="negative responsibility">negative responsibility</button>: it assigns zero intrinsic weight to the divide between actively doing harm and merely allowing preventable harm. If Mary walks past a car crash without calling an ambulance, she is morally accountable for the preventable harm; apply that same logic to Friday night, and buying a movie ticket instead of donating to save a child’s life becomes morally forbidden - the <button type="button" class="term-chip" data-term="demandingness">demandingness</button> objection.</p>
+            <audio class="para-audio" data-para="b-45" preload="none"></audio>
+
+            <p data-block-id="b-46">To rescue everyday rules and personal ties, consequentialists explore several refinements - each with its own friction:</p>
+            <audio class="para-audio" data-para="b-46" preload="none"></audio>
+
+            <ul class="reading-list">
+              <li data-block-id="b-47"><strong>Rule, Motive, and Global Consequentialism:</strong> Rule consequentialism judges acts by optimal rules, facing either “rule worship” (obeying a rule when breaking it does more good) or collapsing back into act consequentialism once exceptions are added. Motive consequentialism (John dressing with dignity for his ex-wife’s wedding) and global consequentialism (Alice lovingly urging her aunt to exercise, accidentally breaking her leg) evaluate motives, rules, and acts separately. Day to day, act utilitarians rely on habit-driven secondary rules with priority rankings - though Sidgwick warned that an “esoteric” elite openly permitting expedient lies could erode public trust.</li>
+              <li data-block-id="b-48"><strong>Objective vs. Subjective Consequentialism &amp; Moral Luck:</strong> Objective consequentialism judges rightness by actual outcomes; subjective consequentialism judges by expected or foreseen effects. Driver defends the objective standard against <button type="button" class="term-chip" data-term="moral luck">moral luck</button> (Mary speeding and hitting a child vs. Albert speeding five minutes earlier with no harm) by separating right/wrong from praiseworthy/blameworthy.</li>
+              <li data-block-id="b-49"><strong>Sophisticated Consequentialism vs. Action Guidance:</strong> Peter Railton argues you need not think like a utility calculator to live a life that maximizes good - Juan can love his wife Linda from the heart rather than checking an Oxfam spreadsheet. Yet Paul Hurley counters with the <button type="button" class="term-chip" data-term="action-guidance problem">action-guidance problem</button>: if Juan’s objectively right act is donating to Oxfam, telling him not to deliberate by that standard leaves morality oddly mute right when he decides.</li>
+              <li data-block-id="b-50"><strong>Satisficing, Actualism, and Possibilism:</strong> Satisficing permits any “good enough” act (easing demandingness, though still failing to block harvesting Chuck). When facing known weakness of will - as in Jackson and Pargetter’s Professor Procrastinate, who knows he will never finish a promised book review - possibilists tell him to say yes because he can finish, whereas actualists tell him to say no to prevent the worst disaster.</li>
+            </ul>
+
+            <aside class="callout-box">
+              <p class="callout-title" data-block-id="b-51"><strong>Professor Procrastinate and the Planning Fallacy</strong></p>
+              <p data-block-id="b-52"><strong>Behavioral Psychology Perspective:</strong> Empirical research strongly favors the actualists in Jackson and Pargetter’s Procrastinate dilemma. Just like consumers who buy products assuming they will mail in a rebate coupon, humans chronically overestimate their own follow-through - making realistic self-prediction essential to avoiding foreseeable moral failures.</p>
+            </aside>
+          </div>
+
+          <div class="check-card" id="check-2">
+            <p class="check-label">Check 2</p>
+            <h3>In Kahneman and Redelmeier's colonoscopy study, what did patients' remembered misery track?</h3>
+            <div class="check-options">
+              <button type="button" class="check-option" onclick="selectCheckOption(2, 0, false)">It tracked only the total number of minutes each procedure actually lasted.</button>
+              <button type="button" class="check-option" onclick="selectCheckOption(2, 1, true)">It tracked the single most intense moment and the final moments.</button>
+              <button type="button" class="check-option" onclick="selectCheckOption(2, 2, false)">It tracked the doctor's bedside manner rather than physical pain levels.</button>
+              <button type="button" class="check-option" onclick="selectCheckOption(2, 3, false)">It tracked the average of every instant scored equally over time.</button>
+            </div>
+            <p class="check-feedback" id="check-2-feedback" hidden></p>
+          </div>
+        </section>
+
+        <section data-section-title="Utilitarianism in Public Life: Liberating Spotlight vs. Happy Conformity">
+          <div class="prose-measure">
+            <h2>Utilitarianism in Public Life: Liberating Spotlight vs. Happy Conformity</h2>
+
+            <p data-block-id="b-53">Before rendering a final verdict, consequentialism deserves credit for its greatest public triumph: as a wrecking ball aimed at cruel, ungrounded tradition. By demanding observable evidence rather than appeals to rank or custom, Bentham and Mill challenged brutal criminal statutes and entrenched hierarchy. In <em>On Liberty</em>, Mill argued that social rules often reflect the likings of powerful groups whose stigma silences dissent; in <em>The Subjection of Women</em>, he turned that same scalpel onto marriage law, calling “superior to dependent” relations “the nursery of these vices of character.”</p>
+            <audio class="para-audio" data-para="b-53" preload="none"></audio>
+
+            <aside class="callout-box primary-quote">
+              <p class="callout-title" data-block-id="b-54"><strong>Mill on Custom vs. the Old Order Amish Clash</strong></p>
+              <p class="quote-text" data-block-id="b-55">John Stuart Mill (<em>On Liberty</em>): <em>“Where the traditions or customs of other people are the rule of conduct, there is wanting one of the principal ingredients of human happiness.”</em></p>
+              <p data-block-id="b-56"><strong>Policy Case (Amy Gutmann):</strong> When happy conformity collides with freedom - as when Old Order Amish parents deny secondary schooling to train children for traditional vocations - the children grow up as happy and secure as peers, yet less free to choose other lives. A consistent utilitarian could deny any need for secondary schooling there, whereas rights theorists defend education as expanding future rational choice. Even Mill warned in <em>On Liberty</em> that an all-absorbing bureaucracy leaves citizens unable to check state power.</p>
+            </aside>
+
+            <p data-block-id="b-57">Each of these four questions is a place where consequentialism’s friends and critics part ways, and each one has a long history of people on both sides trying to work it out in earnest. Checking real-world outcomes fixes a broken traffic rule in a school zone and clears away arbitrary prejudice. Yet judging solely by results cannot carry morality all by itself: defining, measuring, summing, and acting on well-being forces deep collisions with justice, personal ties, and self-directed freedom.</p>
+            <audio class="para-audio" data-para="b-57" preload="none"></audio>
+          </div>
+        </section>
+
+        <section data-section-title="At-a-Glance Map: The Four Pillars of Consequentialism">
+          <h2>At-a-Glance Map: The Four Pillars of Consequentialism</h2>
+
+          <div class="table-wrap">
+            <table class="pillars-table">
+              <thead>
+                <tr>
+                  <th>Pillar</th>
+                  <th>Core Question</th>
+                  <th>Key Thinkers &amp; Concepts</th>
+                  <th>Primary Fracture</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-block-id="b-58"><strong>1. What Counts?</strong></td>
+                  <td data-block-id="b-59">What makes a life go well?</td>
+                  <td data-block-id="b-60">Welfarism, Bentham vs. Mill, Rozin, Berridge (wanting/liking), Elster, Sen, Moore</td>
+                  <td data-block-id="b-61">Pleasure, desire, and objective goods split apart in lab and life</td>
+                </tr>
+                <tr>
+                  <td data-block-id="b-62"><strong>2. Counting It Up</strong></td>
+                  <td data-block-id="b-63">Can well-being be measured &amp; forecast?</td>
+                  <td data-block-id="b-64">Sidgwick, Kahneman (Peak-End, duration neglect, treadmills), planner ignorance</td>
+                  <td data-block-id="b-65">Memory distorts the past; adaptation &amp; private info blind planners</td>
+                </tr>
+                <tr>
+                  <td data-block-id="b-66"><strong>3. Who Counts?</strong></td>
+                  <td data-block-id="b-67">How do we sum across separate lives?</td>
+                  <td data-block-id="b-68">Total vs. average, Bentham (“count for one”), Driver, Kagan, Rawls, Sen &amp; Williams, Hampshire</td>
+                  <td data-block-id="b-69">Impersonal sums sacrifice individuals and erase special ties</td>
+                </tr>
+                <tr>
+                  <td data-block-id="b-70"><strong>4. One Act at a Time</strong></td>
+                  <td data-block-id="b-71">How should agents act &amp; deliberate?</td>
+                  <td data-block-id="b-72">Driver (sheriff), Kagan (Chuck), constraints, negative responsibility, Railton, Hurley, Procrastinate</td>
+                  <td data-block-id="b-73">Conflicts with rights, integrity, demandingness, and action guidance</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section data-section-title="Questions for Further Reflection">
+          <div class="prose-measure">
+            <h2>Questions for Further Reflection</h2>
+
+            <ol class="reading-list">
+              <li data-block-id="b-74">In the school zone example, both Kantians and utilitarians agree that lowering the speed limit to 25 mph is right. Where exactly does their agreement end, and what evidence does each side struggle to explain?</li>
+              <li data-block-id="b-75">If Rozin’s hedonic reversal and Berridge and Robinson’s wanting/liking split show that pleasure is neither uniform nor identical to motivation, how must classical hedonism be revised to survive?</li>
+              <li data-block-id="b-76">Compare Kahneman’s Peak-End rule with Bentham’s demand to count total duration. If a physician can reduce remembered trauma only by extending mild discomfort, which self - experiencing or remembering - should count?</li>
+              <li data-block-id="b-77">Does Peter Railton’s “sophisticated consequentialism” rescue friendship from alienation, or does Paul Hurley’s action-guidance problem show that detaching rightness from motivation leaves the moral standard mute?</li>
+            </ol>
+          </div>
+        </section>
+
+<section id="bookshelf" data-section-title="Read the Sources">
+  <div class="prose-measure">
+    <h2>Read the Sources</h2>
+    <p>Each source opens in a new tab. Opening one is recorded on your progress.</p>
+    <ul class="bookshelf-list">
+      <li><a class="bookshelf-link" href="https://librivox.org/an-introduction-to-the-principles-of-morals-and-legislation-by-jeremy-bentham/" target="_blank" rel="noopener" data-book="bentham-ipml">Jeremy Bentham, <em>An Introduction to the Principles of Morals and Legislation</em> (audiobook, LibriVox)</a></li>
+      <li><a class="bookshelf-link" href="https://librivox.org/utilitarianism-by-john-stuart-mill/" target="_blank" rel="noopener" data-book="mill-util">John Stuart Mill, <em>Utilitarianism</em> (audiobook, LibriVox)</a></li>
+      <li><a class="bookshelf-link" href="https://en.wikisource.org/wiki/Autobiography_(Mill)/Chapter_V" target="_blank" rel="noopener" data-book="mill-auto">John Stuart Mill, <em>Autobiography</em>, Chapter V</a></li>
+      <li><a class="bookshelf-link" href="https://www.gutenberg.org/ebooks/58700" target="_blank" rel="noopener" data-book="beccaria">Cesare Beccaria, <em>On Crimes and Punishments</em></a></li>
+      <li><a class="bookshelf-link" href="https://www.gutenberg.org/ebooks/4320" target="_blank" rel="noopener" data-book="hume">David Hume, <em>An Enquiry Concerning the Principles of Morals</em></a></li>
+      <li><a class="bookshelf-link" href="https://www.gutenberg.org/ebooks/46743" target="_blank" rel="noopener" data-book="sidgwick">Henry Sidgwick, <em>The Methods of Ethics</em></a></li>
+      <li><a class="bookshelf-link" href="http://classics.mit.edu/Epicurus/menoec.html" target="_blank" rel="noopener" data-book="epicurus">Epicurus, <em>Letter to Menoeceus</em></a></li>
+      <li><a class="bookshelf-link" href="https://pzacad.pitzer.edu/anarchist_archives/godwin/pj2/pj2_2.html" target="_blank" rel="noopener" data-book="godwin">William Godwin, <em>An Enquiry Concerning Political Justice</em>, Book II, Chapter II</a></li>
+    </ul>
+  </div>
+</section>
+<section id="assessment" data-section-title="Section Assessment">
+  <div class="prose-measure">
+    <h2>Section Assessment</h2>
+    <p>Answer all ten questions and the written item. Your score appears when you submit. Your instructor reviews the written item separately.</p>
+    <form id="assess-form" onsubmit="return false;">
+      <fieldset class="check-card assess-item"><legend class="assess-legend">1. According to the reading, which statement captures the consequentialist claim?</legend><label class="assess-opt"><input type="radio" name="q1" value="A" onchange="checkAssessReady()"> <span class="assess-letter">A.</span> <span>An act is right when the person performing it holds a sincere and good motive behind it.</span></label><label class="assess-opt"><input type="radio" name="q1" value="B" onchange="checkAssessReady()"> <span class="assess-letter">B.</span> <span>An act is right when it leaves the world with more well-being than any other alternative would.</span></label><label class="assess-opt"><input type="radio" name="q1" value="C" onchange="checkAssessReady()"> <span class="assess-letter">C.</span> <span>An act is right when most of the people it affects would freely approve of it in the end.</span></label><label class="assess-opt"><input type="radio" name="q1" value="D" onchange="checkAssessReady()"> <span class="assess-letter">D.</span> <span>An act is right when it keeps a promise, tells the truth, and respects everyone's rights.</span></label></fieldset><fieldset class="check-card assess-item"><legend class="assess-legend">2. Why does the reading say the speed limit drops in front of a school?</legend><label class="assess-opt"><input type="radio" name="q2" value="A" onchange="checkAssessReady()"> <span class="assess-letter">A.</span> <span>Because a car driven at forty miles an hour is wicked in itself, wherever it is driven.</span></label><label class="assess-opt"><input type="radio" name="q2" value="B" onchange="checkAssessReady()"> <span class="assess-letter">B.</span> <span>Because drivers who speed near schools are more likely to be fined by the local police.</span></label><label class="assess-opt"><input type="radio" name="q2" value="C" onchange="checkAssessReady()"> <span class="assess-letter">C.</span> <span>Because a pedestrian struck at forty is far more likely to die than one struck at twenty.</span></label><label class="assess-opt"><input type="radio" name="q2" value="D" onchange="checkAssessReady()"> <span class="assess-letter">D.</span> <span>Because a sign that reads 25 makes drivers feel more responsible for the children nearby.</span></label></fieldset><fieldset class="check-card assess-item"><legend class="assess-legend">3. How does the reading describe the Kantian view of lying to a friend to make them feel good?</legend><label class="assess-opt"><input type="radio" name="q3" value="A" onchange="checkAssessReady()"> <span class="assess-letter">A.</span> <span>It is wrong only when the lie produces a worse result than the truth would have produced.</span></label><label class="assess-opt"><input type="radio" name="q3" value="B" onchange="checkAssessReady()"> <span class="assess-letter">B.</span> <span>It is wrong only in public, where other people can see the harm that the lie causes.</span></label><label class="assess-opt"><input type="radio" name="q3" value="C" onchange="checkAssessReady()"> <span class="assess-letter">C.</span> <span>It is acceptable when most people in the community would agree that the lie is harmless.</span></label><label class="assess-opt"><input type="radio" name="q3" value="D" onchange="checkAssessReady()"> <span class="assess-letter">D.</span> <span>It is wrong in itself, because the wrongness lives in the act and the duty it breaks.</span></label></fieldset><fieldset class="check-card assess-item"><legend class="assess-legend">4. What does the reading say W. D. Ross concedes to the consequentialist?</legend><label class="assess-opt"><input type="radio" name="q4" value="A" onchange="checkAssessReady()"> <span class="assess-letter">A.</span> <span>That results are the whole story, and duty is only a convenient way of describing them.</span></label><label class="assess-opt"><input type="radio" name="q4" value="B" onchange="checkAssessReady()"> <span class="assess-letter">B.</span> <span>That results have a genuine place among our duties, though they are not the whole story.</span></label><label class="assess-opt"><input type="radio" name="q4" value="C" onchange="checkAssessReady()"> <span class="assess-letter">C.</span> <span>That results matter only when a person has broken a promise or told a lie.</span></label><label class="assess-opt"><input type="radio" name="q4" value="D" onchange="checkAssessReady()"> <span class="assess-letter">D.</span> <span>That results are irrelevant to every duty except the duty of charity toward strangers.</span></label></fieldset><fieldset class="check-card assess-item"><legend class="assess-legend">5. According to the reading, what question did Jeremy Bentham ask about a law?</legend><label class="assess-opt"><input type="radio" name="q5" value="A" onchange="checkAssessReady()"> <span class="assess-letter">A.</span> <span>Whether the law was passed by a legitimate authority after a careful public debate about it.</span></label><label class="assess-opt"><input type="radio" name="q5" value="B" onchange="checkAssessReady()"> <span class="assess-letter">B.</span> <span>Whether the law is written in the natural order that God or nature has ordained for people.</span></label><label class="assess-opt"><input type="radio" name="q5" value="C" onchange="checkAssessReady()"> <span class="assess-letter">C.</span> <span>What the law does in the lives it touches, and for whom it is actually done.</span></label><label class="assess-opt"><input type="radio" name="q5" value="D" onchange="checkAssessReady()"> <span class="assess-letter">D.</span> <span>Whether the law has stood for so long that custom alone is enough to justify keeping it.</span></label></fieldset><fieldset class="check-card assess-item"><legend class="assess-legend">6. What does the reading use the eighteenth-century shoplifting law to show?</legend><label class="assess-opt"><input type="radio" name="q6" value="A" onchange="checkAssessReady()"> <span class="assess-letter">A.</span> <span>That English courts were more merciful toward shoplifters than toward other kinds of thieves.</span></label><label class="assess-opt"><input type="radio" name="q6" value="B" onchange="checkAssessReady()"> <span class="assess-letter">B.</span> <span>That the value of stolen goods was always measured in shillings rather than in pounds.</span></label><label class="assess-opt"><input type="radio" name="q6" value="C" onchange="checkAssessReady()"> <span class="assess-letter">C.</span> <span>That Bentham supported harsh punishment for every form of theft brought before the courts.</span></label><label class="assess-opt"><input type="radio" name="q6" value="D" onchange="checkAssessReady()"> <span class="assess-letter">D.</span> <span>That indefensible rules could stand in law because they were old or claimed as owed.</span></label></fieldset><fieldset class="check-card assess-item"><legend class="assess-legend">7. Bentham's phrase "nonsense upon stilts" is aimed at which target?</legend><label class="assess-opt"><input type="radio" name="q7" value="A" onchange="checkAssessReady()"> <span class="assess-letter">A.</span> <span>Utilitarians who counted pleasures and pains with too much precision.</span></label><label class="assess-opt"><input type="radio" name="q7" value="B" onchange="checkAssessReady()"> <span class="assess-letter">B.</span> <span>The French Declaration of the Rights of Man and the idea of natural rights.</span></label><label class="assess-opt"><input type="radio" name="q7" value="C" onchange="checkAssessReady()"> <span class="assess-letter">C.</span> <span>Mill's claim that some pleasures are higher in kind than others.</span></label><label class="assess-opt"><input type="radio" name="q7" value="D" onchange="checkAssessReady()"> <span class="assess-letter">D.</span> <span>Kant's claim that duties can never be overridden by the results of an act.</span></label></fieldset><fieldset class="check-card assess-item"><legend class="assess-legend">8. Which of the four pillars asks how well-being is summed across separate lives?</legend><label class="assess-opt"><input type="radio" name="q8" value="A" onchange="checkAssessReady()"> <span class="assess-letter">A.</span> <span>Pillar 3, Who Counts? It asks how the well-being of separate people is added together overall.</span></label><label class="assess-opt"><input type="radio" name="q8" value="B" onchange="checkAssessReady()"> <span class="assess-letter">B.</span> <span>Pillar 1, What Counts? It asks which things make an outcome good for the people in it.</span></label><label class="assess-opt"><input type="radio" name="q8" value="C" onchange="checkAssessReady()"> <span class="assess-letter">C.</span> <span>Pillar 2, Counting It Up? It asks how well-being can be measured and compared over time.</span></label><label class="assess-opt"><input type="radio" name="q8" value="D" onchange="checkAssessReady()"> <span class="assess-letter">D.</span> <span>Pillar 4, One Act at a Time? It asks how an agent should deliberate in a single choice.</span></label></fieldset><fieldset class="check-card assess-item"><legend class="assess-legend">9. According to Julia Driver, what does it mean to call consequentialism modular?</legend><label class="assess-opt"><input type="radio" name="q9" value="A" onchange="checkAssessReady()"> <span class="assess-letter">A.</span> <span>Its theories are built from separate parts: a theory of value, and a rule for promoting it.</span></label><label class="assess-opt"><input type="radio" name="q9" value="B" onchange="checkAssessReady()"> <span class="assess-letter">B.</span> <span>Its theories can be split into pieces, and each piece can be judged on its own, alone.</span></label><label class="assess-opt"><input type="radio" name="q9" value="C" onchange="checkAssessReady()"> <span class="assess-letter">C.</span> <span>Its theories are measured by a formula that, for every person, adds pleasure and subtracts pain.</span></label><label class="assess-opt"><input type="radio" name="q9" value="D" onchange="checkAssessReady()"> <span class="assess-letter">D.</span> <span>Its theories contain a list of rules, with each rule applying to a separate class of acts.</span></label></fieldset><fieldset class="check-card assess-item"><legend class="assess-legend">10. According to the reading, what does act utilitarianism apply to each choice?</legend><label class="assess-opt"><input type="radio" name="q10" value="A" onchange="checkAssessReady()"> <span class="assess-letter">A.</span> <span>Rules of conduct adopted once, then followed without exception by everyone in a community.</span></label><label class="assess-opt"><input type="radio" name="q10" value="B" onchange="checkAssessReady()"> <span class="assess-letter">B.</span> <span>Duties owed to each person, weighed against the strength of each person's claim to them.</span></label><label class="assess-opt"><input type="radio" name="q10" value="C" onchange="checkAssessReady()"> <span class="assess-letter">C.</span> <span>The same well-being calculation, applied to each act separately and without any exceptions.</span></label><label class="assess-opt"><input type="radio" name="q10" value="D" onchange="checkAssessReady()"> <span class="assess-letter">D.</span> <span>Social customs a community has tested over many generations and accepted as binding.</span></label></fieldset>
+      <fieldset class="check-card assess-item"><legend class="assess-legend">11. In three to five sentences, explain why the school zone example and the surgeon example point in different directions. Use both examples in your answer.</legend>
+        <textarea id="written-item" maxlength="1000" rows="6" class="assess-text" oninput="checkAssessReady()" aria-label="Written response"></textarea>
+        <p class="assess-count"><span id="written-count">0</span> / 1000</p>
+      </fieldset>
+      <div class="assess-identity">
+        <label class="assess-field">Name <input type="text" id="student-name" maxlength="60" oninput="checkAssessReady()"></label>
+        <label class="assess-field">Block <input type="text" id="student-block" maxlength="12" oninput="checkAssessReady()"></label>
+      </div>
+      <div class="assess-submit-row">
+        <button type="button" class="btn btn-primary" id="assess-submit" disabled onclick="submitAssessment()">Submit</button>
+        <span id="assess-status" class="assess-status" aria-live="polite"></span>
+      </div>
+      <p id="assess-result" class="assess-result" hidden></p>
+    </form>
+  </div>
+</section>
+
+        <footer class="site-footer">
+          <span>Gellasch</span>
+          
+        </footer>
+      </main>
+
+      <aside class="side-rail" aria-label="Reading progress and notes">
+        <div class="rail-head">
+          <p class="rail-title">Progress</p>
+          <span class="progress-pct" id="progress-pct">0%</span>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <p class="active-section-name" id="active-section-name">Section I. Judged by Results</p>
+
+        <div class="counts-row">
+          <div class="count-box">
+            <span class="count-label">Highlights</span>
+            <span class="count-num" id="highlight-count">0</span>
+          </div>
+          <div class="count-box">
+            <span class="count-label">Notes</span>
+            <span class="count-num" id="note-count">0</span>
+          </div>
+        </div>
+
+        <div class="tracker-list" aria-live="polite">
+          <div class="tracker-row"><span>Terms explored</span><span class="mono-num" id="trk-terms">0 / 0</span></div>
+          <div class="tracker-row"><span>Activities done</span><span class="mono-num" id="trk-acts">0 / 0</span></div>
+          <div class="tracker-row"><span>Sources opened</span><span class="mono-num" id="trk-books">0 / 0</span></div>
+        </div>
+
+        <div class="rail-actions">
+          <button type="button" class="btn btn-compact" id="notepad-toggle" aria-expanded="false" onclick="toggleNotepad()">Notes</button>
+          <button type="button" class="btn btn-compact" id="export-btn" onclick="exportMarkdown()">Export</button>
+          <button type="button" class="btn btn-compact" id="print-btn" onclick="window.print()">Print</button>
+        </div>
+
+        <p class="rail-status" id="rail-status" aria-live="polite"></p>
+
+        <div class="notepad-panel" id="notepad-panel" hidden>
+          <h3>Notes</h3>
+          <p class="notepad-empty" id="notepad-empty">No highlights saved yet.</p>
+          <ul class="notepad-list" id="notepad-list"></ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Key Term Popover -->
+  <div id="term-popover" class="term-popover" role="dialog" aria-labelledby="term-popover-title" hidden>
+    <div class="term-popover-head">
+      <p id="term-popover-title" class="term-popover-title"></p>
+      <button type="button" class="term-popover-close" id="term-popover-close" aria-label="Close definition" onclick="closeTermPopover(true)">&times;</button>
+    </div>
+    <p id="term-popover-def" class="term-popover-def"></p>
+  </div>
+
+  <!-- Selection Highlight & Note Toolbar -->
+  <div id="selection-toolbar" class="selection-toolbar" role="toolbar" aria-label="Highlight and note tools" hidden>
+    <div class="toolbar-row">
+      <button type="button" class="swatch-btn" data-color="gold" aria-label="Highlight gold" onclick="applyHighlightFromSelection('gold')"></button>
+      <button type="button" class="swatch-btn" data-color="teal" aria-label="Highlight teal" onclick="applyHighlightFromSelection('teal')"></button>
+      <button type="button" class="swatch-btn" data-color="green" aria-label="Highlight green" onclick="applyHighlightFromSelection('green')"></button>
+      <button type="button" class="swatch-btn" data-color="burgundy" aria-label="Highlight burgundy" onclick="applyHighlightFromSelection('burgundy')"></button>
+      <button type="button" class="btn btn-compact" id="toolbar-note-btn" onclick="openSelectionNoteBox()">Note</button>
+    </div>
+    <div class="toolbar-note-box" id="toolbar-note-box" hidden>
+      <label for="toolbar-note-input">Note</label>
+      <textarea id="toolbar-note-input"></textarea>
+      <div class="toolbar-row">
+        <button type="button" class="btn btn-compact btn-primary" id="toolbar-save-note" onclick="saveHighlightWithNote()">Save</button>
+        <button type="button" class="btn btn-compact" id="toolbar-cancel-note" onclick="hideSelectionToolbar()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    const TERM_DEFINITIONS = {
+      "consequentialism": `An ethical theory holding that no act is right or wrong in itself; an act is right whenever it leaves the world with higher general well-being than any alternative.`,
+      "utilitarianism": `Classical consequentialism developed by Bentham and Mill, holding that moral value lives in well-being counted up, with every sentient being's happiness considered together as one.`,
+      "optimal act": `The choice with the best overall upshot of everything that happens if you act one way rather than another, leaving no room for merely above-average options.`,
+      "upshot": `Everything that happens overall if you act one way rather than another, even when doing nothing at all produces the best result.`,
+      "modular": `Structured from two distinct modules: a theory of what has intrinsic value and a rule for how to promote or aggregate that value across choices.`,
+      "welfarism": `The commitment that goodness is measured strictly by how well people's lives go, so monuments, glory, or obedience matter only as they affect a life.`,
+      "hedonists": `Thinkers who hold that pleasure and the absence of pain are the only things that intrinsically make a life go well.`,
+      "quantitative hedonists": `Followers of Bentham who hold all pleasure shares one currency, so intellectual joys outrank bodily thrills only by yielding more intensity times duration.`,
+      "qualitative hedonists": `Followers of Mill who argue that higher pleasures of intellect and imagination outrank bodily pleasures in kind rather than merely in quantity.`,
+      "hedonic reversal": `A phenomenon studied by Paul Rozin in which a painful stimulus, such as capsaicin in chili peppers, becomes genuinely enjoyed through learning.`,
+      "wanting": `Dopamine-driven incentive salience that motivates pursuit and runs on a distinct neural circuit from opioid-mediated liking.`,
+      "liking": `Opioid-mediated hedonic enjoyment that runs on a separate neural circuit from dopamine-driven wanting.`,
+      "adaptive preferences": `Jon Elster's term for expectations quietly lowered by people trapped in deprivation to fit what seems possible, making unjust conditions look falsely satisfactory.`,
+      "valued functionings": `Amartya Sen's standard assessing quality of life by what a person actually manages to do or be, not merely pleasant feelings.`,
+      "pluralistic consequentialism": `A view such as G. E. Moore's ideal utilitarianism that rejects welfarism and treats goods like beauty, equality, or desert as intrinsically valuable.`,
+      "objective happiness": `Daniel Kahneman's measure defined as the average of instant utility over time, scored moment by moment on a good-versus-bad scale.`,
+      "remembered utility": `The retrospective evaluation captured by most surveys, shaped by how an experience felt at its peak and end rather than its total duration.`,
+      "peak-end rule": `Memory's habit of weighting the single most intense moment and the final moments of an experience while ignoring total length.`,
+      "duration neglect": `The tendency of remembered utility to ignore how long an experience actually lasted.`,
+      "hedonic treadmill": `The tendency of people to adapt back to their baseline happiness even after major changes in income or circumstance.`,
+      "satisfaction treadmill": `Raising one's internal standard for satisfaction as circumstances improve, keeping reported happiness flat.`,
+      "focusing illusion": `Forecasting error from over-weighting one salient factor like income, even when quadrupling real U.S. income barely budged average happiness.`,
+      "private information": `Citizens' hidden values and innate abilities that state planners cannot see inside people's heads to know reliably.`,
+      "planner ignorance": `The epistemic barrier facing central command planning, which needs vastly more information than market prices to coordinate ordinary choices.`,
+      "reproductive burden": `Julia Driver's term for total utilitarianism's implication that adding one extra happy person increases total good even if average happiness stays flat.`,
+      "prioritarianism": `A consequentialist refinement that gives extra moral weight to improving the well-being of the worst-off individuals.`,
+      "separateness of persons": `John Rawls's objection that utilitarianism conflates all citizens into one impartial spectator, treating individuals as mere locations of utility rather than distinct moral persons.`,
+      "moderate deontology": `The view treating rules against killing, lying, and breaking promises as genuine constraints that hold unless stakes cross a genuinely high threshold.`,
+      "constraints": `Moral barriers against acts like killing, lying, or breaking promises that carry intrinsic weight and track consent unless stakes cross a high threshold.`,
+      "negative responsibility": `Consequentialism's refusal to give intrinsic weight to the divide between actively doing harm and merely allowing preventable harm.`,
+      "demandingness": `The objection that counting preventable harm equally with active harm makes ordinary pleasures like buying a movie ticket morally forbidden.`,
+      "moral luck": `Cases where identical risky choices, like two drivers speeding, have different actual outcomes by chance alone.`,
+      "action-guidance problem": `Paul Hurley's critique that telling agents not to deliberate by the objective utilitarian standard leaves morality mute right when they decide.`
+    };
+
+    const CHECK_FEEDBACK = {
+      1: [
+        `Correct - Driver notes consequentialism turns controversial when producing the best effects becomes both necessary and sufficient for rightness, leaving no room below the optimal act.`,
+        `Not quite - the reading explicitly notes that nobody thinks a speed limit like 25 is written into universal moral law.`,
+        `Not quite - from the utilitarian point of view, duties are real and enormously useful as condensed bundles of results.`,
+        `Not quite - that describes ethical egoism, whereas classical utilitarianism counts everyone's well-being together as one.`
+      ],
+      2: [
+        `Not quite - remembered utility exhibited duration neglect, ignoring how long the procedure actually lasted.`,
+        `Correct - under the Peak-End rule, memory weights the peak intensity and the final moments while neglecting total duration.`,
+        `Not quite - the study specifically measured patients' remembered pain across procedures lasting from four minutes to over an hour.`,
+        `Not quite - averaging instant utility over time defines objective happiness rather than remembered utility.`
+      ]
+    };
+
+    const COLOR_LABELS = {
+      gold: `Gold`,
+      teal: `Teal`,
+      green: `Green`,
+      burgundy: `Burgundy`
+    };
+
+    let appState = {
+      highlights: [],
+      notepadOpen: false
+    };
+
+    let activeTermChip = null;
+    let pendingSelectionSegments = null;
+    let editingHighlightId = null;
+
+    function handlePortraitError(img) {
+      if (!img || !img.parentElement) return;
+      img.parentElement.classList.add('is-missing');
+    }
+
+    function toggleReveal(answerId, btnId) {
+      const ans = document.getElementById(answerId);
+      const btn = document.getElementById(btnId);
+      if (!ans || !btn) return;
+      const willShow = ans.hasAttribute('hidden');
+      if (willShow) {
+        ans.removeAttribute('hidden');
+        trackActivity(answerId);
+        btn.textContent = `Hide`;
+        btn.setAttribute('aria-expanded', 'true');
+      } else {
+        ans.setAttribute('hidden', '');
+        btn.textContent = `Reveal`;
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    function setSpeedPreset(mph) {
+      const slider = document.getElementById('speed-slider');
+      if (slider) {
+        slider.value = String(mph);
+      }
+      updateStoppingFigure(mph);
+    }
+
+    function updateStoppingFigure(rawMph) {
+      trackActivity('fig1-slider');
+      const mph = Math.max(15, Math.min(50, Number(rawMph) || 25));
+      const fps = mph * 5280 / 3600;
+      const reaction = fps * 1.5;
+      const braking = (fps * fps) / (2 * 22.5);
+      const total = reaction + braking;
+
+      const mphOut = document.getElementById('speed-mph-out');
+      const fpsOut = document.getElementById('out-fps');
+      const reactOut = document.getElementById('out-reaction');
+      const brakeOut = document.getElementById('out-braking');
+      const totalOut = document.getElementById('out-total');
+
+      if (mphOut) mphOut.textContent = `${mph} mph`;
+      if (fpsOut) fpsOut.textContent = `${fps.toFixed(1)} ft/s`;
+      if (reactOut) reactOut.textContent = `${reaction.toFixed(1)} ft`;
+      if (brakeOut) brakeOut.textContent = `${braking.toFixed(1)} ft`;
+      if (totalOut) totalOut.textContent = `${total.toFixed(1)} ft`;
+
+      const p25 = document.getElementById('preset-25');
+      const p45 = document.getElementById('preset-45');
+      if (p25) p25.setAttribute('aria-pressed', mph === 25 ? 'true' : 'false');
+      if (p45) p45.setAttribute('aria-pressed', mph === 45 ? 'true' : 'false');
+
+      const scale = 2.75; // 660 px / 240 ft
+      const xStart = 50;
+      const reactW = reaction * scale;
+      const brakeW = braking * scale;
+      const xEnd = xStart + reactW + brakeW;
+
+      const reactBar = document.getElementById('svg-reaction-bar');
+      const brakeBar = document.getElementById('svg-braking-bar');
+      const stopLine = document.getElementById('svg-stop-line');
+      const stopCar = document.getElementById('svg-stop-car');
+      const stopLabel = document.getElementById('svg-stop-label');
+
+      if (reactBar) {
+        reactBar.setAttribute('x', String(xStart));
+        reactBar.setAttribute('width', reactW.toFixed(2));
+      }
+      if (brakeBar) {
+        brakeBar.setAttribute('x', (xStart + reactW).toFixed(2));
+        brakeBar.setAttribute('width', brakeW.toFixed(2));
+      }
+      if (stopLine) {
+        stopLine.setAttribute('x1', xEnd.toFixed(2));
+        stopLine.setAttribute('x2', xEnd.toFixed(2));
+      }
+      if (stopCar) {
+        stopCar.setAttribute('x', (xEnd - 12).toFixed(2));
+      }
+      if (stopLabel) {
+        const clampedX = Math.min(705, Math.max(70, xEnd));
+        stopLabel.setAttribute('x', clampedX.toFixed(2));
+        stopLabel.textContent = `${total.toFixed(1)} ft`;
+      }
+    }
+
+    function setFigure2Mode(mode) {
+      const btnSum = document.getElementById('fig2-btn-sum');
+      const btnBounds = document.getElementById('fig2-btn-bounds');
+      const grpSum = document.getElementById('fig2-group-sum');
+      const grpBounds = document.getElementById('fig2-group-bounds');
+      if (!btnSum || !btnBounds || !grpSum || !grpBounds) return;
+
+      const isSum = mode === 'sum';
+      btnSum.setAttribute('aria-pressed', isSum ? 'true' : 'false');
+      btnBounds.setAttribute('aria-pressed', isSum ? 'false' : 'true');
+      grpSum.setAttribute('opacity', isSum ? '1' : '0.45');
+      grpBounds.setAttribute('opacity', isSum ? '0.45' : '1');
+    }
+
+    function selectCheckOption(checkNum, optionIdx, isCorrect) {
+      trackActivity('check-' + checkNum);
+      const card = document.getElementById(`check-${checkNum}`);
+      const fb = document.getElementById(`check-${checkNum}-feedback`);
+      if (!card || !fb) return;
+
+      const buttons = card.querySelectorAll('.check-option');
+      buttons.forEach((btn, idx) => {
+        btn.classList.remove('is-correct', 'is-incorrect');
+        if (idx === optionIdx) {
+          btn.classList.add(isCorrect ? 'is-correct' : 'is-incorrect');
+        }
+      });
+
+      const list = CHECK_FEEDBACK[checkNum] || [];
+      fb.textContent = list[optionIdx] || ``;
+      fb.classList.remove('is-correct', 'is-incorrect');
+      fb.classList.add(isCorrect ? 'is-correct' : 'is-incorrect');
+      fb.removeAttribute('hidden');
+    }
+
+    /* Key Term Popovers (never scroll page on open or close) */
+    function openTermPopover(chip) {
+      const popover = document.getElementById('term-popover');
+      const titleEl = document.getElementById('term-popover-title');
+      const defEl = document.getElementById('term-popover-def');
+      const closeBtn = document.getElementById('term-popover-close');
+      if (!popover || !titleEl || !defEl || !closeBtn) return;
+
+      const key = (chip.getAttribute('data-term') || '').toLowerCase();
+      const def = TERM_DEFINITIONS[key];
+      if (!def) return;
+
+      if (activeTermChip && activeTermChip !== chip) {
+        activeTermChip.setAttribute('aria-expanded', 'false');
+      }
+
+      activeTermChip = chip;
+      chip.setAttribute('aria-expanded', 'true');
+      titleEl.textContent = chip.textContent;
+      defEl.textContent = def;
+
+      popover.removeAttribute('hidden');
+      popover.style.visibility = 'hidden';
+      popover.style.top = '0px';
+      popover.style.left = '0px';
+
+      const chipRect = chip.getBoundingClientRect();
+      const popRect = popover.getBoundingClientRect();
+      const margin = 12;
+
+      let top = chipRect.bottom + 8;
+      if (top + popRect.height > window.innerHeight - margin) {
+        top = Math.max(margin, chipRect.top - popRect.height - 8);
+      }
+
+      let left = chipRect.left;
+      if (left + popRect.width > window.innerWidth - margin) {
+        left = window.innerWidth - popRect.width - margin;
+      }
+      left = Math.max(margin, left);
+
+      popover.style.top = `${Math.round(top)}px`;
+      popover.style.left = `${Math.round(left)}px`;
+      popover.style.visibility = 'visible';
+
+      closeBtn.focus({ preventScroll: true });
+    }
+
+    function closeTermPopover(restoreFocus) {
+      const popover = document.getElementById('term-popover');
+      if (!popover || popover.hasAttribute('hidden')) return;
+      popover.setAttribute('hidden', '');
+      if (activeTermChip) {
+        activeTermChip.setAttribute('aria-expanded', 'false');
+        if (restoreFocus) {
+          activeTermChip.focus({ preventScroll: true });
+        }
+        activeTermChip = null;
+      }
+    }
+
+    /* Highlight & Note Engine */
+    function getOrderedBlocks() {
+      const reading = document.getElementById('reading-content');
+      if (!reading) return [];
+      return Array.from(reading.querySelectorAll('[data-block-id]'));
+    }
+
+    function getHeadingForBlock(block) {
+      const section = block.closest('section');
+      if (!section) return `Judged by Results`;
+      return section.getAttribute('data-section-title') || `Judged by Results`;
+    }
+
+    function getBlockOrderIndex(blockId) {
+      const blocks = getOrderedBlocks();
+      return blocks.findIndex((b) => b.getAttribute('data-block-id') === blockId);
+    }
+
+    function clearRenderedHighlights() {
+      const reading = document.getElementById('reading-content');
+      if (!reading) return;
+      const marks = reading.querySelectorAll('mark.hl-mark');
+      marks.forEach((mark) => {
+        const parent = mark.parentNode;
+        if (!parent) return;
+        while (mark.firstChild) {
+          parent.insertBefore(mark.firstChild, mark);
+        }
+        parent.removeChild(mark);
+        parent.normalize();
+      });
+    }
+
+    function wrapRangeInBlock(block, startOffset, endOffset, hlId, color) {
+      if (endOffset <= startOffset) return;
+      const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+      const segments = [];
+      let pos = 0;
+      let node;
+      while ((node = walker.nextNode())) {
+        const len = node.nodeValue.length;
+        const nodeStart = pos;
+        const nodeEnd = pos + len;
+        if (nodeEnd > startOffset && nodeStart < endOffset) {
+          const s = Math.max(0, startOffset - nodeStart);
+          const e = Math.min(len, endOffset - nodeStart);
+          if (e > s) {
+            segments.push({ node, start: s, end: e });
+          }
+        }
+        pos = nodeEnd;
+      }
+
+      segments.forEach((seg) => {
+        const target = seg.node;
+        const after = target.splitText(seg.start);
+        after.splitText(seg.end - seg.start);
+        const mark = document.createElement('mark');
+        mark.className = 'hl-mark';
+        mark.setAttribute('data-hl-id', hlId);
+        mark.setAttribute('data-color', color);
+        after.parentNode.insertBefore(mark, after);
+        mark.appendChild(after);
+      });
+    }
+
+    function renderAllHighlights() {
+      clearRenderedHighlights();
+      const blocksById = new Map();
+      getOrderedBlocks().forEach((b) => {
+        blocksById.set(b.getAttribute('data-block-id'), b);
+      });
+
+      const sorted = [...appState.highlights].sort((a, b) => (a.order || 0) - (b.order || 0));
+      sorted.forEach((hl) => {
+        const segs = Array.isArray(hl.segments) ? hl.segments : [];
+        segs.forEach((seg) => {
+          const block = blocksById.get(seg.blockId);
+          if (block) {
+            wrapRangeInBlock(block, seg.startOffset, seg.endOffset, hl.id, hl.color);
+          }
+        });
+      });
+
+      updateRailUI();
+    }
+
+    function computeSegmentsFromSelection(range) {
+      const reading = document.getElementById('reading-content');
+      if (!reading) return null;
+      if (!reading.contains(range.commonAncestorContainer)) return null;
+
+      const blocks = getOrderedBlocks();
+      const segments = [];
+      let combinedText = [];
+
+      blocks.forEach((block, idx) => {
+        if (!range.intersectsNode(block)) return;
+        const fullLen = block.textContent.length;
+        if (fullLen === 0) return;
+
+        let startOffset = 0;
+        if (block.contains(range.startContainer)) {
+          const pre = document.createRange();
+          pre.selectNodeContents(block);
+          pre.setEnd(range.startContainer, range.startOffset);
+          startOffset = pre.toString().length;
+        }
+
+        let endOffset = fullLen;
+        if (block.contains(range.endContainer)) {
+          const preEnd = document.createRange();
+          preEnd.selectNodeContents(block);
+          preEnd.setEnd(range.endContainer, range.endOffset);
+          endOffset = preEnd.toString().length;
+        }
+
+        if (endOffset > startOffset) {
+          const textSlice = block.textContent.slice(startOffset, endOffset).trim();
+          if (textSlice) {
+            segments.push({
+              blockId: block.getAttribute('data-block-id'),
+              blockIdx: idx,
+              startOffset,
+              endOffset
+            });
+            combinedText.push(textSlice);
+          }
+        }
+      });
+
+      if (segments.length === 0) return null;
+      const firstBlock = blocks[segments[0].blockIdx];
+      return {
+        segments,
+        text: combinedText.join(' '),
+        heading: getHeadingForBlock(firstBlock),
+        order: segments[0].blockIdx * 100000 + segments[0].startOffset
+      };
+    }
+
+    function showSelectionToolbarForRange(range) {
+      const toolbar = document.getElementById('selection-toolbar');
+      const noteBox = document.getElementById('toolbar-note-box');
+      const noteInput = document.getElementById('toolbar-note-input');
+      if (!toolbar || !noteBox || !noteInput) return;
+
+      const info = computeSegmentsFromSelection(range);
+      if (!info) {
+        hideSelectionToolbar();
+        return;
+      }
+
+      pendingSelectionSegments = info;
+      noteBox.setAttribute('hidden', '');
+      noteInput.value = '';
+
+      toolbar.removeAttribute('hidden');
+      toolbar.style.visibility = 'hidden';
+
+      const rect = range.getBoundingClientRect();
+      const tbRect = toolbar.getBoundingClientRect();
+      const margin = 12;
+
+      let top = rect.top - tbRect.height - 8;
+      if (top < margin) {
+        top = Math.min(window.innerHeight - tbRect.height - margin, rect.bottom + 8);
+      }
+
+      let left = rect.left + rect.width / 2 - tbRect.width / 2;
+      left = Math.max(margin, Math.min(window.innerWidth - tbRect.width - margin, left));
+
+      toolbar.style.top = `${Math.round(top)}px`;
+      toolbar.style.left = `${Math.round(left)}px`;
+      toolbar.style.visibility = 'visible';
+    }
+
+    function hideSelectionToolbar() {
+      const toolbar = document.getElementById('selection-toolbar');
+      const noteBox = document.getElementById('toolbar-note-box');
+      if (toolbar) toolbar.setAttribute('hidden', '');
+      if (noteBox) noteBox.setAttribute('hidden', '');
+      pendingSelectionSegments = null;
+    }
+
+    function applyHighlightFromSelection(color) {
+      if (!pendingSelectionSegments) return;
+      const newHl = {
+        id: `hl-${Date.now()}-${Math.floor(Math.random() * 10000)}`,
+        color: color || 'gold',
+        text: pendingSelectionSegments.text,
+        heading: pendingSelectionSegments.heading,
+        order: pendingSelectionSegments.order,
+        segments: pendingSelectionSegments.segments.map((s) => ({
+          blockId: s.blockId,
+          startOffset: s.startOffset,
+          endOffset: s.endOffset
+        })),
+        note: ''
+      };
+      appState.highlights.push(newHl);
+      const sel = window.getSelection();
+      if (sel) sel.removeAllRanges();
+      hideSelectionToolbar();
+      renderAllHighlights();
+      persistState();
+    }
+
+    function openSelectionNoteBox() {
+      const noteBox = document.getElementById('toolbar-note-box');
+      const noteInput = document.getElementById('toolbar-note-input');
+      const toolbar = document.getElementById('selection-toolbar');
+      if (!noteBox || !noteInput || !toolbar || !pendingSelectionSegments) return;
+
+      noteBox.removeAttribute('hidden');
+      const tbRect = toolbar.getBoundingClientRect();
+      const margin = 12;
+      if (tbRect.bottom > window.innerHeight - margin) {
+        toolbar.style.top = `${Math.max(margin, window.innerHeight - tbRect.height - margin)}px`;
+      }
+      noteInput.focus({ preventScroll: true });
+    }
+
+    function saveHighlightWithNote() {
+      if (!pendingSelectionSegments) return;
+      const noteInput = document.getElementById('toolbar-note-input');
+      const noteVal = noteInput ? noteInput.value.trim() : '';
+      const newHl = {
+        id: `hl-${Date.now()}-${Math.floor(Math.random() * 10000)}`,
+        color: 'gold',
+        text: pendingSelectionSegments.text,
+        heading: pendingSelectionSegments.heading,
+        order: pendingSelectionSegments.order,
+        segments: pendingSelectionSegments.segments.map((s) => ({
+          blockId: s.blockId,
+          startOffset: s.startOffset,
+          endOffset: s.endOffset
+        })),
+        note: noteVal
+      };
+      appState.highlights.push(newHl);
+      appState.notepadOpen = true;
+      const sel = window.getSelection();
+      if (sel) sel.removeAllRanges();
+      hideSelectionToolbar();
+      renderAllHighlights();
+      persistState();
+    }
+
+    /* Notepad & Rail */
+    function toggleNotepad() {
+      appState.notepadOpen = !appState.notepadOpen;
+      updateRailUI();
+      persistState();
+    }
+
+    function startEditHighlight(id) {
+      editingHighlightId = id;
+      updateRailUI();
+    }
+
+    function cancelEditHighlight() {
+      editingHighlightId = null;
+      updateRailUI();
+    }
+
+    function saveEditHighlight(id) {
+      const ta = document.getElementById(`edit-note-${id}`);
+      if (!ta) return;
+      const item = appState.highlights.find((h) => h.id === id);
+      if (item) {
+        item.note = ta.value.trim();
+      }
+      editingHighlightId = null;
+      updateRailUI();
+      persistState();
+    }
+
+    function deleteHighlight(id) {
+      appState.highlights = appState.highlights.filter((h) => h.id !== id);
+      if (editingHighlightId === id) editingHighlightId = null;
+      renderAllHighlights();
+      persistState();
+    }
+
+    function updateRailUI() {
+      const hlCount = document.getElementById('highlight-count');
+      const noteCount = document.getElementById('note-count');
+      const panel = document.getElementById('notepad-panel');
+      const toggleBtn = document.getElementById('notepad-toggle');
+      const emptyEl = document.getElementById('notepad-empty');
+      const listEl = document.getElementById('notepad-list');
+
+      const sorted = [...appState.highlights].sort((a, b) => (a.order || 0) - (b.order || 0));
+      const notesTotal = sorted.filter((h) => h.note && h.note.trim().length > 0).length;
+
+      if (hlCount) hlCount.textContent = String(sorted.length);
+      if (noteCount) noteCount.textContent = String(notesTotal);
+
+      if (panel && toggleBtn) {
+        if (appState.notepadOpen) {
+          panel.removeAttribute('hidden');
+          toggleBtn.setAttribute('aria-expanded', 'true');
+        } else {
+          panel.setAttribute('hidden', '');
+          toggleBtn.setAttribute('aria-expanded', 'false');
+        }
+      }
+
+      if (!listEl || !emptyEl) return;
+      listEl.innerHTML = '';
+
+      if (sorted.length === 0) {
+        emptyEl.removeAttribute('hidden');
+        return;
+      }
+      emptyEl.setAttribute('hidden', '');
+
+      sorted.forEach((hl) => {
+        const li = document.createElement('li');
+        li.className = 'note-item';
+        li.setAttribute('data-color', hl.color || 'gold');
+
+        const meta = document.createElement('div');
+        meta.className = 'note-item-meta';
+
+        const colorTag = document.createElement('span');
+        colorTag.className = 'note-color-tag';
+        colorTag.textContent = COLOR_LABELS[hl.color] || `Gold`;
+
+        meta.appendChild(colorTag);
+        li.appendChild(meta);
+
+        const quote = document.createElement('p');
+        quote.className = 'note-quote';
+        const snippet = hl.text.length > 140 ? `${hl.text.slice(0, 137)}...` : hl.text;
+        quote.textContent = `"${snippet}"`;
+        li.appendChild(quote);
+
+        if (editingHighlightId === hl.id) {
+          const ta = document.createElement('textarea');
+          ta.className = 'note-edit-area';
+          ta.id = `edit-note-${hl.id}`;
+          ta.value = hl.note || '';
+          ta.setAttribute('aria-label', 'Edit note');
+          li.appendChild(ta);
+
+          const editActions = document.createElement('div');
+          editActions.className = 'note-item-actions';
+
+          const saveBtn = document.createElement('button');
+          saveBtn.type = 'button';
+          saveBtn.className = 'btn btn-compact btn-primary';
+          saveBtn.textContent = `Save`;
+          saveBtn.onclick = function() { saveEditHighlight(hl.id); };
+
+          const cancelBtn = document.createElement('button');
+          cancelBtn.type = 'button';
+          cancelBtn.className = 'btn btn-compact';
+          cancelBtn.textContent = `Cancel`;
+          cancelBtn.onclick = function() { cancelEditHighlight(); };
+
+          editActions.appendChild(saveBtn);
+          editActions.appendChild(cancelBtn);
+          li.appendChild(editActions);
+        } else {
+          if (hl.note && hl.note.trim()) {
+            const noteBody = document.createElement('p');
+            noteBody.className = 'note-body';
+            noteBody.textContent = hl.note;
+            li.appendChild(noteBody);
+          }
+
+          const actions = document.createElement('div');
+          actions.className = 'note-item-actions';
+
+          const editBtn = document.createElement('button');
+          editBtn.type = 'button';
+          editBtn.className = 'btn btn-compact';
+          editBtn.textContent = `Edit`;
+          editBtn.onclick = function() { startEditHighlight(hl.id); };
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'btn btn-compact';
+          delBtn.textContent = `Delete`;
+          delBtn.onclick = function() { deleteHighlight(hl.id); };
+
+          actions.appendChild(editBtn);
+          actions.appendChild(delBtn);
+          li.appendChild(actions);
+        }
+
+        listEl.appendChild(li);
+      });
+    }
+
+    function exportMarkdown() {
+      const sorted = [...appState.highlights].sort((a, b) => (a.order || 0) - (b.order || 0));
+      const lines = [
+        `# Only the Just Are Free - Judged by Results`,
+        ``,
+        `Applied Ethics - Unit 3 - Chapter 5`,
+        ``
+      ];
+
+      if (sorted.length === 0) {
+        lines.push(`No highlights or notes recorded.`);
+      } else {
+        let lastHeading = '';
+        sorted.forEach((hl) => {
+          const heading = hl.heading || `Section I. Judged by Results`;
+          if (heading !== lastHeading) {
+            lines.push(`## ${heading}`, ``);
+            lastHeading = heading;
+          }
+          const colorName = COLOR_LABELS[hl.color] || `Gold`;
+          lines.push(`- [${colorName}] "${hl.text}"`);
+          if (hl.note && hl.note.trim()) {
+            lines.push(` - Note: ${hl.note.trim()}`);
+          }
+          lines.push(``);
+        });
+      }
+
+      const md = lines.join(`\n`);
+      const statusEl = document.getElementById('rail-status');
+
+      {
+        const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'judged-by-results-notes.md';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      if (statusEl) {
+        statusEl.textContent = `Exported Markdown.`;
+      }
+    }
+
+    /* Reading Scroll Progress */
+    function updateReadingProgress() {
+      const reading = document.getElementById('reading-content');
+      const pctEl = document.getElementById('progress-pct');
+      const fillEl = document.getElementById('progress-fill');
+      const secEl = document.getElementById('active-section-name');
+      if (!reading || !pctEl || !fillEl || !secEl) return;
+
+      const rect = reading.getBoundingClientRect();
+      const totalScrollable = Math.max(1, reading.offsetHeight - window.innerHeight * 0.65);
+      const progressed = Math.max(0, -rect.top + window.innerHeight * 0.2);
+      const pct = Math.max(0, Math.min(100, Math.round((progressed / totalScrollable) * 100)));
+
+      const trk = loadTracker();
+      if (pct > trk.maxPct) { trk.maxPct = pct; saveTracker(trk); }
+      pctEl.textContent = `${trk.maxPct}%`;
+      fillEl.style.width = `${trk.maxPct}%`;
+
+      const sections = Array.from(reading.querySelectorAll('section[data-section-title]'));
+      let currentTitle = `Section I. Judged by Results`;
+      const threshold = window.innerHeight * 0.3;
+      sections.forEach((sec) => {
+        const sRect = sec.getBoundingClientRect();
+        if (sRect.top <= threshold) {
+          currentTitle = sec.getAttribute('data-section-title') || currentTitle;
+        }
+      });
+      secEl.textContent = currentTitle;
+    }
+
+    /* Persistence: browser localStorage, works on any host (Canva/gellasch.com) */
+    const STORAGE_KEY = 'aec5s01-notes-v1';
+    function persistState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          highlights: appState.highlights,
+          notepadOpen: appState.notepadOpen
+        }));
+      } catch (err) { /* storage unavailable: notes stay for this visit only */ }
+    }
+
+    function restoreState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+        if (saved && Array.isArray(saved.highlights)) appState.highlights = saved.highlights;
+        if (saved && typeof saved.notepadOpen === 'boolean') appState.notepadOpen = saved.notepadOpen;
+      } catch (err) { /* ignore corrupt state */ }
+    }
+
+
+    /* ---------- Tracker (terms, activities, sources) ---------- */
+    const TRACK_KEY = 'aec5s01-tracker-v1';
+    const TOTAL_TERMS = new Set(Array.from(document.querySelectorAll('.term-chip')).map(function(c){return c.getAttribute('data-term');})).size;
+    const ACTIVITY_IDS = ['predict-ans-1','predict-ans-2','fig1-slider','check-1','check-2','share-slider'];
+    const TOTAL_ACTIVITIES = ACTIVITY_IDS.length + 1; /* plus the written response */
+    const TOTAL_BOOKS = document.querySelectorAll('.bookshelf-link').length;
+    function loadTracker() {
+      try {
+        const raw = localStorage.getItem(TRACK_KEY);
+        const t = raw ? JSON.parse(raw) : null;
+        if (t && typeof t === 'object') return Object.assign({ terms: [], activities: [], books: [], maxPct: 0, focusLoss: 0, firstSeen: Date.now() }, t);
+      } catch (err) {}
+      return { terms: [], activities: [], books: [], maxPct: 0, focusLoss: 0, firstSeen: Date.now() };
+    }
+    function saveTracker(t) { try { localStorage.setItem(TRACK_KEY, JSON.stringify(t)); } catch (err) {} }
+    function addUnique(list, v) { if (v && list.indexOf(v) === -1) list.push(v); }
+    function trackTerm(term) { const t = loadTracker(); addUnique(t.terms, term); saveTracker(t); renderTracker(); }
+    function trackActivity(id) { const t = loadTracker(); addUnique(t.activities, id); saveTracker(t); renderTracker(); }
+    function trackBook(id) { const t = loadTracker(); addUnique(t.books, id); saveTracker(t); renderTracker(); }
+    function trackFocusLoss() { const t = loadTracker(); t.focusLoss = (t.focusLoss || 0) + 1; saveTracker(t); }
+    function renderTracker() {
+      const t = loadTracker();
+      const a = document.getElementById('trk-terms'); if (a) a.textContent = t.terms.length + ' / ' + TOTAL_TERMS;
+      const b = document.getElementById('trk-acts'); if (b) b.textContent = t.activities.length + ' / ' + TOTAL_ACTIVITIES;
+      const c = document.getElementById('trk-books'); if (c) c.textContent = t.books.length + ' / ' + TOTAL_BOOKS;
+    }
+
+    /* ---------- Bookshelf ---------- */
+    function initBookshelf() {
+      document.querySelectorAll('.bookshelf-link').forEach(function(a) {
+        a.addEventListener('click', function() { trackBook(a.getAttribute('data-book')); });
+      });
+    }
+
+    /* ---------- Figure 2: one sum, two people (illustrative curves) ---------- */
+    const SHEILA = function(s) { return 3 * Math.sqrt(s); };
+    const GLORIA = function(s) { return 0.7 * Math.sqrt(100 - s); };
+    const BEST_SHARE = (function() {
+      let best = 0, bestVal = -1;
+      for (let s = 0; s <= 100; s++) { const v = SHEILA(s) + GLORIA(s); if (v > bestVal) { bestVal = v; best = s; } }
+      return best;
+    })();
+    function updateSharing(raw) {
+      trackActivity('share-slider');
+      const s = Math.max(0, Math.min(100, Number(raw)));
+      const u1 = SHEILA(s), u2 = GLORIA(100 - s), tot = u1 + u2;
+      const shareOut = document.getElementById('share-out'); if (shareOut) shareOut.textContent = '$' + s;
+      document.getElementById('sh-u').textContent = u1.toFixed(1);
+      document.getElementById('gl-u').textContent = u2.toFixed(1);
+      document.getElementById('tot-u').textContent = tot.toFixed(1);
+      document.getElementById('sh-bar').style.width = (u1 / SHEILA(100) * 100).toFixed(1) + '%';
+      document.getElementById('gl-bar').style.width = (u2 / SHEILA(100) * 100).toFixed(1) + '%';
+      const note = document.getElementById('share-note');
+      if (s === BEST_SHARE) {
+        note.textContent = 'This split gives the largest total. Gloria receives $' + (100 - s) + ', and her well-being is close to nothing.';
+      } else if (s === 50) {
+        note.textContent = 'An equal split. Gloria\'s well-being is higher than at the largest total, and the total is lower.';
+      } else if (s === 0) {
+        note.textContent = 'All of the money goes to Gloria. Sheila\'s well-being disappears from the sum.';
+      } else {
+        note.textContent = 'Move the slider to see how the total and each person\'s share change.';
+      }
+    }
+
+    /* ---------- Assessment ---------- */
+    const ASSESS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzQgvUdldl0QqNcxXKa5a1t0Z8EHpj3WKKXx0x2UBjCdzY8oJgNqG1Ao3MyoncLtO9GBA/exec';
+    function checkAssessReady() {
+      const wrote = document.getElementById('written-item').value.trim();
+      document.getElementById('written-count').textContent = String(document.getElementById('written-item').value.length);
+      const answered = document.querySelectorAll('#assess-form input[type="radio"]:checked').length;
+      const name = document.getElementById('student-name').value.trim();
+      const ready = answered === 10 && wrote.length >= 10 && name.length >= 2;
+      document.getElementById('assess-submit').disabled = !ready;
+      if (answered > 0) trackActivity('assessment');
+      return ready;
+    }
+    function b64url(obj) {
+      const s = unescape(encodeURIComponent(JSON.stringify(obj)));
+      return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+    function scriptTagSubmit(url, payload) {
+      return new Promise(function(resolve, reject) {
+        const cb = 'aeCb' + Math.random().toString(36).slice(2);
+        const s = document.createElement('script');
+        const done = function() { delete window[cb]; s.remove(); clearTimeout(t); };
+        const t = setTimeout(function() { done(); reject(new Error('timeout')); }, 15000);
+        window[cb] = function(data) { done(); resolve(data); };
+        s.onerror = function() { done(); reject(new Error('network')); };
+        s.src = url + (url.indexOf('?') >= 0 ? '&' : '?') + 'callback=' + cb + '&d=' + b64url(payload);
+        document.body.appendChild(s);
+      });
+    }
+    function submitAssessment() {
+      if (!checkAssessReady()) return;
+      const letters = [];
+      for (let n = 1; n <= 10; n++) {
+        const sel = document.querySelector('input[name="q' + n + '"]:checked');
+        letters.push(sel ? sel.value : '');
+      }
+      const t = loadTracker();
+      const now = Date.now();
+      const payload = {
+        name: document.getElementById('student-name').value.trim(),
+        block: document.getElementById('student-block').value.trim(),
+        section: 'S01',
+        answers: letters.join(''),
+        written: document.getElementById('written-item').value.trim().slice(0, 1000),
+        telemetry: {
+          submittedAt: new Date(now).toISOString(),
+          secondsOnPage: Math.round((now - t.firstSeen) / 1000),
+          progressFurthestPct: t.maxPct,
+          termsExplored: t.terms.length,
+          activitiesDone: t.activities.length,
+          sourcesOpened: t.books.length,
+          tabSwitches: t.focusLoss || 0,
+          highlights: (appState.highlights || []).length,
+          notes: (appState.highlights || []).filter(function(x){ return x.note && x.note.trim(); }).length,
+          userAgent: navigator.userAgent,
+          language: navigator.language,
+          timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+          screen: screen.width + 'x' + screen.height,
+          viewport: window.innerWidth + 'x' + window.innerHeight,
+          referrer: document.referrer || ''
+        }
+      };
+      const btn = document.getElementById('assess-submit');
+      const status = document.getElementById('assess-status');
+      btn.disabled = true; status.textContent = 'Sending...';
+      scriptTagSubmit(ASSESS_ENDPOINT, payload).then(function(r) {
+        const out = document.getElementById('assess-result');
+        out.removeAttribute('hidden');
+        if (r && r.ok) {
+          out.textContent = 'Your score: ' + r.score + '%. Your instructor will review the written response.';
+          status.textContent = '';
+        } else {
+          out.textContent = 'Not submitted (' + ((r && r.error) || 'unknown') + '). Check the name and block fields, then try again.';
+          btn.disabled = false; status.textContent = '';
+        }
+      }).catch(function(e) {
+        status.textContent = 'Could not reach the scorer. Please try again. (' + e.message + ')';
+        btn.disabled = false;
+      });
+    }
+
+    /* Initialization & Event Listeners */
+    async function initApp() {
+      updateStoppingFigure(25);
+      updateSharing(50);
+      initBookshelf();
+      renderTracker();
+
+      const chips = document.querySelectorAll('.term-chip');
+      chips.forEach((chip) => {
+        chip.setAttribute('aria-expanded', 'false');
+        chip.addEventListener('click', function(e) {
+          e.stopPropagation();
+          if (activeTermChip === chip) {
+            closeTermPopover(false);
+          } else {
+            openTermPopover(chip); trackTerm(chip.getAttribute('data-term'));
+          }
+        });
+      });
+
+      document.addEventListener('click', function(e) {
+        const popover = document.getElementById('term-popover');
+        if (popover && !popover.hasAttribute('hidden')) {
+          if (!popover.contains(e.target) && !(e.target.closest && e.target.closest('.term-chip'))) {
+            closeTermPopover(false);
+          }
+        }
+
+        const toolbar = document.getElementById('selection-toolbar');
+        if (toolbar && !toolbar.hasAttribute('hidden')) {
+          if (!toolbar.contains(e.target)) {
+            const sel = window.getSelection();
+            if (!sel || sel.isCollapsed) {
+              hideSelectionToolbar();
+            }
+          }
+        }
+      });
+
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+          closeTermPopover(true);
+          hideSelectionToolbar();
+        }
+      });
+
+      const reading = document.getElementById('reading-content');
+      if (reading) {
+        reading.addEventListener('mouseup', function() {
+          setTimeout(function() {
+            const sel = window.getSelection();
+            if (!sel || sel.isCollapsed || sel.rangeCount === 0) return;
+            const range = sel.getRangeAt(0);
+            if (range.toString().trim().length === 0) return;
+            showSelectionToolbarForRange(range);
+          }, 10);
+        });
+
+        reading.addEventListener('keyup', function(e) {
+          if (!e.shiftKey) return;
+          const sel = window.getSelection();
+          if (!sel || sel.isCollapsed || sel.rangeCount === 0) return;
+          const range = sel.getRangeAt(0);
+          if (range.toString().trim().length === 0) return;
+          showSelectionToolbarForRange(range);
+        });
+      }
+
+      let selectionTimer = null;
+      document.addEventListener('selectionchange', function() {
+        const toolbar = document.getElementById('selection-toolbar');
+        const noteBox = document.getElementById('toolbar-note-box');
+        if (toolbar && document.activeElement && toolbar.contains(document.activeElement)) return;
+        if (noteBox && !noteBox.hasAttribute('hidden')) return;
+
+        clearTimeout(selectionTimer);
+        selectionTimer = setTimeout(function() {
+          const sel = window.getSelection();
+          if (!sel || sel.isCollapsed || sel.rangeCount === 0) return;
+          const range = sel.getRangeAt(0);
+          if (!reading || !reading.contains(range.commonAncestorContainer)) return;
+          if (range.toString().trim().length === 0) return;
+          showSelectionToolbarForRange(range);
+        }, 120);
+      });
+
+      window.addEventListener('scroll', updateReadingProgress, { passive: true });
+      document.addEventListener('visibilitychange', function() { if (document.hidden) trackFocusLoss(); });
+      window.addEventListener('resize', updateReadingProgress, { passive: true });
+
+      restoreState();
+      renderAllHighlights();
+      updateReadingProgress();
+
+    }
+
+    /* Missing portrait files fall back to a monogram (capture-phase listener catches image errors) */
+    document.addEventListener('error', function(e) {
+      const img = e.target;
+      if (img && img.tagName === 'IMG' && img.parentElement && img.parentElement.classList.contains('portrait-frame')) {
+        img.parentElement.classList.add('is-missing');
+      }
+    }, true);
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
