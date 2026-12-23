@@ -1275,8 +1275,8 @@
     .sort-feedback { font-size:.95rem; margin-top:.3rem; color:var(--positive); }
     .sort-feedback.bad { color:var(--primary); }
     @media (max-width:600px){ .corner-tl{height:2.6rem} .corner-tr{height:1.5rem} .mark-emblem,.mark-logo{display:none} }
-        .outside-figure { margin: var(--space-md) 0 var(--space-lg); }
-    .outside-figure img { width:100%; max-width:26.7rem; height:auto; display:block; border:1px solid var(--outline); outline:4px solid var(--surface-container-low); outline-offset:-1px; padding:.3rem; background:#fff; }
+        .outside-figure { margin: var(--space-md) auto var(--space-lg); text-align:center; display:block; }
+    .outside-figure img { margin:0 auto; width:100%; max-width:26.7rem; height:auto; display:block; border:1px solid var(--outline); outline:4px solid var(--surface-container-low); outline-offset:-1px; padding:.3rem; background:#fff; }
     .outside-figure figcaption { font-size:.8rem; color:var(--positive); margin-top:.25rem; }
     
     a.portrait-link { display:block; text-decoration:none; border:0; }
@@ -1306,7 +1306,8 @@
     .ward-secret { display:block; margin:.5rem 0; font-size:.92rem; }
     .ward-result { margin:.4rem 0 0; font-size:.95rem; color: var(--positive); }
         .media-figure video { max-width: 26.7rem !important; width: 26.7rem !important; }
-    .outside-figure img { max-width: 26.7rem !important; width: 26.7rem !important; }
+    .outside-figure img { max-width: 26.7rem !important; width: 26.7rem !important; margin: 0 auto !important; display:block !important; }
+    .outside-figure figcaption { text-align:center; }
         .bookshelf-list li { display: flow-root; margin: 0 0 1rem; }
     .bookshelf-link img.book-cover { float:left; }
     img, video { box-sizing: border-box; }
@@ -1322,6 +1323,27 @@
     .pr-track { background:var(--hl-green); height:.9rem; display:block; }
     .pr-fill { display:block; height:100%; }
     .pr-num { font-family:var(--font-mono); text-align:right; }
+        .proc-legend { display:grid; grid-template-columns: 1fr 1fr; gap:.25rem .9rem; font-size:.9rem; margin:0 0 .6rem; }
+    .proc-legend span { display:flex; align-items:center; gap:.4rem; }
+    .sw { display:inline-block; width:1.6rem; height:0; border-top:3px solid; flex-shrink:0; }
+    .sw-short { border-color:#6B1424; }
+    .sw-long { border-color:#0D666C; }
+    .sw-shade { border-top:0; height:.8rem; width:1.6rem; background:rgba(13,102,108,.18); border-color:transparent; }
+    .sw-dash { border-top:2px dashed #1F1A17; }
+    @media (max-width:600px){ .proc-legend { grid-template-columns:1fr; } }
+        .proc-photo { margin: 0 auto var(--space-md); text-align:center; }
+    .proc-photo img { display:block; margin:0 auto; width:100%; max-width:26.7rem; border:2px solid var(--outline); outline:1px solid var(--outline-variant); outline-offset:4px; background:#fff; }
+        table.pillars-table { border-collapse: separate; border-spacing: 0; width: 100%; border: 1px solid var(--outline); }
+    table.pillars-table thead th { background: var(--positive); color: var(--background); font-family: var(--font-label); text-transform: uppercase; letter-spacing: .06em; font-size: var(--label-size); padding: .55rem .6rem; text-align: left; }
+    table.pillars-table tbody td { padding: .55rem .6rem; vertical-align: top; border-top: 1px solid var(--outline-variant); }
+    table.pillars-table tbody tr:nth-child(odd) td { background: var(--surface-container-low); }
+    table.pillars-table tbody tr:nth-child(even) td { background: var(--background); }
+    table.pillars-table tbody tr td:first-child { border-left: 5px solid; font-weight: 700; }
+    table.pillars-table tbody tr:nth-child(1) td:first-child { border-left-color: var(--primary); color: var(--primary); }
+    table.pillars-table tbody tr:nth-child(2) td:first-child { border-left-color: var(--term-accent); color: var(--term-accent); }
+    table.pillars-table tbody tr:nth-child(3) td:first-child { border-left-color: var(--positive); color: var(--positive); }
+    table.pillars-table tbody tr:nth-child(4) td:first-child { border-left-color: var(--outline); color: #7A5C1E; }
+    table.pillars-table tbody td:nth-child(3) { color: var(--primary); }
     </style>
 </head>
 <body>
@@ -1481,9 +1503,9 @@
         </div>
 </section>
 
-        <section data-section-title="Consequentialism's Modular Structure">
+        <section data-section-title="The Shape of Consequentialism">
           <div class="prose-measure clearfix">
-            <h2>The Claim: Consequentialism and Its Modular Structure</h2>
+            <h2>The Shape of Consequentialism</h2>
 
             <p data-block-id="b-9">So now let’s see what happens when moral authority moves out of an act’s character or an agent’s duty, and recenters itself on outcomes. On the <em>results</em> of the act. No one thing can be right or wrong in itself. An act is considered “right” whenever it leaves the world with a higher level of general well-being than any other alternative act would have.</p>
             <audio class="para-audio" data-para="b-9" preload="none"></audio>
@@ -1598,13 +1620,18 @@
               <p data-block-id="b-31"><strong>Lived vs. Remembered Utility:</strong> Daniel Kahneman proposes <button type="button" class="term-chip" data-term="objective happiness">objective happiness</button> as the lived counterpart to memory. Most surveys instead capture <button type="button" class="term-chip" data-term="remembered utility">remembered utility</button>, which follows the <button type="button" class="term-chip" data-term="peak-end rule">Peak-End rule</button> and <button type="button" class="term-chip" data-term="duration neglect">duration neglect</button>. In Kahneman and Redelmeier’s colonoscopy study (procedures ranging from 4 minutes to over an hour), remembered misery tracked peak and end pain rather than duration - leaving a consequentialist physician torn between minimizing lived pain or crafting a less painful memory.</p>
             <div class="procedure-widget" id="proc-widget">
               <p class="ward-title">Two procedures, one pain scale</p>
-              <p class="chart-note">Pain runs from 0 to 10 across the minutes of each procedure. The shaded area is the total pain actually lived through. The dashed line is the level remembered: the average of the worst moment and the last moment.</p>
+              <div class="proc-legend">
+                <span><i class="sw sw-short"></i>Short procedure, 8 minutes (never changes)</span>
+                <span><i class="sw sw-long"></i>Long procedure, 24 minutes (moves with the slider)</span>
+                <span><i class="sw sw-shade"></i>Shaded area: total pain lived through</span>
+                <span><i class="sw sw-dash"></i>Dashed line: remembered level, the average of the worst moment and the last moment</span>
+              </div>
               <canvas id="proc-canvas" width="760" height="300" class="stop-canvas" role="img" aria-label="Pain curves for an 8-minute procedure ending at 8 and a 24-minute procedure ending at the level set by the slider"></canvas>
               <label class="ward-secret">How painful is the ending of the long procedure, from 0 (none) to 8 (severe)? <strong id="proc-end-val">2</strong>
                 <input type="range" id="proc-end" min="0" max="8" step="1" value="2" oninput="procSet(this.value)" style="width:100%;margin-top:.3rem;">
               </label>
               <table class="proc-table">
-                <thead><tr><th></th><th>Lived (total pain)</th><th>Remembered</th></tr></thead>
+                <thead><tr><th></th><th>Total pain lived</th><th>Remembered level</th></tr></thead>
                 <tbody>
                   <tr><td>Short, 8 minutes</td><td id="proc-a-lived"></td><td id="proc-a-rem"></td></tr>
                   <tr><td>Long, 24 minutes</td><td id="proc-b-lived"></td><td id="proc-b-rem"></td></tr>
@@ -1689,7 +1716,7 @@
                   <button type="button" class="ward-btn" data-choice="leave" onclick="wardChoose('leave', true)">Leave the visitor alone</button>
                   <button type="button" class="ward-btn" data-choice="harvest" onclick="wardChoose('harvest', true)">Harvest the visitor</button>
                 </div>
-                <label class="ward-secret"><input type="checkbox" id="ward-secret" onchange="wardChoose(wardState.choice, true)"> Assume the secret holds</label>
+                <label class="ward-secret"><input type="checkbox" id="ward-secret" onchange="wardChoose(wardState.choice, true)"> Assume nobody finds out</label>
                 <p class="ward-result" id="ward-result"></p>
               </div>
               <p data-block-id="b-44b">By contrast, <button type="button" class="term-chip" data-term="moderate deontology">moderate deontology</button> treats rules against killing, lying, and breaking promises as genuine <button type="button" class="term-chip" data-term="constraints">constraints</button>.</p>
@@ -1713,6 +1740,7 @@
               <p data-block-id="b-52"><strong>Behavioral Psychology Perspective:</strong> Empirical research strongly favors the actualists in Jackson and Pargetter’s Procrastinate dilemma. Just like consumers who buy products assuming they will mail in a rebate coupon, humans chronically overestimate their own follow-through - making realistic self-prediction essential to avoiding foreseeable moral failures.</p>
             <div class="procedure-widget" id="procr-widget">
               <p class="ward-title">Professor Procrastinate</p>
+              <figure class="proc-photo"><img src="media/outside/procrastinate-desk.webp" alt="A professor's desk, covered in papers and books"></figure>
               <p class="chart-note">He has promised a book review. Finishing it is worth 10 units. If he accepts and does not finish, the editor loses 6 units. Declining costs nothing. The break-even point is a 37.5 percent chance of finishing.</p>
               <label class="ward-secret">What he expects to finish: <strong id="pr-f-val">90%</strong>
                 <input type="range" id="pr-forecast" min="0" max="100" step="5" value="90" oninput="procrastinateSet()" style="width:100%;">
@@ -1757,7 +1785,7 @@
                   <div class="portrait-fallback" aria-hidden="true"><span class="portrait-monogram">AG</span></div>
                 </div>
               </figure>
-            <p data-block-id="b-56"><strong>Policy Case:</strong> When happy conformity collides with freedom - as when <a class="case-link" href="https://en.wikipedia.org/wiki/Wisconsin_v._Yoder" target="_blank" rel="noopener">Old Order Amish parents</a> deny secondary schooling to train children for traditional vocations - the children grow up as happy and secure as peers, yet less free to choose other lives. A consistent utilitarian could deny any need for secondary schooling there, whereas rights theorists defend education as expanding future rational choice. Even Mill warned in <em>On Liberty</em> that an all-absorbing bureaucracy leaves citizens unable to check state power.</p>
+            <p data-block-id="b-56"><strong>Policy Case (Amy Gutmann):</strong> When happy conformity collides with freedom - as when <a class="case-link" href="https://en.wikipedia.org/wiki/Wisconsin_v._Yoder" target="_blank" rel="noopener">Old Order Amish parents</a> deny secondary schooling to train children for traditional vocations - the children grow up as happy and secure as peers, yet less free to choose other lives. A consistent utilitarian could deny any need for secondary schooling there, whereas rights theorists defend education as expanding future rational choice. Even Mill warned in <em>On Liberty</em> that an all-absorbing bureaucracy leaves citizens unable to check state power.</p>
             </aside>
 
             <p data-block-id="b-57">Each of these four questions is a place where consequentialism’s friends and critics part ways, and each one has a long history of people on both sides trying to work it out in earnest. Checking real-world outcomes fixes a broken traffic rule in a school zone and clears away arbitrary prejudice. Yet judging solely by results cannot carry morality all by itself: defining, measuring, summing, and acting on well-being forces deep collisions with justice, personal ties, and self-directed freedom.</p>
@@ -2984,13 +3012,15 @@
 
     /* ---------- The ward: outcomes follow the choice ---------- */
     const wardState = { choice: null };
-    function wardDraw(alive, dead) {
+    function wardDraw(patientsAlive, visitorAlive) {
       const box = document.getElementById('ward-cells'); if (!box) return;
       box.innerHTML = '';
       for (let i = 0; i < 6; i++) {
         const c = document.createElement('span');
-        c.className = 'ward-cell ' + (i < 5 ? 'patient' : 'visitor') + (i < 5 ? (i < alive ? ' alive' : ' dead') : (dead ? ' dead' : ' alive'));
-        c.textContent = i < 5 ? 'P' + (i + 1) : 'V';
+        const isPatient = i < 5;
+        const alive = isPatient ? (i < patientsAlive) : visitorAlive;
+        c.className = 'ward-cell ' + (isPatient ? 'patient' : 'visitor') + (alive ? ' alive' : ' dead');
+        c.textContent = isPatient ? 'P' + (i + 1) : 'V';
         box.appendChild(c);
       }
     }
@@ -3001,10 +3031,10 @@
       const secret = document.getElementById('ward-secret').checked;
       const res = document.getElementById('ward-result');
       if (choice === 'leave') {
-        wardDraw(1, false);
+        wardDraw(0, true);
         res.textContent = 'Five patients die. The visitor lives. Trust in the hospital is untouched.';
       } else {
-        wardDraw(5, true);
+        wardDraw(5, false);
         res.textContent = secret
           ? 'Five patients live, and the visitor is dead. If the secret holds, the arithmetic stands and trust is untouched.'
           : 'Five patients live, and the visitor is dead. Once the ward learns what happened, families stop coming in, and the next patients die for lack of trust.';
@@ -3064,21 +3094,16 @@
       }
       draw(A, '#6B1424', 'rgba(107,20,36,0.14)');
       draw(B, '#0D666C', 'rgba(13,102,108,0.14)');
-      /* remembered levels: dashed lines across each procedure, plus worst and last marks */
-      function remembered(arr, color, label, yOffset) {
+      /* remembered levels: one dashed line per procedure, labelled at the left edge */
+      function remembered(arr, color) {
         const st = procStats(arr); const y = yFor(st.remembered);
         ctx.strokeStyle = color; ctx.setLineDash([6, 4]); ctx.lineWidth = 2;
         ctx.beginPath(); ctx.moveTo(xFor(0), y); ctx.lineTo(xFor(arr.length), y); ctx.stroke(); ctx.setLineDash([]);
-        ctx.fillStyle = color; ctx.font = '13px IBM Plex Mono, monospace';
-        ctx.fillText(label + ' remembered: ' + st.remembered, xFor(arr.length) - 210, y - 6 + yOffset);
+        ctx.fillStyle = color; ctx.font = 'bold 13px IBM Plex Mono, monospace';
+        ctx.fillText('remembered ' + st.remembered, xFor(0) + 6, y - 6);
       }
-      remembered(A, '#6B1424', 'Short', 0);
-      remembered(B, '#0D666C', 'Long', 0);
-      /* legend */
-      ctx.fillStyle = '#1F1A17'; ctx.fillText('Shaded area: pain lived through, minute by minute', left + 8, top + 56);
-      ctx.fillText('Dashed line: remembered (worst moment and last moment, averaged)', left + 8, top + 76);
-      ctx.fillStyle = '#6B1424'; ctx.fillText('Short procedure, 8 min', left + 8, top + 16);
-      ctx.fillStyle = '#0D666C'; ctx.fillText('Long procedure, 24 min', left + 8, top + 36);
+      remembered(A, '#6B1424');
+      remembered(B, '#0D666C');
       const a = procStats(A), b = procStats(B);
       document.getElementById('proc-a-lived').textContent = a.lived;
       document.getElementById('proc-a-rem').textContent = a.remembered;
