@@ -1276,7 +1276,7 @@
     .sort-feedback.bad { color:var(--primary); }
     @media (max-width:600px){ .corner-tl{height:2.6rem} .corner-tr{height:1.5rem} .mark-emblem,.mark-logo{display:none} }
         .outside-figure { margin: var(--space-md) 0 var(--space-lg); }
-    .outside-figure img { width:100%; max-width:40rem; height:auto; display:block; border:var(--hairline-rule); }
+    .outside-figure img { width:100%; max-width:26.7rem; height:auto; display:block; border:1px solid var(--outline); outline:4px solid var(--surface-container-low); outline-offset:-1px; padding:.3rem; background:#fff; }
     .outside-figure figcaption { font-size:.8rem; color:var(--positive); margin-top:.25rem; }
     
     a.portrait-link { display:block; text-decoration:none; border:0; }
@@ -1287,9 +1287,24 @@
         a.case-link { color: var(--term-accent); font-weight: 700; text-decoration: none; }
     a.case-link:hover { background-color: var(--hl-teal); }
         .media-figure { margin: var(--space-md) 0 var(--space-lg); }
-    .media-figure video { width:100%; max-width:40rem; display:block; background:#1F1A17; }
-        .bookshelf-link { display:flex; align-items:center; gap: var(--space-md); }
-    .book-cover { height: 4.6rem; width: auto; border: var(--hairline-rule); flex-shrink: 0; background: #fff; }
+    .media-figure video { width:100%; max-width:26.7rem; display:block; background:#1F1A17; border:1px solid var(--outline); outline:4px solid var(--surface-container-low); outline-offset:-1px; padding:.3rem; box-sizing:border-box; }
+        .bookshelf-link { display:block; }
+    .book-cover { float:left; height: 4.6rem; width: auto; margin: 0 var(--space-md) .3rem 0; border: var(--hairline-rule); background: #fff; }
+        .reply-list { margin: .3rem 0 .8rem 1.2rem; padding-left: 1rem; }
+    .reply-list li { margin-bottom: .3rem; }
+    .reply-list li::marker { color: var(--term-accent); }
+        .ward { border: var(--hairline-rule); background: var(--surface-container-low); padding: var(--space-md); margin: var(--space-md) 0; }
+    .ward-title { font-family: var(--font-label); text-transform: uppercase; letter-spacing: .08em; font-size: var(--label-size); color: var(--primary); margin: 0 0 .5rem; }
+    .ward-cells { display:flex; gap:.4rem; flex-wrap:wrap; margin-bottom:.6rem; }
+    .ward-cell { width:2.6rem; height:2.6rem; display:inline-flex; align-items:center; justify-content:center; font-family: var(--font-mono); font-size:.8rem; border:1px solid var(--outline-variant); }
+    .ward-cell.alive { background: var(--hl-green); color: var(--positive); }
+    .ward-cell.dead { background: var(--hl-burgundy); color: var(--primary); text-decoration: line-through; }
+    .ward-cell.visitor { border-color: var(--term-accent); }
+    .ward-choice { display:flex; gap:.5rem; flex-wrap:wrap; }
+    .ward-btn { background: var(--background); border:1px solid var(--term-accent); color: var(--term-accent); padding:.4rem .7rem; font:inherit; cursor:pointer; min-height:40px; }
+    .ward-btn.is-on { background: var(--term-accent); color: var(--background); }
+    .ward-secret { display:block; margin:.5rem 0; font-size:.92rem; }
+    .ward-result { margin:.4rem 0 0; font-size:.95rem; color: var(--positive); }
     </style>
 </head>
 <body>
@@ -1443,6 +1458,7 @@
         
         <div class="prose-measure">
           <h3>Ask Bentham's Question</h3>
+          <audio controls preload="metadata" src="media/audio/aclp-bentham-nonsense-upon-stilts.mp3"></audio>
           <p>Tap a law to see what Bentham would ask of it.</p>
           <div id="law-deck" class="law-deck"></div>
         </div>
@@ -1627,8 +1643,22 @@
 
             <aside class="callout-box">
               <p class="callout-title" data-block-id="b-42"><strong>Horror at the Transplant Ward vs. Deontological Constraints</strong></p>
+              <p data-block-id="b-42a">We’ve already visited this case. It opened the unit on Duty, and here it is again, seen from the other side.</p>
               <p data-block-id="b-43"><strong>The Deontological Objection:</strong> Harvesting a healthy visitor’s organs or framing an innocent prisoner strikes commonsense morality as monstrous regardless of how cleanly the five-for-one arithmetic works out.</p>
-              <p data-block-id="b-44"><strong>Three Consequentialist Replies:</strong> Consequentialists respond in one of three ways: (1) deny that killing Chuck maximizes good once hospital trust collapses; (2) bite the bullet if secrecy truly holds. Or (3) dismiss gut horror as an evolutionary habit misfiring in freak cases. By contrast, <button type="button" class="term-chip" data-term="moderate deontology">moderate deontology</button> treats rules against killing, lying, and breaking promises as genuine <button type="button" class="term-chip" data-term="constraints">constraints</button>.</p>
+              <p data-block-id="b-44"><strong>Three Consequentialist Replies:</strong> Consequentialists respond in one of three ways:</p>
+              <ul class="reply-list"><li>Deny that killing Chuck maximizes good once hospital trust collapses.</li><li>Bite the bullet if secrecy truly holds.</li><li>Dismiss gut horror as an evolutionary habit misfiring in freak cases.</li></ul>
+
+              <div class="ward" id="ward">
+                <p class="ward-title">Five patients, one visitor</p>
+                <div class="ward-cells" id="ward-cells"></div>
+                <div class="ward-choice">
+                  <button type="button" class="ward-btn" data-choice="leave" onclick="wardChoose('leave')">Leave the visitor alone</button>
+                  <button type="button" class="ward-btn" data-choice="harvest" onclick="wardChoose('harvest')">Harvest the visitor</button>
+                </div>
+                <label class="ward-secret"><input type="checkbox" id="ward-secret" onchange="wardChoose(wardState.choice)"> Assume the secret holds</label>
+                <p class="ward-result" id="ward-result"></p>
+              </div>
+              <p data-block-id="b-44b">By contrast, <button type="button" class="term-chip" data-term="moderate deontology">moderate deontology</button> treats rules against killing, lying, and breaking promises as genuine <button type="button" class="term-chip" data-term="constraints">constraints</button>.</p>
             </aside>
 
             <p data-block-id="b-45">Consequentialism’s sharpest counterpunch is <button type="button" class="term-chip" data-term="negative responsibility">negative responsibility</button>. If Mary walks past a car crash without calling an ambulance, she is morally accountable for the preventable harm. Apply that same logic to Friday night, and buying a movie ticket instead of donating to save a child’s life becomes morally forbidden - the <button type="button" class="term-chip" data-term="demandingness">demandingness</button> objection.</p>
@@ -1673,7 +1703,12 @@
             <aside class="callout-box primary-quote">
               <p class="callout-title" data-block-id="b-54"><strong>Mill on Custom vs. the Old Order Amish Clash</strong></p>
               <p class="quote-text" data-block-id="b-55">John Stuart Mill (<em>On Liberty</em>): <em>“Where the traditions or customs of other people are the rule of conduct, there is wanting one of the principal ingredients of human happiness.”</em></p>
-              <figure class="portrait portrait-right"><a class="portrait-link" href="https://en.wikipedia.org/wiki/Amy_Gutmann" target="_blank" rel="noopener"><img src="media/portraits/gutmann-R.webp" alt="Watercolor portrait of Amy Gutmann"></a><figcaption>Amy Gutmann</figcaption></figure>
+              <figure class="portrait portrait-right">
+                <div class="portrait-frame">
+                  <a class="portrait-link" href="https://en.wikipedia.org/wiki/Amy_Gutmann" target="_blank" rel="noopener"><img src="media/portraits/gutmann-R.webp" alt="Watercolor portrait of Amy Gutmann"></a>
+                  <div class="portrait-fallback" aria-hidden="true"><span class="portrait-monogram">AG</span></div>
+                </div>
+              </figure>
             <p data-block-id="b-56"><strong>Policy Case:</strong> When happy conformity collides with freedom - as when <a class="case-link" href="https://en.wikipedia.org/wiki/Wisconsin_v._Yoder" target="_blank" rel="noopener">Old Order Amish parents</a> deny secondary schooling to train children for traditional vocations - the children grow up as happy and secure as peers, yet less free to choose other lives. A consistent utilitarian could deny any need for secondary schooling there, whereas rights theorists defend education as expanding future rational choice. Even Mill warned in <em>On Liberty</em> that an all-absorbing bureaucracy leaves citizens unable to check state power.</p>
             </aside>
 
@@ -2898,11 +2933,41 @@
         wrap.appendChild(b); wrap.appendChild(a); deck.appendChild(wrap);
       });
     }
+
+    /* ---------- The ward: outcomes follow the choice ---------- */
+    const wardState = { choice: null };
+    function wardDraw(alive, dead) {
+      const box = document.getElementById('ward-cells'); if (!box) return;
+      box.innerHTML = '';
+      for (let i = 0; i < 6; i++) {
+        const c = document.createElement('span');
+        c.className = 'ward-cell ' + (i < 5 ? 'patient' : 'visitor') + (i < 5 ? (i < alive ? ' alive' : ' dead') : (dead ? ' dead' : ' alive'));
+        c.textContent = i < 5 ? 'P' + (i + 1) : 'V';
+        box.appendChild(c);
+      }
+    }
+    function wardChoose(choice) {
+      trackActivity('ward-choice');
+      wardState.choice = choice;
+      document.querySelectorAll('.ward-btn').forEach(function(b){ b.classList.toggle('is-on', b.getAttribute('data-choice') === choice); });
+      const secret = document.getElementById('ward-secret').checked;
+      const res = document.getElementById('ward-result');
+      if (choice === 'leave') {
+        wardDraw(1, false);
+        res.textContent = 'Five patients die. The visitor lives. Trust in the hospital is untouched.';
+      } else {
+        wardDraw(5, true);
+        res.textContent = secret
+          ? 'Five patients live, and the visitor is dead. If the secret holds, the arithmetic stands and trust is untouched.'
+          : 'Five patients live, and the visitor is dead. Once the ward learns what happened, families stop coming in, and the next patients die for lack of trust.';
+      }
+    }
     /* Initialization & Event Listeners */
     async function initApp() {
       updateStoppingFigure(25);
       updateSharing(50);
       renderSort();
+      wardChoose('leave');
       renderLaws();
       replayStop();
       initBookshelf();
