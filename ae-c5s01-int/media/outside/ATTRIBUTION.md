@@ -1,0 +1,1 @@
+School-zone 25 mph sign, Valdosta, Georgia. Wikimedia Commons, "EB West Gordon St 25 mph School Speed Limit, Valdosta dashcam.jpg", CC0. https://commons.wikimedia.org/wiki/File:EB_West_Gordon_St_25_mph_School_Speed_Limit,_Valdosta_dashcam.jpg
