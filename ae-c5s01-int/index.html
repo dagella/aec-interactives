@@ -1313,6 +1313,15 @@
     .outside-figure img, .media-figure video { border: 2px solid var(--outline) !important; outline: 1px solid var(--outline-variant) !important; outline-offset: 4px; padding: 0 !important; background:#fff; }
     .media-figure video { background:#1F1A17; }
         .procedure-widget { border:var(--hairline-rule); background:var(--surface-container-low); padding:var(--space-md); margin: var(--space-md) 0; }
+        .proc-table { width:100%; border-collapse:collapse; margin:.6rem 0; font-size:.95rem; }
+    .proc-table th, .proc-table td { border-bottom:var(--hairline-rule); padding:.3rem .4rem; text-align:left; }
+    .proc-table th { font-family:var(--font-label); text-transform:uppercase; letter-spacing:.06em; font-size:var(--label-size); color:var(--positive); }
+    .chart-note { font-size:.95rem; margin:0 0 .6rem; }
+    .pr-bars { margin:.6rem 0; }
+    .pr-row { display:grid; grid-template-columns: 11rem 1fr 3rem; gap:.5rem; align-items:center; margin:.3rem 0; font-size:.92rem; }
+    .pr-track { background:var(--hl-green); height:.9rem; display:block; }
+    .pr-fill { display:block; height:100%; }
+    .pr-num { font-family:var(--font-mono); text-align:right; }
     </style>
 </head>
 <body>
@@ -1588,12 +1597,19 @@
               </figure>
               <p data-block-id="b-31"><strong>Lived vs. Remembered Utility:</strong> Daniel Kahneman proposes <button type="button" class="term-chip" data-term="objective happiness">objective happiness</button> as the lived counterpart to memory. Most surveys instead capture <button type="button" class="term-chip" data-term="remembered utility">remembered utility</button>, which follows the <button type="button" class="term-chip" data-term="peak-end rule">Peak-End rule</button> and <button type="button" class="term-chip" data-term="duration neglect">duration neglect</button>. In Kahneman and Redelmeier’s colonoscopy study (procedures ranging from 4 minutes to over an hour), remembered misery tracked peak and end pain rather than duration - leaving a consequentialist physician torn between minimizing lived pain or crafting a less painful memory.</p>
             <div class="procedure-widget" id="proc-widget">
-              <p class="ward-title">Two procedures</p>
-              <canvas id="proc-canvas" width="760" height="230" class="stop-canvas" role="img" aria-label="Two pain curves across time, one short and ending high, one long and ending mild"></canvas>
-              <div class="ward-choice">
-                <button type="button" class="ward-btn is-on" data-mode="lived" onclick="procMode('lived')">Lived</button>
-                <button type="button" class="ward-btn" data-mode="remembered" onclick="procMode('remembered')">Remembered</button>
-              </div>
+              <p class="ward-title">Two procedures, one pain scale</p>
+              <p class="chart-note">Pain runs from 0 to 10 across the minutes of each procedure. The shaded area is the total pain actually lived through. The dashed line is the level remembered: the average of the worst moment and the last moment.</p>
+              <canvas id="proc-canvas" width="760" height="300" class="stop-canvas" role="img" aria-label="Pain curves for an 8-minute procedure ending at 8 and a 24-minute procedure ending at the level set by the slider"></canvas>
+              <label class="ward-secret">How mild is the ending of the long procedure? <strong id="proc-end-val">2</strong>
+                <input type="range" id="proc-end" min="0" max="8" step="1" value="2" oninput="procSet(this.value)" style="width:100%;margin-top:.3rem;">
+              </label>
+              <table class="proc-table">
+                <thead><tr><th></th><th>Lived (total pain)</th><th>Remembered</th></tr></thead>
+                <tbody>
+                  <tr><td>Short, 8 minutes</td><td id="proc-a-lived"></td><td id="proc-a-rem"></td></tr>
+                  <tr><td>Long, 24 minutes</td><td id="proc-b-lived"></td><td id="proc-b-rem"></td></tr>
+                </tbody>
+              </table>
               <p class="ward-result" id="proc-result"></p>
             </div>
 
@@ -1611,7 +1627,7 @@
             <p data-block-id="b-35">Even granting perfect measurement, summing across lives immediately splits over whether to maximize <strong>total</strong> or <strong>average</strong> happiness. Choosing between saving two equally happy lives or one leaves average happiness flat while doubling the total, favoring the total view - yet total utilitarianism also rises simply by adding one extra happy person to a world of a billion equally happy people, creating what Driver calls a <button type="button" class="term-chip" data-term="reproductive burden">reproductive burden</button>. Moreover, as Kagan stresses, the famous slogan “the greatest happiness for the greatest number” does not mean majority rule: maximizing totals can favor massive gains for a tiny minority over modest gains for the vast majority.</p>
             <audio class="para-audio" data-para="b-35" preload="none"></audio>
 
-            <p data-block-id="b-36">When two distributions tie, Sidgwick invokes Bentham’s dictum: <em>“everybody to count for one, nobody for more than one.”</em> Yet counting every unit equally does not make equal outcomes intrinsically valuable. Consequentialists try fixes like <button type="button" class="term-chip" data-term="prioritarianism">prioritarianism</button>. Still, <strong>John Rawls</strong> argues in <em>A Theory of Justice</em> that utilitarianism denies the <button type="button" class="term-chip" data-term="separateness of persons">separateness of persons</button>, conflating all citizens into one impartial spectator - treating people as mere locations of utility (as Amartya Sen and Bernard Williams put it) rather than free and equal moral persons whose claims rest on basic liberties and fair rules no one could reasonably reject. <strong>Stuart Hampshire</strong> adds that local moral ties - around family, kinship, love, sexuality, death, and war - grow out of actually existing ways of life and cannot be reduced to a neutral utility score.</p>
+            <p data-block-id="b-36">When two distributions tie, Sidgwick invokes Bentham’s dictum: <em>“everybody to count for one, nobody for more than one.”</em> Yet counting every unit equally does not make equal outcomes intrinsically valuable. Consequentialists try fixes like <button type="button" class="term-chip" data-term="prioritarianism">prioritarianism</button>. Still, <strong>John Rawls</strong> argues in <em>A Theory of Justice</em> that utilitarianism denies the <button type="button" class="term-chip" data-term="separateness of persons">separateness of persons</button>, conflating all citizens into one impartial spectator. <strong>Stuart Hampshire</strong> adds that local moral ties - around family, kinship, love, sexuality, death, and war - grow out of actually existing ways of life and cannot be reduced to a neutral utility score.</p>
             <audio class="para-audio" data-para="b-36" preload="none"></audio>
           </div>
 
@@ -1670,10 +1686,10 @@
                 <p class="ward-title">Five patients, one visitor</p>
                 <div class="ward-cells" id="ward-cells"></div>
                 <div class="ward-choice">
-                  <button type="button" class="ward-btn" data-choice="leave" onclick="wardChoose('leave')">Leave the visitor alone</button>
-                  <button type="button" class="ward-btn" data-choice="harvest" onclick="wardChoose('harvest')">Harvest the visitor</button>
+                  <button type="button" class="ward-btn" data-choice="leave" onclick="wardChoose('leave', true)">Leave the visitor alone</button>
+                  <button type="button" class="ward-btn" data-choice="harvest" onclick="wardChoose('harvest', true)">Harvest the visitor</button>
                 </div>
-                <label class="ward-secret"><input type="checkbox" id="ward-secret" onchange="wardChoose(wardState.choice)"> Assume the secret holds</label>
+                <label class="ward-secret"><input type="checkbox" id="ward-secret" onchange="wardChoose(wardState.choice, true)"> Assume the secret holds</label>
                 <p class="ward-result" id="ward-result"></p>
               </div>
               <p data-block-id="b-44b">By contrast, <button type="button" class="term-chip" data-term="moderate deontology">moderate deontology</button> treats rules against killing, lying, and breaking promises as genuine <button type="button" class="term-chip" data-term="constraints">constraints</button>.</p>
@@ -1695,6 +1711,20 @@
             <aside class="callout-box">
               <p class="callout-title" data-block-id="b-51"><strong>Professor Procrastinate and the Planning Fallacy</strong></p>
               <p data-block-id="b-52"><strong>Behavioral Psychology Perspective:</strong> Empirical research strongly favors the actualists in Jackson and Pargetter’s Procrastinate dilemma. Just like consumers who buy products assuming they will mail in a rebate coupon, humans chronically overestimate their own follow-through - making realistic self-prediction essential to avoiding foreseeable moral failures.</p>
+            <div class="procedure-widget" id="procr-widget">
+              <p class="ward-title">Professor Procrastinate</p>
+              <p class="chart-note">He has promised a book review. Finishing it is worth 10 units. If he accepts and does not finish, the editor loses 6 units. Declining costs nothing. The break-even point is a 37.5 percent chance of finishing.</p>
+              <label class="ward-secret">What he expects to finish: <strong id="pr-f-val">90%</strong>
+                <input type="range" id="pr-forecast" min="0" max="100" step="5" value="90" oninput="procrastinateSet()" style="width:100%;">
+              </label>
+              <label class="ward-secret">What he will actually finish: <strong id="pr-a-val">30%</strong>
+                <input type="range" id="pr-actual" min="0" max="100" step="5" value="30" oninput="procrastinateSet()" style="width:100%;">
+              </label>
+              <p class="ward-result" id="pr-verdict"></p>
+              <div id="pr-bars" class="pr-bars"></div>
+              <p class="ward-result" id="pr-result"></p>
+            </div>
+
             </aside>
           </div>
 
@@ -1937,9 +1967,9 @@
       "focusing illusion": `A forecasting error that gives too much weight to one salient factor when we predict how happy something will make us. Between 1970 and 1990, inflation-adjusted U.S. income roughly quadrupled, yet average reported happiness barely moved. Income looked decisive in the forecast and turned out to matter much less in life.`,
       "private information": `Citizens' hidden values and innate abilities that state planners cannot see inside people's heads to know reliably.`,
       "planner ignorance": `The epistemic barrier facing central command planning, which needs vastly more information than market prices to coordinate ordinary choices.`,
-      "reproductive burden": `Julia Driver's term for total utilitarianism's implication that adding one extra happy person increases total good even if average happiness stays flat.`,
+      "reproductive burden": `Julia Driver's term for a problem in total utilitarianism. Because the total view ranks worlds by summed well-being, adding one more happy person always improves the world, even if average happiness does not change. Driver names this as a problem for the total view, one that matters most when the question is who should exist at all.`,
       "prioritarianism": `A consequentialist refinement that gives extra moral weight to improving the well-being of the worst-off. It keeps the commitment to results while making the bottom of the distribution count for more, so that a gain to a person who is badly off matters more than the same gain to someone who is already well off.`,
-      "separateness of persons": `John Rawls's objection that utilitarianism conflates all citizens into one impartial spectator, treating individuals as mere locations of utility rather than distinct moral persons.`,
+      "separateness of persons": `John Rawls's objection to utilitarian summation. Utilitarianism treats the satisfaction of one person as a quantity that can offset the loss suffered by another, as if there were a single impartial spectator who owns everyone's well-being. Rawls answers that each person is a separate moral subject, and that individuals hold claims on basic liberties and fair rules that no one could reasonably reject, even for a larger total.`,
       "moderate deontology": `The view treating rules against killing, lying, and breaking promises as genuine constraints that hold unless stakes cross a genuinely high threshold.`,
       "constraints": `Moral barriers against acts such as killing, lying, and breaking promises. A constraint carries intrinsic weight of its own and tracks consent. Cutting into a patient is a violation unless the patient consents, as with an amputation. Self-defense shows the same structure. A constraint holds unless the stakes cross a genuinely high threshold.`,
       "negative responsibility": `Consequentialism's refusal to give intrinsic weight to the difference between actively harming someone and merely allowing a preventable harm. The standard example is a bystander who walks past a car crash without calling for help. Opponents of the view treat that gap as central to moral responsibility; consequentialists treat it as a distinction without moral weight.`,
@@ -2665,7 +2695,7 @@
     /* ---------- Tracker (terms, activities, sources) ---------- */
     const TRACK_KEY = 'aec5s01-tracker-v1';
     const TOTAL_TERMS = new Set(Array.from(document.querySelectorAll('.term-chip')).map(function(c){return c.getAttribute('data-term');})).size;
-    const ACTIVITY_IDS = ['predict-ans-1','predict-ans-2','fig1-slider','check-1','check-2','share-slider','sort-cards','law-deck','assessment'];
+    const ACTIVITY_IDS = ['predict-ans-1','predict-ans-2','fig1-slider','check-1','check-2','share-slider','sort-cards','law-deck','ward-choice','procedure-widget','procrastinate','assessment'];
     const TOTAL_ACTIVITIES = ACTIVITY_IDS.length;
     const TOTAL_BOOKS = document.querySelectorAll('.bookshelf-link').length;
     function loadTracker() {
@@ -2684,12 +2714,12 @@
     function trackFocusLoss() { const t = loadTracker(); t.focusLoss = (t.focusLoss || 0) + 1; saveTracker(t); }
     function resetTracker() {
       if (!confirm('Reset your progress for this section? Highlights and notes are kept.')) return;
-      const t = loadTracker(); t.terms = []; t.activities = []; t.books = []; t.focusLoss = 0; saveTracker(t); renderTracker();
+      const t = loadTracker(); t.terms = []; t.activities = []; t.books = []; t.focusLoss = 0; t.maxPct = 0; saveTracker(t); renderTracker(); updateReadingProgress();
     }
     function renderTracker() {
       const t = loadTracker();
       const a = document.getElementById('trk-terms'); if (a) a.textContent = t.terms.length + ' / ' + TOTAL_TERMS;
-      const b = document.getElementById('trk-acts'); if (b) b.textContent = t.activities.length + ' / ' + TOTAL_ACTIVITIES;
+      const b = document.getElementById('trk-acts'); if (b) b.textContent = t.activities.filter(function(x){ return ACTIVITY_IDS.indexOf(x) !== -1; }).length + ' / ' + TOTAL_ACTIVITIES;
       const c = document.getElementById('trk-books'); if (c) c.textContent = t.books.length + ' / ' + TOTAL_BOOKS;
     }
 
@@ -2964,8 +2994,8 @@
         box.appendChild(c);
       }
     }
-    function wardChoose(choice) {
-      trackActivity('ward-choice');
+    function wardChoose(choice, userAction) {
+      if (userAction) trackActivity('ward-choice');
       wardState.choice = choice;
       document.querySelectorAll('.ward-btn').forEach(function(b){ b.classList.toggle('is-on', b.getAttribute('data-choice') === choice); });
       const secret = document.getElementById('ward-secret').checked;
@@ -2982,56 +3012,115 @@
     }
 
     /* ---------- Two procedures: lived pain against remembered pain ---------- */
-    const PROC_A = Array.from({length: 8}, function(_, i){ return i < 2 ? 4 + i * 2 : (i < 6 ? 8 : 8); });
-    const PROC_B = Array.from({length: 24}, function(_, i){ return i < 18 ? 5 : (i < 22 ? 6 : Math.max(1, 6 - (i - 21) * 2)); });
-    let procModeState = 'lived';
-    function procStats(arr) {
-      const area = arr.reduce(function(s, v){ return s + v; }, 0);
-      const peak = Math.max.apply(null, arr);
-      const end = arr[arr.length - 1];
-      return { minutes: arr.length, area: area, peak: peak, end: end, remembered: (peak + end) / 2 };
+    function procCurve(minutes, endPain, rampEnd) {
+      const arr = [];
+      for (let i = 0; i < minutes; i++) arr.push(null);
+      return arr;
     }
-    function procMode(mode) {
+    function procShort() { return [4, 6, 8, 8, 8, 8, 8, 8]; }
+    function procLong(end) {
+      const a = [];
+      for (let i = 0; i < 18; i++) a.push(5);
+      for (let i = 18; i < 22; i++) a.push(6);
+      a.push((6 + end) / 2);
+      a.push(end);
+      return a;
+    }
+    function procStats(arr) {
+      const lived = arr.reduce(function(s, v){ return s + v; }, 0);
+      const peak = Math.max.apply(null, arr);
+      const last = arr[arr.length - 1];
+      return { lived: Math.round(lived * 10) / 10, peak: peak, last: last, remembered: Math.round(((peak + last) / 2) * 10) / 10 };
+    }
+    function procSet(v) {
       trackActivity('procedure-widget');
-      procModeState = mode;
-      document.querySelectorAll('[data-mode]').forEach(function(b){ b.classList.toggle('is-on', b.getAttribute('data-mode') === mode); });
+      document.getElementById('proc-end-val').textContent = v;
       drawProc();
+      procrastinate();
     }
     function drawProc() {
       const cv = document.getElementById('proc-canvas'); if (!cv) return;
-      const ctx = cv.getContext('2d'); const W = cv.width, H = cv.height;
+      const ctx = cv.getContext('2d');
+      const W = cv.width, H = cv.height;
+      const endPain = Number((document.getElementById('proc-end') || { value: 2 }).value);
+      const A = procShort(), B = procLong(endPain);
+      const left = 60, right = W - 20, top = 24, bottom = H - 46;
+      const xFor = function(min){ return left + (min / 24) * (right - left); };
+      const yFor = function(p){ return bottom - (p / 10) * (bottom - top); };
       ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#F8F3E7'; ctx.fillRect(0, 0, W, H);
-      const pad = 40, plotW = W - pad * 2, plotH = H - pad * 2;
-      const maxPain = 10;
-      function plot(arr, x0, w, color) {
-        ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.beginPath();
-        arr.forEach(function(v, i){
-          const x = x0 + (i / (arr.length - 1)) * w; const y = H - pad - (v / maxPain) * plotH;
-          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-        });
-        ctx.stroke();
-        if (procModeState === 'lived') {
-          ctx.globalAlpha = 0.15; ctx.fillStyle = color; ctx.lineTo(x0 + w, H - pad); ctx.lineTo(x0, H - pad); ctx.fill(); ctx.globalAlpha = 1;
-        }
+      /* grid and axes */
+      ctx.strokeStyle = '#D8C7A3'; ctx.lineWidth = 1; ctx.fillStyle = '#1F1A17'; ctx.font = '13px IBM Plex Mono, monospace';
+      for (let p = 0; p <= 10; p += 2) { ctx.beginPath(); ctx.moveTo(left, yFor(p)); ctx.lineTo(right, yFor(p)); ctx.stroke(); ctx.fillText(String(p), left - 26, yFor(p) + 4); }
+      for (let m = 0; m <= 24; m += 4) { ctx.fillText(String(m), xFor(m) - 6, bottom + 18); }
+      ctx.fillText('minutes', right - 60, bottom + 36);
+      ctx.fillText('pain', 8, top - 8);
+      /* lived area and curve for each procedure */
+      function draw(arr, color, shade) {
+        ctx.fillStyle = shade; ctx.beginPath(); ctx.moveTo(xFor(0), yFor(0));
+        arr.forEach(function(v, i){ ctx.lineTo(xFor(i + 1), yFor(v)); });
+        ctx.lineTo(xFor(arr.length), yFor(0)); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = color; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(xFor(0), yFor(arr[0]));
+        arr.forEach(function(v, i){ ctx.lineTo(xFor(i + 1), yFor(v)); }); ctx.stroke();
       }
-      const halfW = plotW / 2 - 16;
-      plot(PROC_A, pad, halfW, '#6B1424');
-      plot(PROC_B, pad + halfW + 32, halfW, '#0D666C');
-      ctx.fillStyle = '#1F1A17'; ctx.font = '13px IBM Plex Mono, monospace';
-      ctx.fillText('8 minutes', pad, H - 12); ctx.fillText('24 minutes', pad + halfW + 32, H - 12);
-      if (procModeState === 'remembered') {
-        [[PROC_A, pad, halfW, '#6B1424'], [PROC_B, pad + halfW + 32, halfW, '#0D666C']].forEach(function(c){
-          const arr = c[0], x0 = c[1], w = c[2], col = c[3];
-          const st = procStats(arr); const yAvg = H - pad - (st.remembered / maxPain) * plotH;
-          ctx.setLineDash([5, 4]); ctx.strokeStyle = col; ctx.beginPath(); ctx.moveTo(x0, yAvg); ctx.lineTo(x0 + w, yAvg); ctx.stroke(); ctx.setLineDash([]);
-        });
+      draw(A, '#6B1424', 'rgba(107,20,36,0.14)');
+      draw(B, '#0D666C', 'rgba(13,102,108,0.14)');
+      /* remembered levels: dashed lines across each procedure, plus worst and last marks */
+      function remembered(arr, color, label, yOffset) {
+        const st = procStats(arr); const y = yFor(st.remembered);
+        ctx.strokeStyle = color; ctx.setLineDash([6, 4]); ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(xFor(0), y); ctx.lineTo(xFor(arr.length), y); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = color; ctx.font = '13px IBM Plex Mono, monospace';
+        ctx.fillText(label + ' remembered: ' + st.remembered, xFor(arr.length) - 210, y - 6 + yOffset);
       }
-      const a = procStats(PROC_A), b = procStats(PROC_B);
+      remembered(A, '#6B1424', 'Short', 0);
+      remembered(B, '#0D666C', 'Long', 0);
+      /* legend */
+      ctx.fillStyle = '#6B1424'; ctx.fillText('Short procedure, 8 min', left + 8, top + 16);
+      ctx.fillStyle = '#0D666C'; ctx.fillText('Long procedure, 24 min', left + 8, top + 36);
+      const a = procStats(A), b = procStats(B);
+      document.getElementById('proc-a-lived').textContent = a.lived;
+      document.getElementById('proc-a-rem').textContent = a.remembered;
+      document.getElementById('proc-b-lived').textContent = b.lived;
+      document.getElementById('proc-b-rem').textContent = b.remembered;
       const res = document.getElementById('proc-result');
-      if (res) res.textContent = procModeState === 'lived'
-        ? 'Lived pain, summed minute by minute: the short procedure ' + a.area + ' units, the long one ' + b.area + '.'
-        : 'Remembered pain, peak and end averaged: the short procedure ' + a.remembered + ', the long one ' + b.remembered + '.';
+      if (res) res.textContent = b.lived > a.lived && b.remembered < a.remembered
+        ? 'The long procedure holds more total pain (' + b.lived + ' against ' + a.lived + ') and is still remembered as milder (' + b.remembered + ' against ' + a.remembered + ').'
+        : (b.remembered >= a.remembered
+          ? 'With this ending, the long procedure is remembered at least as badly (' + b.remembered + ' against ' + a.remembered + ').'
+          : 'The long procedure is remembered as milder (' + b.remembered + ' against ' + a.remembered + ').');
     }
+
+    /* ---------- Professor Procrastinate: forecast against outcome ---------- */
+    function procrastinate() {
+      const f = Number(document.getElementById('pr-forecast').value) / 100;
+      const x = Number(document.getElementById('pr-actual').value) / 100;
+      const gain = 10, loss = -6;
+      const evAccept = function(p){ return Math.round((p * gain + (1 - p) * loss) * 10) / 10; };
+      const decideAccept = evAccept(f) > 0;
+      const outcomeAccept = evAccept(x);
+      document.getElementById('pr-f-val').textContent = Math.round(f * 100) + '%';
+      document.getElementById('pr-a-val').textContent = Math.round(x * 100) + '%';
+      const verdict = document.getElementById('pr-verdict');
+      verdict.textContent = decideAccept
+        ? 'On his forecast he accepts the review.'
+        : 'On his forecast he declines the review.';
+      const bars = document.getElementById('pr-bars');
+      const rows = [
+        ['Accept, actual outcome', outcomeAccept],
+        ['Decline, actual outcome', 0]
+      ];
+      bars.innerHTML = rows.map(function(r){
+        const w = Math.min(100, Math.abs(r[1]) / gain * 100);
+        const color = r[1] >= 0 ? 'var(--term-accent)' : 'var(--primary)';
+        return '<div class="pr-row"><span class="pr-label">' + r[0] + '</span><span class="pr-track"><span class="pr-fill" style="width:' + w + '%;background:' + color + ';margin-left:' + (r[1] < 0 ? '0' : '0') + '"></span></span><span class="pr-num">' + r[1] + '</span></div>';
+      }).join('');
+      const result = document.getElementById('pr-result');
+      if (decideAccept && outcomeAccept < 0) result.textContent = 'He accepts, and the actual result is a loss of ' + Math.abs(outcomeAccept) + ' units on average. His forecast chose the act that his own follow-through would defeat.';
+      else if (decideAccept) result.textContent = 'He accepts, and the actual result is a gain of ' + outcomeAccept + ' units on average.';
+      else result.textContent = 'He declines. The actual result is no gain and no loss, and nothing is wasted on a promise he would not keep.';
+    }
+    function procrastinateSet() { trackActivity('procrastinate'); procrastinate(); }
+
     /* Initialization & Event Listeners */
     async function initApp() {
       updateStoppingFigure(25);
