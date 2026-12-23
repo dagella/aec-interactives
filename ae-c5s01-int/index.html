@@ -1307,6 +1307,12 @@
     .ward-result { margin:.4rem 0 0; font-size:.95rem; color: var(--positive); }
         .media-figure video { max-width: 26.7rem !important; width: 26.7rem !important; }
     .outside-figure img { max-width: 26.7rem !important; width: 26.7rem !important; }
+        .bookshelf-list li { display: flow-root; margin: 0 0 1rem; }
+    .bookshelf-link img.book-cover { float:left; }
+    img, video { box-sizing: border-box; }
+    .outside-figure img, .media-figure video { border: 2px solid var(--outline) !important; outline: 1px solid var(--outline-variant) !important; outline-offset: 4px; padding: 0 !important; background:#fff; }
+    .media-figure video { background:#1F1A17; }
+        .procedure-widget { border:var(--hairline-rule); background:var(--surface-container-low); padding:var(--space-md); margin: var(--space-md) 0; }
     </style>
 </head>
 <body>
@@ -1460,7 +1466,7 @@
         
         <div class="prose-measure">
           <h3>Ask Bentham's Question</h3>
-          <audio controls preload="metadata" src="media/audio/aclp-bentham-nonsense-upon-stilts.mp3"></audio>
+
           <p>Tap a law to see what Bentham would ask of it.</p>
           <div id="law-deck" class="law-deck"></div>
         </div>
@@ -1494,7 +1500,7 @@
               </div>
             </figure>
 
-            <p data-block-id="b-11">Almost everyone agrees that results matter morally. As Julia Driver points out, consequentialism only turns controversial when it claims that producing the best effects is both <em>necessary and sufficient</em> for rightness. Shelly Kagan sharpens that edge: ordinary morality tells us to “promote good results, other things being equal,” whereas consequentialism drops that qualifying clause altogether and commands the <button type="button" class="term-chip" data-term="optimal act">optimal act</button> - what Kagan calls the overall <button type="button" class="term-chip" data-term="upshot">upshot</button> of everything that happens if you act one way rather than another (even when the act with the best upshot is doing nothing at all). That leaves zero room for “pretty good” or “above average”: every choice below the optimal act, or a first-place tie, is morally forbidden.</p>
+            <p data-block-id="b-11">Almost everyone agrees that results matter morally. As Julia Driver points out, consequentialism only turns controversial when it claims that producing the best effects is both <em>necessary and sufficient</em> for rightness. Shelly Kagan sharpens that edge: ordinary morality tells us to “promote good results, other things being equal,” whereas consequentialism drops that qualifying clause altogether and commands the <button type="button" class="term-chip" data-term="optimal act">optimal act</button>. That leaves zero room for “pretty good” or “above average”: every choice below the optimal act, or a first-place tie, is morally forbidden.</p>
             <audio class="para-audio" data-para="b-11" preload="none"></audio>
 
             <aside class="callout-box primary-quote">
@@ -1512,7 +1518,7 @@
               </div>
             </figure>
 
-            <p data-block-id="b-15">That’s a compact claim, but each part of it points at a different part of what consequentialists think morality really is. It’s totally possible to accept one part of their claim and still reject another, which is why this whole branch of ethical theory has so many friends who disagree with each other. As Driver explains, consequentialism is <button type="button" class="term-chip" data-term="modular">modular</button>: every consequentialist theory combines two distinct modules - first, a theory of what has <em>intrinsic value</em>, and second, a rule for how to <em>promote or aggregate</em> that value across choices. Tweak whose good counts, and the family splits immediately. Ethical egoism, traced back to Epicurus’s focus on personal pleasure, actually qualifies structurally as a partial consequentialism because it judges acts strictly by outcomes for the agent. Kagan labels egoism <em>individualistic consequentialism</em> and utilitarianism <em>universalistic consequentialism</em>. Henry Sidgwick draws the same fork between seeking only your own happiness and seeking the happiness of all - extending concern to every sentient being capable of pleasure and pain, calling any narrower cutoff arbitrary.</p>
+            <p data-block-id="b-15">That’s a compact claim, but each part of it points at a different part of what consequentialists think morality really is. It’s totally possible to accept one part of their claim and still reject another, which is why this whole branch of ethical theory has so many friends who disagree with each other. As Driver explains, consequentialism is <button type="button" class="term-chip" data-term="modular">modular</button>. Tweak whose good counts, and the family splits immediately. Ethical egoism, traced back to Epicurus’s focus on personal pleasure, actually qualifies structurally as a partial consequentialism because it judges acts strictly by outcomes for the agent. Kagan labels egoism <em>individualistic consequentialism</em> and utilitarianism <em>universalistic consequentialism</em>. Henry Sidgwick draws the same fork between seeking only your own happiness and seeking the happiness of all - extending concern to every sentient being capable of pleasure and pain, calling any narrower cutoff arbitrary.</p>
             <audio class="para-audio" data-para="b-15" preload="none"></audio>
 
             <aside class="callout-box">
@@ -1547,22 +1553,22 @@
             <p data-block-id="b-20">Okay, so what counts? Well-being. Got it. So that means that goodness is measured by how well people’s lives go: pleasure and pain, suffering and flourishing. A nation’s glory, the beauty of its monuments, and the obedience of its citizens matter only so far as they show up in a person’s life. This commitment is <button type="button" class="term-chip" data-term="welfarism">welfarism</button>. As Driver illustrates, when Sally buys a wheel of artisanal cheese, she does not value the cheese for its own cosmic sake. She values it instrumentally because enjoying its taste adds to her happiness. Combine consequentialism with welfarism counting everyone’s well-being equally, and you have utilitarianism.</p>
             <audio class="para-audio" data-para="b-20" preload="none"></audio>
 
-            <p data-block-id="b-21">Whether pleasure is really the one thing that makes a life go well is a whole separate question. Thinkers who accept everything else in consequentialist theory still disagree with each other about whether pleasure is the only thing that counts. Even classical <button type="button" class="term-chip" data-term="hedonists">hedonists</button> split down the middle. <button type="button" class="term-chip" data-term="quantitative hedonists">Quantitative hedonists</button> (following Bentham) insist all pleasure shares one single currency, arguing that higher intellectual joys beat cheap thrills only when they yield more total pleasure (intensity times duration), not because quality adds extra intrinsic worth. <button type="button" class="term-chip" data-term="qualitative hedonists">Qualitative hedonists</button> (following Mill) argue that higher pleasures of intellect and imagination outrank bodily pleasures in kind. Yet Sidgwick spotted a sharp logical snag in qualitative hedonism: if pleasure simply means desirable feeling, preferring a less pleasant feeling because it is “higher” in quality smuggles in a second value besides pleasure.</p>
+            <p data-block-id="b-21">Whether pleasure is really the one thing that makes a life go well is a whole separate question. Thinkers who accept everything else in consequentialist theory still disagree with each other about whether pleasure is the only thing that counts. Even classical <button type="button" class="term-chip" data-term="hedonists">hedonists</button> split down the middle. <button type="button" class="term-chip" data-term="quantitative hedonists">Quantitative hedonists</button> (following Bentham) insist all pleasure shares one single currency. <button type="button" class="term-chip" data-term="qualitative hedonists">Qualitative hedonists</button> (following Mill) argue that higher pleasures of intellect and imagination outrank bodily pleasures in kind. Yet Sidgwick spotted a sharp logical snag in qualitative hedonism: if pleasure simply means desirable feeling, preferring a less pleasant feeling because it is “higher” in quality smuggles in a second value besides pleasure.</p>
             <audio class="para-audio" data-para="b-21" preload="none"></audio>
 
             <aside class="callout-box">
               <p class="callout-title" data-block-id="b-22"><strong>Hedonic Reversal and the Wanting/Liking Split</strong></p>
               <p data-block-id="b-23"><strong>Lab Findings on Pleasure:</strong> Simple pleasure fractures under laboratory scrutiny. Humans come wired with very few innate likes - mostly sweet tastes and fatty textures, plus aversions to bitterness and irritation - while smell carries no built-in hedonic valence at all. Paul Rozin’s research on <button type="button" class="term-chip" data-term="hedonic reversal">hedonic reversal</button> shows how capsaicin in chili peppers triggers pain receptors directly, yet over a billion people learn to enjoy that very burn.</p>
-              <p data-block-id="b-24"><strong>Distinct Neural Circuits:</strong> Worse for any single-meter theory, Kent Berridge and Terry Robinson demonstrated that <button type="button" class="term-chip" data-term="wanting">wanting</button> (dopamine-driven incentive salience, shared with anticipatory fear) and <button type="button" class="term-chip" data-term="liking">liking</button> (opioid-mediated hedonic enjoyment) run on distinct neural circuits, while clinical depression research confirms that pleasure and distress are not opposite ends of one dial.</p>
+              <p data-block-id="b-24"><strong>Distinct Neural Circuits:</strong> Worse for any single-meter theory, Kent Berridge and Terry Robinson demonstrated that <button type="button" class="term-chip" data-term="wanting">wanting</button> and <button type="button" class="term-chip" data-term="liking">liking</button> run on distinct neural circuits, while clinical depression research confirms that pleasure and distress are not opposite ends of one dial.</p>
             </aside>
 
-            <p data-block-id="b-25">Suppose consequentialists pivot from raw pleasure toward satisfying people’s <strong>preferences</strong>. Economists themselves sound the alarm: raw tastes are unreliable when someone unshakably believes more money will help them even as evidence links excess wealth to alcoholism, when antisocial preferences must be filtered out, or when public policies like education actively reshape what people want. Worse, Jon Elster identifies <button type="button" class="term-chip" data-term="adaptive preferences">adaptive preferences</button> (“sour grapes”): people trapped in deprivation quietly lower their expectations to fit what seems possible, making unjust conditions look falsely satisfactory.</p>
+            <p data-block-id="b-25">Suppose consequentialists pivot from raw pleasure toward satisfying people’s <strong>preferences</strong>. Economists themselves sound the alarm: raw tastes are unreliable when someone unshakably believes more money will help them even as evidence links excess wealth to alcoholism, when antisocial preferences must be filtered out, or when public policies like education actively reshape what people want. Worse, Jon Elster identifies <button type="button" class="term-chip" data-term="adaptive preferences">adaptive preferences</button> (“sour grapes”), which make unjust conditions look falsely satisfactory.</p>
             <audio class="para-audio" data-para="b-25" preload="none"></audio>
 
             <aside class="callout-box">
               <p class="callout-title" data-block-id="b-26"><strong>Do Pleasant Feelings Alone Make a Flourishing Life?</strong></p>
               <p data-block-id="b-27"><strong>The Challenge:</strong> Even if a person’s pleasures and desires remained completely steady, we ordinarily care about what we actually do and accomplish - not merely how our brain buzzes.</p>
-              <p data-block-id="b-28"><strong>Objective Value &amp. Pluralism:</strong> This intuition pushes toward <strong>objective value theories</strong>. Economist Amartya Sen assesses quality of life through <button type="button" class="term-chip" data-term="valued functionings">valued functionings</button> - what a person actually manages to do or be - and clinical studies of advance medical directives confirm that people judge a life worth sustaining by their ability to participate in valued activities, not merely avoiding discomfort. Rejecting welfarism altogether leads to <button type="button" class="term-chip" data-term="pluralistic consequentialism">pluralistic consequentialism</button> (such as G. E. Moore’s ideal utilitarianism, which treats beauty and equality or desert as intrinsic goods) - saving ethics from crude hedonism, while making measurement dramatically harder.</p>
+              <p data-block-id="b-28"><strong>Objective Value &amp. Pluralism:</strong> This intuition pushes toward <strong>objective value theories</strong>. Economist Amartya Sen assesses quality of life through <button type="button" class="term-chip" data-term="valued functionings">valued functionings</button> and clinical studies of advance medical directives confirm that people judge a life worth sustaining by their ability to participate in valued activities, not merely avoiding discomfort. Rejecting welfarism altogether leads to <button type="button" class="term-chip" data-term="pluralistic consequentialism">pluralistic consequentialism</button> (such as G. E. Moore’s ideal utilitarianism, which treats beauty and equality or desert as intrinsic goods) - saving ethics from crude hedonism, while making measurement dramatically harder.</p>
             </aside>
 
             <h3>2. Counting It Up</h3>
@@ -1580,7 +1586,17 @@
                   </div>
                 </div>
               </figure>
-              <p data-block-id="b-31"><strong>Lived vs. Remembered Utility:</strong> Daniel Kahneman defines <button type="button" class="term-chip" data-term="objective happiness">objective happiness</button>. Most surveys instead capture <button type="button" class="term-chip" data-term="remembered utility">remembered utility</button>, which follows the <button type="button" class="term-chip" data-term="peak-end rule">Peak-End rule</button> and <button type="button" class="term-chip" data-term="duration neglect">duration neglect</button>. In Kahneman and Redelmeier’s colonoscopy study (procedures ranging from 4 minutes to over an hour), remembered misery tracked peak and end pain rather than duration - leaving a consequentialist physician torn between minimizing lived pain or crafting a less painful memory.</p>
+              <p data-block-id="b-31"><strong>Lived vs. Remembered Utility:</strong> Daniel Kahneman proposes <button type="button" class="term-chip" data-term="objective happiness">objective happiness</button> as the lived counterpart to memory. Most surveys instead capture <button type="button" class="term-chip" data-term="remembered utility">remembered utility</button>, which follows the <button type="button" class="term-chip" data-term="peak-end rule">Peak-End rule</button> and <button type="button" class="term-chip" data-term="duration neglect">duration neglect</button>. In Kahneman and Redelmeier’s colonoscopy study (procedures ranging from 4 minutes to over an hour), remembered misery tracked peak and end pain rather than duration - leaving a consequentialist physician torn between minimizing lived pain or crafting a less painful memory.</p>
+            <div class="procedure-widget" id="proc-widget">
+              <p class="ward-title">Two procedures</p>
+              <canvas id="proc-canvas" width="760" height="230" class="stop-canvas" role="img" aria-label="Two pain curves across time, one short and ending high, one long and ending mild"></canvas>
+              <div class="ward-choice">
+                <button type="button" class="ward-btn is-on" data-mode="lived" onclick="procMode('lived')">Lived</button>
+                <button type="button" class="ward-btn" data-mode="remembered" onclick="procMode('remembered')">Remembered</button>
+              </div>
+              <p class="ward-result" id="proc-result"></p>
+            </div>
+
               <p data-block-id="b-32"><strong>Adaptation &amp. Focusing Illusions:</strong> Forecasting future well-being also collides with the <button type="button" class="term-chip" data-term="hedonic treadmill">hedonic treadmill</button>, the <button type="button" class="term-chip" data-term="satisfaction treadmill">satisfaction treadmill</button>, and the <button type="button" class="term-chip" data-term="focusing illusion">focusing illusion</button>: between 1970 and 1990, inflation-adjusted U.S. personal income quadrupled from $4,000 to $16,000 while average happiness barely budged.</p>
             </aside>
 
@@ -1595,7 +1611,7 @@
             <p data-block-id="b-35">Even granting perfect measurement, summing across lives immediately splits over whether to maximize <strong>total</strong> or <strong>average</strong> happiness. Choosing between saving two equally happy lives or one leaves average happiness flat while doubling the total, favoring the total view - yet total utilitarianism also rises simply by adding one extra happy person to a world of a billion equally happy people, creating what Driver calls a <button type="button" class="term-chip" data-term="reproductive burden">reproductive burden</button>. Moreover, as Kagan stresses, the famous slogan “the greatest happiness for the greatest number” does not mean majority rule: maximizing totals can favor massive gains for a tiny minority over modest gains for the vast majority.</p>
             <audio class="para-audio" data-para="b-35" preload="none"></audio>
 
-            <p data-block-id="b-36">When two distributions tie, Sidgwick invokes Bentham’s dictum: <em>“everybody to count for one, nobody for more than one.”</em> Yet counting every unit equally does not make equal outcomes intrinsically valuable. Consequentialists try fixes like <button type="button" class="term-chip" data-term="prioritarianism">prioritarianism</button> (giving extra moral weight to the worst-off, such as the bottom 5%). Still, <strong>John Rawls</strong> argues in <em>A Theory of Justice</em> that utilitarianism denies the <button type="button" class="term-chip" data-term="separateness of persons">separateness of persons</button>, conflating all citizens into one impartial spectator - treating people as mere locations of utility (as Amartya Sen and Bernard Williams put it) rather than free and equal moral persons whose claims rest on basic liberties and fair rules no one could reasonably reject. <strong>Stuart Hampshire</strong> adds that local moral ties - around family, kinship, love, sexuality, death, and war - grow out of actually existing ways of life and cannot be reduced to a neutral utility score.</p>
+            <p data-block-id="b-36">When two distributions tie, Sidgwick invokes Bentham’s dictum: <em>“everybody to count for one, nobody for more than one.”</em> Yet counting every unit equally does not make equal outcomes intrinsically valuable. Consequentialists try fixes like <button type="button" class="term-chip" data-term="prioritarianism">prioritarianism</button>. Still, <strong>John Rawls</strong> argues in <em>A Theory of Justice</em> that utilitarianism denies the <button type="button" class="term-chip" data-term="separateness of persons">separateness of persons</button>, conflating all citizens into one impartial spectator - treating people as mere locations of utility (as Amartya Sen and Bernard Williams put it) rather than free and equal moral persons whose claims rest on basic liberties and fair rules no one could reasonably reject. <strong>Stuart Hampshire</strong> adds that local moral ties - around family, kinship, love, sexuality, death, and war - grow out of actually existing ways of life and cannot be reduced to a neutral utility score.</p>
             <audio class="para-audio" data-para="b-36" preload="none"></audio>
           </div>
 
@@ -2964,12 +2980,65 @@
           : 'Five patients live, and the visitor is dead. Once the ward learns what happened, families stop coming in, and the next patients die for lack of trust.';
       }
     }
+
+    /* ---------- Two procedures: lived pain against remembered pain ---------- */
+    const PROC_A = Array.from({length: 8}, function(_, i){ return i < 2 ? 4 + i * 2 : (i < 6 ? 8 : 8); });
+    const PROC_B = Array.from({length: 24}, function(_, i){ return i < 18 ? 5 : (i < 22 ? 6 : Math.max(1, 6 - (i - 21) * 2)); });
+    let procModeState = 'lived';
+    function procStats(arr) {
+      const area = arr.reduce(function(s, v){ return s + v; }, 0);
+      const peak = Math.max.apply(null, arr);
+      const end = arr[arr.length - 1];
+      return { minutes: arr.length, area: area, peak: peak, end: end, remembered: (peak + end) / 2 };
+    }
+    function procMode(mode) {
+      trackActivity('procedure-widget');
+      procModeState = mode;
+      document.querySelectorAll('[data-mode]').forEach(function(b){ b.classList.toggle('is-on', b.getAttribute('data-mode') === mode); });
+      drawProc();
+    }
+    function drawProc() {
+      const cv = document.getElementById('proc-canvas'); if (!cv) return;
+      const ctx = cv.getContext('2d'); const W = cv.width, H = cv.height;
+      ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#F8F3E7'; ctx.fillRect(0, 0, W, H);
+      const pad = 40, plotW = W - pad * 2, plotH = H - pad * 2;
+      const maxPain = 10;
+      function plot(arr, x0, w, color) {
+        ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.beginPath();
+        arr.forEach(function(v, i){
+          const x = x0 + (i / (arr.length - 1)) * w; const y = H - pad - (v / maxPain) * plotH;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+        if (procModeState === 'lived') {
+          ctx.globalAlpha = 0.15; ctx.fillStyle = color; ctx.lineTo(x0 + w, H - pad); ctx.lineTo(x0, H - pad); ctx.fill(); ctx.globalAlpha = 1;
+        }
+      }
+      const halfW = plotW / 2 - 16;
+      plot(PROC_A, pad, halfW, '#6B1424');
+      plot(PROC_B, pad + halfW + 32, halfW, '#0D666C');
+      ctx.fillStyle = '#1F1A17'; ctx.font = '13px IBM Plex Mono, monospace';
+      ctx.fillText('8 minutes', pad, H - 12); ctx.fillText('24 minutes', pad + halfW + 32, H - 12);
+      if (procModeState === 'remembered') {
+        [[PROC_A, pad, halfW, '#6B1424'], [PROC_B, pad + halfW + 32, halfW, '#0D666C']].forEach(function(c){
+          const arr = c[0], x0 = c[1], w = c[2], col = c[3];
+          const st = procStats(arr); const yAvg = H - pad - (st.remembered / maxPain) * plotH;
+          ctx.setLineDash([5, 4]); ctx.strokeStyle = col; ctx.beginPath(); ctx.moveTo(x0, yAvg); ctx.lineTo(x0 + w, yAvg); ctx.stroke(); ctx.setLineDash([]);
+        });
+      }
+      const a = procStats(PROC_A), b = procStats(PROC_B);
+      const res = document.getElementById('proc-result');
+      if (res) res.textContent = procModeState === 'lived'
+        ? 'Lived pain, summed minute by minute: the short procedure ' + a.area + ' units, the long one ' + b.area + '.'
+        : 'Remembered pain, peak and end averaged: the short procedure ' + a.remembered + ', the long one ' + b.remembered + '.';
+    }
     /* Initialization & Event Listeners */
     async function initApp() {
       updateStoppingFigure(25);
       updateSharing(50);
       renderSort();
       wardChoose('leave');
+      drawProc();
       renderLaws();
       replayStop();
       initBookshelf();
