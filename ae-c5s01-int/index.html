@@ -1254,16 +1254,35 @@
     .predict-kicker { color: var(--primary); }
     .bucket h4, .rail-title { color: var(--positive); }
     .masthead-series { color: var(--positive); }
+    
+    .masthead { position: relative; }
+    .corner { position:absolute; width:auto; }
+    .corner-tl { top:.9rem; left:.9rem; height:3.6rem; }
+    .corner-tr { top:.9rem; right:.9rem; height:2rem; }
+    .page-foot { max-width:78rem; margin:0 auto; padding:0 1.5rem 2rem; text-align:right; }
+    .foot-seal { height:3.2rem; width:auto; }
+    strong { color: var(--primary); font-weight: 700; }
+    .term-chip, .term-chip strong { color: var(--term-accent) !important; }
+    .sort-zone { border:1px dashed var(--outline); min-height:7rem; padding:var(--space-sm); background:var(--surface-container-low); }
+    .sort-zone.over { border-color: var(--positive); background: var(--hl-green); }
+    .sort-zone h4 { margin:0 0 .4rem; font-family:var(--font-label); text-transform:uppercase; font-size:var(--label-size); letter-spacing:.08em; color:var(--primary); }
+    .drag-card { background:var(--background); border:var(--hairline-rule); padding:.5rem .7rem; margin:.3rem 0; cursor:grab; min-height:44px; font:inherit; text-align:left; width:100%; color:inherit; }
+    .drag-card.selected { outline:2px solid var(--term-accent); }
+    .drag-card.ok { border-left:4px solid var(--positive); }
+    .drag-card.bad { border-left:4px solid var(--primary); }
+    .sort-pool { display:flex; flex-direction:column; gap:.2rem; padding:.5rem; border:1px dashed var(--outline-variant); min-height:4rem; margin-bottom:var(--space-md); }
+    .sort-board { display:grid; grid-template-columns: repeat(auto-fit,minmax(13rem,1fr)); gap:var(--space-sm); }
+    .sort-feedback { font-size:.95rem; margin-top:.3rem; color:var(--positive); }
+    .sort-feedback.bad { color:var(--primary); }
+    @media (max-width:600px){ .corner-tl{height:2.6rem} .corner-tr{height:1.5rem} .mark-emblem,.mark-logo{display:none} }
     </style>
 </head>
 <body>
   <div class="site-wrap">
     <header class="masthead-wrap">
       <div class="masthead">
-        <div class="masthead-marks">
-          <img class="mark-emblem" src="media/brand/emblem-only-the-just-are-free.png" alt="Only the Just Are Free emblem">
-          <img class="mark-logo" src="media/brand/logo-applied-ethics.png" alt="Applied Ethics">
-        </div>
+        <img class="corner corner-tl" src="media/brand/emblem-only-the-just-are-free.png" alt="Only the Just Are Free emblem">
+        <img class="corner corner-tr" src="media/brand/logo-applied-ethics.png" alt="Applied Ethics">
         <h1>Judged by Results</h1>
       </div>
     </header>
@@ -1365,8 +1384,14 @@
         
         <div class="prose-measure">
           <h3>Sort the Rules</h3>
-          <p>Tap a rule to see where it belongs.</p>
-          <div id="sort-cards" class="card-sort"></div>
+          <p>Drag each rule into the explanation that fits it, or tap a rule and then tap a column. Each placement is checked.</p>
+          <div id="sort-pool" class="sort-pool" aria-label="Unsorted rules"></div>
+          <div class="sort-board">
+            <div class="sort-zone" data-zone="kant"><h4>Kantian explanation</h4><div class="zone-cards"></div></div>
+            <div class="sort-zone" data-zone="both"><h4>Both, for different reasons</h4><div class="zone-cards"></div></div>
+            <div class="sort-zone" data-zone="cons"><h4>Consequentialist explanation</h4><div class="zone-cards"></div></div>
+          </div>
+          <p id="sort-status" class="sort-feedback"></p>
         </div>
 </section>
 
@@ -1406,7 +1431,7 @@
         </div>
 </section>
 
-        <section data-section-title="The Claim: Consequentialism and Its Modular Structure">
+        <section data-section-title="Consequentialism's Modular Structure">
           <div class="prose-measure clearfix">
             <h2>The Claim: Consequentialism and Its Modular Structure</h2>
 
@@ -1475,7 +1500,7 @@
           </div>
         </section>
 
-        <section data-section-title="Four Things: The Four Pillars Under Stress">
+        <section data-section-title="Four Things">
           <div class="prose-measure">
             <h2>Four Things: The Four Pillars Under Stress</h2>
 
@@ -1621,7 +1646,7 @@
           </div>
         </section>
 
-        <section data-section-title="Utilitarianism in Public Life: Liberating Spotlight vs. Happy Conformity">
+        <section data-section-title="Utilitarianism in Public Life">
           <div class="prose-measure">
             <h2>Utilitarianism in Public Life: Liberating Spotlight vs. Happy Conformity</h2>
 
@@ -1714,7 +1739,7 @@
 <section id="assessment" data-section-title="Section Assessment">
   <div class="prose-measure">
     <h2>Section Assessment</h2>
-    <p>Answer all ten questions and the written item. Your score appears when you submit. Your instructor reviews the written item separately.</p>
+    <p>Answer all ten questions and the written item. Your score appears when you submit.</p>
     <form id="assess-form" onsubmit="return false;">
       <fieldset class="check-card assess-item"><legend class="assess-legend">1. Which statement captures the consequentialist claim?</legend><label class="assess-opt"><input type="radio" name="q1" value="A" onchange="checkAssessReady()"> <span class="assess-letter">A.</span> <span>An act is right when the person performing it holds a sincere and good motive behind it.</span></label><label class="assess-opt"><input type="radio" name="q1" value="B" onchange="checkAssessReady()"> <span class="assess-letter">B.</span> <span>An act is right when it leaves the world with more well-being than any other alternative would.</span></label><label class="assess-opt"><input type="radio" name="q1" value="C" onchange="checkAssessReady()"> <span class="assess-letter">C.</span> <span>An act is right when most of the people it affects would freely approve of it in the end.</span></label><label class="assess-opt"><input type="radio" name="q1" value="D" onchange="checkAssessReady()"> <span class="assess-letter">D.</span> <span>An act is right when it keeps a promise, tells the truth, and respects everyone's rights.</span></label></fieldset><fieldset class="check-card assess-item"><legend class="assess-legend">2. Why does the speed limit drop in front of a school?</legend><label class="assess-opt"><input type="radio" name="q2" value="A" onchange="checkAssessReady()"> <span class="assess-letter">A.</span> <span>Because a car driven at forty miles an hour is wicked in itself, wherever it is driven.</span></label><label class="assess-opt"><input type="radio" name="q2" value="B" onchange="checkAssessReady()"> <span class="assess-letter">B.</span> <span>Because drivers who speed near schools are more likely to be fined by the local police.</span></label><label class="assess-opt"><input type="radio" name="q2" value="C" onchange="checkAssessReady()"> <span class="assess-letter">C.</span> <span>Because a pedestrian struck at forty is far more likely to die than one struck at twenty.</span></label><label class="assess-opt"><input type="radio" name="q2" value="D" onchange="checkAssessReady()"> <span class="assess-letter">D.</span> <span>Because a sign that reads 25 makes drivers feel more responsible for the children nearby.</span></label></fieldset><fieldset class="check-card assess-item"><legend class="assess-legend">3. How does the Kantian view lying to a friend to make them feel good?</legend><label class="assess-opt"><input type="radio" name="q3" value="A" onchange="checkAssessReady()"> <span class="assess-letter">A.</span> <span>It is wrong only when the lie produces a worse result than the truth would have produced.</span></label><label class="assess-opt"><input type="radio" name="q3" value="B" onchange="checkAssessReady()"> <span class="assess-letter">B.</span> <span>It is wrong only in public, where other people can see the harm that the lie causes.</span></label><label class="assess-opt"><input type="radio" name="q3" value="C" onchange="checkAssessReady()"> <span class="assess-letter">C.</span> <span>It is acceptable when most people in the community would agree that the lie is harmless.</span></label><label class="assess-opt"><input type="radio" name="q3" value="D" onchange="checkAssessReady()"> <span class="assess-letter">D.</span> <span>It is wrong in itself, because the wrongness lives in the act and the duty it breaks.</span></label></fieldset><fieldset class="check-card assess-item"><legend class="assess-legend">4. What does W. D. Ross concede to the consequentialist?</legend><label class="assess-opt"><input type="radio" name="q4" value="A" onchange="checkAssessReady()"> <span class="assess-letter">A.</span> <span>That results are the whole story, and duty is only a convenient way of describing them.</span></label><label class="assess-opt"><input type="radio" name="q4" value="B" onchange="checkAssessReady()"> <span class="assess-letter">B.</span> <span>That results have a genuine place among our duties, though they are not the whole story.</span></label><label class="assess-opt"><input type="radio" name="q4" value="C" onchange="checkAssessReady()"> <span class="assess-letter">C.</span> <span>That results matter only when a person has broken a promise or told a lie.</span></label><label class="assess-opt"><input type="radio" name="q4" value="D" onchange="checkAssessReady()"> <span class="assess-letter">D.</span> <span>That results are irrelevant to every duty except the duty of charity toward strangers.</span></label></fieldset><fieldset class="check-card assess-item"><legend class="assess-legend">5. What question did Jeremy Bentham ask about a law?</legend><label class="assess-opt"><input type="radio" name="q5" value="A" onchange="checkAssessReady()"> <span class="assess-letter">A.</span> <span>Whether the law was passed by a legitimate authority after a careful public debate about it.</span></label><label class="assess-opt"><input type="radio" name="q5" value="B" onchange="checkAssessReady()"> <span class="assess-letter">B.</span> <span>Whether the law is written in the natural order that God or nature has ordained for people.</span></label><label class="assess-opt"><input type="radio" name="q5" value="C" onchange="checkAssessReady()"> <span class="assess-letter">C.</span> <span>What the law does in the lives it touches, and for whom it is actually done.</span></label><label class="assess-opt"><input type="radio" name="q5" value="D" onchange="checkAssessReady()"> <span class="assess-letter">D.</span> <span>Whether the law has stood for so long that custom alone is enough to justify keeping it.</span></label></fieldset><fieldset class="check-card assess-item"><legend class="assess-legend">6. What does the eighteenth-century shoplifting law illustrate?</legend><label class="assess-opt"><input type="radio" name="q6" value="A" onchange="checkAssessReady()"> <span class="assess-letter">A.</span> <span>That English courts were more merciful toward shoplifters than toward other kinds of thieves.</span></label><label class="assess-opt"><input type="radio" name="q6" value="B" onchange="checkAssessReady()"> <span class="assess-letter">B.</span> <span>That the value of stolen goods was always measured in shillings rather than in pounds.</span></label><label class="assess-opt"><input type="radio" name="q6" value="C" onchange="checkAssessReady()"> <span class="assess-letter">C.</span> <span>That Bentham supported harsh punishment for every form of theft brought before the courts.</span></label><label class="assess-opt"><input type="radio" name="q6" value="D" onchange="checkAssessReady()"> <span class="assess-letter">D.</span> <span>That indefensible rules could stand in law because they were old or claimed as owed.</span></label></fieldset><fieldset class="check-card assess-item"><legend class="assess-legend">7. Bentham's phrase "nonsense upon stilts" is aimed at which target?</legend><label class="assess-opt"><input type="radio" name="q7" value="A" onchange="checkAssessReady()"> <span class="assess-letter">A.</span> <span>Utilitarians who counted pleasures and pains with too much precision.</span></label><label class="assess-opt"><input type="radio" name="q7" value="B" onchange="checkAssessReady()"> <span class="assess-letter">B.</span> <span>The French Declaration of the Rights of Man and the idea of natural rights.</span></label><label class="assess-opt"><input type="radio" name="q7" value="C" onchange="checkAssessReady()"> <span class="assess-letter">C.</span> <span>Mill's claim that some pleasures are higher in kind than others.</span></label><label class="assess-opt"><input type="radio" name="q7" value="D" onchange="checkAssessReady()"> <span class="assess-letter">D.</span> <span>Kant's claim that duties can never be overridden by the results of an act.</span></label></fieldset><fieldset class="check-card assess-item"><legend class="assess-legend">8. Which of the four pillars asks how well-being is summed across separate lives?</legend><label class="assess-opt"><input type="radio" name="q8" value="A" onchange="checkAssessReady()"> <span class="assess-letter">A.</span> <span>Pillar 3, Who Counts? It asks how the well-being of separate people is added together overall.</span></label><label class="assess-opt"><input type="radio" name="q8" value="B" onchange="checkAssessReady()"> <span class="assess-letter">B.</span> <span>Pillar 1, What Counts? It asks which things make an outcome good for the people in it.</span></label><label class="assess-opt"><input type="radio" name="q8" value="C" onchange="checkAssessReady()"> <span class="assess-letter">C.</span> <span>Pillar 2, Counting It Up? It asks how well-being can be measured and compared over time.</span></label><label class="assess-opt"><input type="radio" name="q8" value="D" onchange="checkAssessReady()"> <span class="assess-letter">D.</span> <span>Pillar 4, One Act at a Time? It asks how an agent should deliberate in a single choice.</span></label></fieldset><fieldset class="check-card assess-item"><legend class="assess-legend">9. According to Julia Driver, what does it mean to call consequentialism modular?</legend><label class="assess-opt"><input type="radio" name="q9" value="A" onchange="checkAssessReady()"> <span class="assess-letter">A.</span> <span>Its theories are built from separate parts: a theory of value, and a rule for promoting it.</span></label><label class="assess-opt"><input type="radio" name="q9" value="B" onchange="checkAssessReady()"> <span class="assess-letter">B.</span> <span>Its theories can be split into pieces, and each piece can be judged on its own, alone.</span></label><label class="assess-opt"><input type="radio" name="q9" value="C" onchange="checkAssessReady()"> <span class="assess-letter">C.</span> <span>Its theories are measured by a formula that, for every person, adds pleasure and subtracts pain.</span></label><label class="assess-opt"><input type="radio" name="q9" value="D" onchange="checkAssessReady()"> <span class="assess-letter">D.</span> <span>Its theories contain a list of rules, with each rule applying to a separate class of acts.</span></label></fieldset><fieldset class="check-card assess-item"><legend class="assess-legend">10. What does act utilitarianism apply to each choice?</legend><label class="assess-opt"><input type="radio" name="q10" value="A" onchange="checkAssessReady()"> <span class="assess-letter">A.</span> <span>Rules of conduct adopted once, then followed without exception by everyone in a community.</span></label><label class="assess-opt"><input type="radio" name="q10" value="B" onchange="checkAssessReady()"> <span class="assess-letter">B.</span> <span>Duties owed to each person, weighed against the strength of each person's claim to them.</span></label><label class="assess-opt"><input type="radio" name="q10" value="C" onchange="checkAssessReady()"> <span class="assess-letter">C.</span> <span>The same well-being calculation, applied to each act separately and without any exceptions.</span></label><label class="assess-opt"><input type="radio" name="q10" value="D" onchange="checkAssessReady()"> <span class="assess-letter">D.</span> <span>Social customs a community has tested over many generations and accepted as binding.</span></label></fieldset>
       <fieldset class="check-card assess-item"><legend class="assess-legend">11. In three to five sentences, explain why the school zone example and the surgeon example point in different directions. Use both examples in your answer.</legend>
@@ -2568,8 +2593,8 @@
     /* ---------- Tracker (terms, activities, sources) ---------- */
     const TRACK_KEY = 'aec5s01-tracker-v1';
     const TOTAL_TERMS = new Set(Array.from(document.querySelectorAll('.term-chip')).map(function(c){return c.getAttribute('data-term');})).size;
-    const ACTIVITY_IDS = ['predict-ans-1','predict-ans-2','fig1-slider','check-1','check-2','share-slider'];
-    const TOTAL_ACTIVITIES = ACTIVITY_IDS.length + 1; /* plus the written response */
+    const ACTIVITY_IDS = ['predict-ans-1','predict-ans-2','fig1-slider','check-1','check-2','share-slider','sort-cards','law-deck','assessment'];
+    const TOTAL_ACTIVITIES = ACTIVITY_IDS.length;
     const TOTAL_BOOKS = document.querySelectorAll('.bookshelf-link').length;
     function loadTracker() {
       try {
@@ -2774,37 +2799,53 @@
       stopAnim = requestAnimationFrame(function(ts){ drawStopFrame((ts - stopT0) / 1000); });
     }
 
-    /* ---------- Two readings: sort the rules ---------- */
+    /* ---------- Two readings: sort the rules (drag, or tap then tap) ---------- */
     const SORT_CARDS = [
-      { id: 'c1', text: 'Keep your promises', bucket: 'both', note: 'Both sides keep promises. The Kantian says the wrong of breaking one lives in the act and the duty it breaks. The consequentialist says the rule is a bundle of results.' },
-      { id: 'c2', text: 'Never lie to a friend, even when a lie would go over well', bucket: 'kant', note: 'This is the Kantian\'s case: the wrongness lives in the act, whatever the lie produces.' },
+      { id: 'c1', text: 'Keep your promises', bucket: 'both', note: 'Both sides accept this rule. The Kantian says breaking a promise is wrong in the act itself; the consequentialist says the rule condenses the results of keeping promises.' },
+      { id: 'c2', text: 'Never lie to a friend, even when a lie would go over well', bucket: 'kant', note: 'The Kantian holds this whatever the lie produces. The consequentialist has to weigh the lie against its results.' },
       { id: 'c3', text: 'Reduce speed where children are', bucket: 'cons', note: 'The school zone is the consequentialist case: the limit follows what the act is likely to do.' },
-      { id: 'c4', text: 'Never treat a person as a mere tool', bucket: 'kant', note: 'This belongs to the Kantian. The numbers can favor using a person, and the rule still forbids it.' },
+      { id: 'c4', text: 'Never treat a person as a mere tool', bucket: 'kant', note: 'The numbers can favor using a person, and the Kantian rule still forbids it.' },
       { id: 'c5', text: 'Choose the act that leaves the most well-being', bucket: 'cons', note: 'This is the consequentialist claim in its own words.' },
       { id: 'c6', text: 'Do not hurt people', bucket: 'both', note: 'Both sides would test this rule. The Kantian treats it as a duty; the consequentialist asks what hurting people produces.' }
     ];
-    const BUCKET_LABEL = { kant: 'Kantian explanation', cons: 'Consequentialist explanation', both: 'Both, for different reasons' };
-    let sortState = {};
-    function cycleSort(id) {
+    let sortSelected = null;
+    function sortPlace(cardId, zone) {
+      const card = SORT_CARDS.find(function(c){ return c.id === cardId; });
+      const el = document.querySelector('[data-card="' + cardId + '"]');
+      const status = document.getElementById('sort-status');
       trackActivity('sort-cards');
-      const card = SORT_CARDS.find(function(c){ return c.id === id; });
-      const current = sortState[id];
-      sortState[id] = current ? null : 'shown';
-      renderSort();
-      const el = document.getElementById('sortnote-' + id);
-      if (el) el.textContent = sortState[id] ? card.note : '';
+      if (card.bucket === zone) {
+        el.classList.add('ok'); el.classList.remove('bad');
+        status.className = 'sort-feedback'; status.textContent = card.text + ': ' + card.note;
+        document.querySelector('[data-zone="' + zone + '"] .zone-cards').appendChild(el);
+      } else {
+        el.classList.add('bad'); el.classList.remove('ok');
+        status.className = 'sort-feedback bad';
+        status.textContent = 'Not that column. Try again. Hint: ' + card.note;
+        document.getElementById('sort-pool').appendChild(el);
+      }
+      sortSelected = null; document.querySelectorAll('.drag-card.selected').forEach(function(x){ x.classList.remove('selected'); });
     }
     function renderSort() {
-      const box = document.getElementById('sort-cards'); if (!box) return;
-      box.innerHTML = '';
+      const pool = document.getElementById('sort-pool'); if (!pool) return;
+      pool.innerHTML = '';
       SORT_CARDS.forEach(function(c) {
         const b = document.createElement('button');
-        b.type = 'button'; b.className = 'sort-card'; b.setAttribute('data-bucket', c.bucket);
-        b.textContent = c.text; b.onclick = function(){ cycleSort(c.id); };
-        const w = document.createElement('div'); w.appendChild(b);
-        const note = document.createElement('p'); note.id = 'sortnote-' + c.id; note.style.margin = '0.4rem 0 0'; note.style.fontSize = '.92rem';
-        w.appendChild(note); box.appendChild(w);
-        if (sortState[c.id]) note.textContent = c.note;
+        b.type = 'button'; b.className = 'drag-card'; b.draggable = true; b.textContent = c.text;
+        b.setAttribute('data-card', c.id);
+        b.addEventListener('dragstart', function(e){ e.dataTransfer.setData('text/plain', c.id); });
+        b.addEventListener('click', function(){
+          document.querySelectorAll('.drag-card.selected').forEach(function(x){ x.classList.remove('selected'); });
+          b.classList.add('selected'); sortSelected = c.id;
+        });
+        pool.appendChild(b);
+      });
+      document.querySelectorAll('.sort-zone').forEach(function(z) {
+        const zone = z.getAttribute('data-zone');
+        z.addEventListener('dragover', function(e){ e.preventDefault(); z.classList.add('over'); });
+        z.addEventListener('dragleave', function(){ z.classList.remove('over'); });
+        z.addEventListener('drop', function(e){ e.preventDefault(); z.classList.remove('over'); const id = e.dataTransfer.getData('text/plain'); if (id) sortPlace(id, zone); });
+        z.addEventListener('click', function(){ if (sortSelected) sortPlace(sortSelected, zone); });
       });
     }
 
@@ -2943,5 +2984,6 @@
 
     document.addEventListener('DOMContentLoaded', initApp);
   </script>
+<footer class="page-foot"><img class="foot-seal" src="media/brand/seal-gellasch.png" alt="Gellasch"></footer>
 </body>
 </html>
