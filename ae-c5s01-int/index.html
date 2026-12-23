@@ -1600,7 +1600,7 @@
               <p class="ward-title">Two procedures, one pain scale</p>
               <p class="chart-note">Pain runs from 0 to 10 across the minutes of each procedure. The shaded area is the total pain actually lived through. The dashed line is the level remembered: the average of the worst moment and the last moment.</p>
               <canvas id="proc-canvas" width="760" height="300" class="stop-canvas" role="img" aria-label="Pain curves for an 8-minute procedure ending at 8 and a 24-minute procedure ending at the level set by the slider"></canvas>
-              <label class="ward-secret">How mild is the ending of the long procedure? <strong id="proc-end-val">2</strong>
+              <label class="ward-secret">How painful is the ending of the long procedure, from 0 (none) to 8 (severe)? <strong id="proc-end-val">2</strong>
                 <input type="range" id="proc-end" min="0" max="8" step="1" value="2" oninput="procSet(this.value)" style="width:100%;margin-top:.3rem;">
               </label>
               <table class="proc-table">
@@ -3075,6 +3075,8 @@
       remembered(A, '#6B1424', 'Short', 0);
       remembered(B, '#0D666C', 'Long', 0);
       /* legend */
+      ctx.fillStyle = '#1F1A17'; ctx.fillText('Shaded area: pain lived through, minute by minute', left + 8, top + 56);
+      ctx.fillText('Dashed line: remembered (worst moment and last moment, averaged)', left + 8, top + 76);
       ctx.fillStyle = '#6B1424'; ctx.fillText('Short procedure, 8 min', left + 8, top + 16);
       ctx.fillStyle = '#0D666C'; ctx.fillText('Long procedure, 24 min', left + 8, top + 36);
       const a = procStats(A), b = procStats(B);
