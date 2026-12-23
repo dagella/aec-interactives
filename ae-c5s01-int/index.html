@@ -1307,7 +1307,7 @@
     .ward-result { margin:.4rem 0 0; font-size:.95rem; color: var(--positive); }
         .media-figure video { max-width: 26.7rem !important; width: 26.7rem !important; }
     .outside-figure img { max-width: 26.7rem !important; width: 26.7rem !important; margin: 0 auto !important; display:block !important; }
-    .outside-figure figcaption { text-align:center; }
+    .outside-figure figcaption { text-align:left; font-style:italic; }
         .bookshelf-list li { display: flow-root; margin: 0 0 1rem; }
     .bookshelf-link img.book-cover { float:left; }
     img, video { box-sizing: border-box; }
@@ -1344,6 +1344,22 @@
     table.pillars-table tbody tr:nth-child(3) td:first-child { border-left-color: var(--positive); color: var(--positive); }
     table.pillars-table tbody tr:nth-child(4) td:first-child { border-left-color: var(--outline); color: #7A5C1E; }
     table.pillars-table tbody td:nth-child(3) { color: var(--primary); }
+        .school-photo { width: 26.7rem; max-width: 100%; }
+    .school-photo figcaption { text-align:left !important; font-style:italic !important; font-size:.8rem; color:var(--positive); margin-top:.3rem; }
+    .masthead .subtitle { font-family: var(--font-label); font-style: italic; color: var(--term-accent); font-size: 1.15rem; margin: .2rem 0 0; }
+    .free-note-form { display:flex; flex-direction:column; gap:.4rem; margin:.4rem 0 .8rem; }
+    .free-note-form textarea { width:100%; min-height:4.5rem; font:inherit; padding:.4rem; border:1px solid var(--outline); background:var(--background); color:var(--on-surface); }
+    .free-note-form button { align-self:flex-start; }
+    .free-note-item { border-left:4px solid var(--term-accent); padding:.3rem .5rem; margin:.4rem 0; background:var(--surface-container-low); }
+    .free-note-item p { margin:0 0 .3rem; white-space:pre-wrap; font-size:.95rem; }
+    .free-note-item button { font:inherit; font-size:.8rem; background:none; border:0; color:var(--primary); cursor:pointer; padding:0 .3rem 0 0; }
+    .print-notes { display:none; }
+    @media print {
+      .print-notes { display:block; margin-top:2rem; border-top:1px solid #6F5D4D; padding-top:1rem; }
+      .print-notes h2 { font-size:1.3rem; }
+      .print-notes .pn-item { margin:.5rem 0; font-size:.95rem; }
+      .print-notes .pn-note { font-style:italic; margin-left:1rem; }
+    }
     </style>
 </head>
 <body>
@@ -1353,6 +1369,7 @@
         <img class="corner corner-tl" src="media/brand/emblem-only-the-just-are-free.png" alt="Only the Just Are Free emblem">
         <img class="corner corner-tr" src="media/brand/logo-applied-ethics.png" alt="Applied Ethics">
         <h1>Judged by Results</h1>
+        <p class="subtitle">Chapter 5, Section 1</p>
       </div>
     </header>
 
@@ -1361,7 +1378,7 @@
         <section data-section-title="Section I. Judged by Results">
           <div class="prose-measure">
             <p class="drop-cap" data-block-id="b-0">Drive through any area where there’s a school and you’ll usually see the same type of sign. <em>School zone -  reduce speed</em>. This one says 25. A few hundred yards back, on the stretch of road leading up to the school, the sign said 45. Nobody thinks twice about why it would change.</p>
-            <figure class="outside-figure"><img src="media/outside/school-zone-25-valdosta-cc0.jpg" alt="A school-zone sign reading 25 on a roadside, from a dashcam" loading="lazy"><figcaption>Wikimedia Commons, CC0</figcaption></figure>
+            <figure class="outside-figure school-photo"><img src="media/outside/school-zone-25-valdosta-cc0.jpg" alt="A school-zone sign reading 25 on a roadside, from a dashcam" loading="lazy"><figcaption>Wikimedia Commons, CC0</figcaption></figure>
             <audio class="para-audio" data-para="b-0" preload="none"></audio>
 
             <p data-block-id="b-1">If an alien visitor were to ask why the number suddenly dropped, they’d get a quick answer. <em>Kids, obviously</em>. Kids dart out from between parked cars. They chase balls, miss curbs, forget to look both ways. A pedestrian that gets hit at forty miles an hour is way more likely to die than one that’s struck at twenty. So naturally, the speed limit comes down in the places where the children are. We’re just changing what we do in proportion to what’s at stake.</p>
@@ -1471,7 +1488,7 @@
 
             <figure class="portrait portrait-right">
               <div class="portrait-frame">
-                <a class="portrait-link" href="https://en.wikipedia.org/wiki/Jeremy_Bentham" target="_blank" rel="noopener"><img src="media/portraits/bentham-R.webp" alt="Watercolor portrait of Jeremy Bentham"></a>
+                <a class="portrait-link" href="https://en.wikipedia.org/wiki/Jeremy_Bentham" target="_blank" rel="noopener"><img src="media/portraits/bentham--L.webp" alt="Watercolor portrait of Jeremy Bentham"></a>
                 <div class="portrait-fallback" aria-hidden="true">
                   <span class="portrait-monogram">JB</span>
                 </div>
@@ -1480,7 +1497,7 @@
 
             <figure class="portrait portrait-left">
               <div class="portrait-frame">
-                <a class="portrait-link" href="https://en.wikipedia.org/wiki/Julia_Driver" target="_blank" rel="noopener"><img src="media/portraits/driver-L.webp" alt="Watercolor portrait of Julia Driver"></a>
+                <a class="portrait-link" href="https://en.wikipedia.org/wiki/Julia_Driver" target="_blank" rel="noopener"><img src="media/portraits/driver--R.webp" alt="Watercolor portrait of Julia Driver"></a>
                 <div class="portrait-fallback" aria-hidden="true">
                   <span class="portrait-monogram">JD</span>
                 </div>
@@ -1512,7 +1529,7 @@
 
             <figure class="portrait portrait-right">
               <div class="portrait-frame">
-                <a class="portrait-link" href="https://en.wikipedia.org/wiki/John_Stuart_Mill" target="_blank" rel="noopener"><img src="media/portraits/mill-R.webp" alt="Watercolor portrait of John Stuart Mill"></a>
+                <a class="portrait-link" href="https://en.wikipedia.org/wiki/John_Stuart_Mill" target="_blank" rel="noopener"><img src="media/portraits/mill--L.webp" alt="Watercolor portrait of John Stuart Mill"></a>
                 <div class="portrait-fallback" aria-hidden="true">
                   <span class="portrait-monogram">JSM</span>
                 </div>
@@ -1524,7 +1541,7 @@
 
             <figure class="portrait portrait-left">
               <div class="portrait-frame">
-                <a class="portrait-link" href="https://en.wikipedia.org/wiki/Shelly_Kagan" target="_blank" rel="noopener"><img src="media/portraits/kagan-L.webp" alt="Watercolor portrait of Shelly Kagan"></a>
+                <a class="portrait-link" href="https://en.wikipedia.org/wiki/Shelly_Kagan" target="_blank" rel="noopener"><img src="media/portraits/kagan--R.webp" alt="Watercolor portrait of Shelly Kagan"></a>
                 <div class="portrait-fallback" aria-hidden="true">
                   <span class="portrait-monogram">SK</span>
                 </div>
@@ -1542,7 +1559,7 @@
 
             <figure class="portrait portrait-right">
               <div class="portrait-frame">
-                <a class="portrait-link" href="https://en.wikipedia.org/wiki/Henry_Sidgwick" target="_blank" rel="noopener"><img src="media/portraits/sidgwick-R.webp" alt="Watercolor portrait of Henry Sidgwick"></a>
+                <a class="portrait-link" href="https://en.wikipedia.org/wiki/Henry_Sidgwick" target="_blank" rel="noopener"><img src="media/portraits/sidgwick--L.webp" alt="Watercolor portrait of Henry Sidgwick"></a>
                 <div class="portrait-fallback" aria-hidden="true">
                   <span class="portrait-monogram">HS</span>
                 </div>
@@ -1564,7 +1581,7 @@
             <h3>What makes consequentialism controversial compared with ordinary morality?</h3>
             <div class="check-options">
               <button type="button" class="check-option" onclick="selectCheckOption(1, 0, true)">It claims producing the best effects is necessary and sufficient for rightness.</button>
-              <button type="button" class="check-option" onclick="selectCheckOption(1, 1, false)">It holds that every speed limit is written into universal moral law.</button>
+              <button type="button" class="check-option" onclick="selectCheckOption(1, 1, false)">It claims that every speed limit is written into universal moral law.</button>
               <button type="button" class="check-option" onclick="selectCheckOption(1, 2, false)">It insists that duties and promises can never provide useful practical guidance.</button>
               <button type="button" class="check-option" onclick="selectCheckOption(1, 3, false)">It defines happiness strictly as personal gain while ignoring all sentient beings.</button>
             </div>
@@ -1576,7 +1593,7 @@
           <div class="prose-measure">
             <h2>Four Things</h2>
 
-            <p data-block-id="b-19">Once everyone’s good is on the table, consequentialism’s compact claim breaks into four distinct questions - four pillars that test what holds up and what fractures when morality judges every act solely by its results.</p>
+            <p data-block-id="b-19">Once everyone’s good is on the table, consequentialism’s compact claim breaks into four distinct questions - four pillars that test what survives and what fractures when morality judges every act solely by its results.</p>
             <audio class="para-audio" data-para="b-19" preload="none"></audio>
 
             <h3>1. What Counts?</h3>
@@ -1611,7 +1628,7 @@
               <p class="callout-title" data-block-id="b-30"><strong>Peak-End Rule, Duration Neglect, and Treadmills</strong></p>
               <figure class="portrait portrait-left">
                 <div class="portrait-frame">
-                  <a class="portrait-link" href="https://en.wikipedia.org/wiki/Daniel_Kahneman" target="_blank" rel="noopener"><img src="media/portraits/kahneman-L.webp" alt="Watercolor portrait of Daniel Kahneman"></a>
+                  <a class="portrait-link" href="https://en.wikipedia.org/wiki/Daniel_Kahneman" target="_blank" rel="noopener"><img src="media/portraits/kahneman--R.webp" alt="Watercolor portrait of Daniel Kahneman"></a>
                   <div class="portrait-fallback" aria-hidden="true">
                     <span class="portrait-monogram">DK</span>
                   </div>
@@ -1690,7 +1707,7 @@
           <div class="prose-measure">
             <aside class="callout-box">
               <p class="callout-title" data-block-id="b-37"><strong>Driver’s Sunny Sheila vs. Gloomy Gloria</strong></p>
-              <p data-block-id="b-38"><strong>The Case:</strong> Mary holds a modest gift of money and looks at two people. Sunny Sheila lights up at every dollar, turning small comforts into radiant joy. Gloomy Gloria barely registers any pleasure at all.</p>
+              <p data-block-id="b-38"><strong>The Case:</strong> Mary has a modest gift of money and looks at two people. Sunny Sheila lights up at every dollar, turning small comforts into radiant joy. Gloomy Gloria barely registers any pleasure at all.</p>
               <p data-block-id="b-39"><strong>The Utilitarian Verdict:</strong> Pure total maximizing commands Mary to hand every single cent to cheerful Sheila and leave Gloria empty-handed - inviting the specter of a “utility monster” who absorbs everyone else’s resources simply by being more efficient at converting wealth into pleasure.</p>
             </aside>
 
@@ -1707,7 +1724,7 @@
               <p data-block-id="b-42a">We’ve already visited this case. It opened the unit on Duty, and here it is again, seen from the other side.</p>
               <p data-block-id="b-43"><strong>The Deontological Objection:</strong> Harvesting a healthy visitor’s organs or framing an innocent prisoner strikes commonsense morality as monstrous regardless of how cleanly the five-for-one arithmetic works out.</p>
               <p data-block-id="b-44"><strong>Three Consequentialist Replies:</strong> Consequentialists respond in one of three ways:</p>
-              <ul class="reply-list"><li>Deny that killing Chuck maximizes good once hospital trust collapses.</li><li>Bite the bullet if secrecy truly holds.</li><li>Dismiss gut horror as an evolutionary habit misfiring in freak cases.</li></ul>
+              <ul class="reply-list"><li>Deny that killing Chuck maximizes good once hospital trust collapses.</li><li>Bite the bullet if secrecy truly lasts.</li><li>Dismiss gut horror as an evolutionary habit misfiring in freak cases.</li></ul>
 
               <div class="ward" id="ward">
                 <p class="ward-title">Five patients, one visitor</p>
@@ -1781,7 +1798,7 @@
               <p class="quote-text" data-block-id="b-55">John Stuart Mill (<em>On Liberty</em>): <em>“Where the traditions or customs of other people are the rule of conduct, there is wanting one of the principal ingredients of human happiness.”</em></p>
               <figure class="portrait portrait-right">
                 <div class="portrait-frame">
-                  <a class="portrait-link" href="https://en.wikipedia.org/wiki/Amy_Gutmann" target="_blank" rel="noopener"><img src="media/portraits/gutmann-R.webp" alt="Watercolor portrait of Amy Gutmann"></a>
+                  <a class="portrait-link" href="https://en.wikipedia.org/wiki/Amy_Gutmann" target="_blank" rel="noopener"><img src="media/portraits/gutmann--L.webp" alt="Watercolor portrait of Amy Gutmann"></a>
                   <div class="portrait-fallback" aria-hidden="true"><span class="portrait-monogram">AG</span></div>
                 </div>
               </figure>
@@ -1870,7 +1887,7 @@
     <h2>Section Assessment</h2>
     <p>Answer all ten questions and the written item. Your score appears when you submit.</p>
     <form id="assess-form" onsubmit="return false;">
-      <fieldset class="check-card assess-item"><legend class="assess-legend">1. Which statement captures the consequentialist claim?</legend><label class="assess-opt"><input type="radio" name="q1" value="A" onchange="checkAssessReady()"> <span class="assess-letter">A.</span> <span>An act is right when the person performing it holds a sincere and good motive behind it.</span></label><label class="assess-opt"><input type="radio" name="q1" value="B" onchange="checkAssessReady()"> <span class="assess-letter">B.</span> <span>An act is right when it leaves the world with more well-being than any other alternative would.</span></label><label class="assess-opt"><input type="radio" name="q1" value="C" onchange="checkAssessReady()"> <span class="assess-letter">C.</span> <span>An act is right when most of the people it affects would freely approve of it in the end.</span></label><label class="assess-opt"><input type="radio" name="q1" value="D" onchange="checkAssessReady()"> <span class="assess-letter">D.</span> <span>An act is right when it keeps a promise, tells the truth, and respects everyone's rights.</span></label></fieldset><fieldset class="check-card assess-item"><legend class="assess-legend">2. Why does the speed limit drop in front of a school?</legend><label class="assess-opt"><input type="radio" name="q2" value="A" onchange="checkAssessReady()"> <span class="assess-letter">A.</span> <span>Because a car driven at forty miles an hour is wicked in itself, wherever it is driven.</span></label><label class="assess-opt"><input type="radio" name="q2" value="B" onchange="checkAssessReady()"> <span class="assess-letter">B.</span> <span>Because drivers who speed near schools are more likely to be fined by the local police.</span></label><label class="assess-opt"><input type="radio" name="q2" value="C" onchange="checkAssessReady()"> <span class="assess-letter">C.</span> <span>Because a pedestrian struck at forty is far more likely to die than one struck at twenty.</span></label><label class="assess-opt"><input type="radio" name="q2" value="D" onchange="checkAssessReady()"> <span class="assess-letter">D.</span> <span>Because a sign that reads 25 makes drivers feel more responsible for the children nearby.</span></label></fieldset><fieldset class="check-card assess-item"><legend class="assess-legend">3. How does the Kantian view lying to a friend to make them feel good?</legend><label class="assess-opt"><input type="radio" name="q3" value="A" onchange="checkAssessReady()"> <span class="assess-letter">A.</span> <span>It is wrong only when the lie produces a worse result than the truth would have produced.</span></label><label class="assess-opt"><input type="radio" name="q3" value="B" onchange="checkAssessReady()"> <span class="assess-letter">B.</span> <span>It is wrong only in public, where other people can see the harm that the lie causes.</span></label><label class="assess-opt"><input type="radio" name="q3" value="C" onchange="checkAssessReady()"> <span class="assess-letter">C.</span> <span>It is acceptable when most people in the community would agree that the lie is harmless.</span></label><label class="assess-opt"><input type="radio" name="q3" value="D" onchange="checkAssessReady()"> <span class="assess-letter">D.</span> <span>It is wrong in itself, because the wrongness lives in the act and the duty it breaks.</span></label></fieldset><fieldset class="check-card assess-item"><legend class="assess-legend">4. What does W. D. Ross concede to the consequentialist?</legend><label class="assess-opt"><input type="radio" name="q4" value="A" onchange="checkAssessReady()"> <span class="assess-letter">A.</span> <span>That results are the whole story, and duty is only a convenient way of describing them.</span></label><label class="assess-opt"><input type="radio" name="q4" value="B" onchange="checkAssessReady()"> <span class="assess-letter">B.</span> <span>That results have a genuine place among our duties, though they are not the whole story.</span></label><label class="assess-opt"><input type="radio" name="q4" value="C" onchange="checkAssessReady()"> <span class="assess-letter">C.</span> <span>That results matter only when a person has broken a promise or told a lie.</span></label><label class="assess-opt"><input type="radio" name="q4" value="D" onchange="checkAssessReady()"> <span class="assess-letter">D.</span> <span>That results are irrelevant to every duty except the duty of charity toward strangers.</span></label></fieldset><fieldset class="check-card assess-item"><legend class="assess-legend">5. What question did Jeremy Bentham ask about a law?</legend><label class="assess-opt"><input type="radio" name="q5" value="A" onchange="checkAssessReady()"> <span class="assess-letter">A.</span> <span>Whether the law was passed by a legitimate authority after a careful public debate about it.</span></label><label class="assess-opt"><input type="radio" name="q5" value="B" onchange="checkAssessReady()"> <span class="assess-letter">B.</span> <span>Whether the law is written in the natural order that God or nature has ordained for people.</span></label><label class="assess-opt"><input type="radio" name="q5" value="C" onchange="checkAssessReady()"> <span class="assess-letter">C.</span> <span>What the law does in the lives it touches, and for whom it is actually done.</span></label><label class="assess-opt"><input type="radio" name="q5" value="D" onchange="checkAssessReady()"> <span class="assess-letter">D.</span> <span>Whether the law has stood for so long that custom alone is enough to justify keeping it.</span></label></fieldset><fieldset class="check-card assess-item"><legend class="assess-legend">6. What does the eighteenth-century shoplifting law illustrate?</legend><label class="assess-opt"><input type="radio" name="q6" value="A" onchange="checkAssessReady()"> <span class="assess-letter">A.</span> <span>That English courts were more merciful toward shoplifters than toward other kinds of thieves.</span></label><label class="assess-opt"><input type="radio" name="q6" value="B" onchange="checkAssessReady()"> <span class="assess-letter">B.</span> <span>That the value of stolen goods was always measured in shillings rather than in pounds.</span></label><label class="assess-opt"><input type="radio" name="q6" value="C" onchange="checkAssessReady()"> <span class="assess-letter">C.</span> <span>That Bentham supported harsh punishment for every form of theft brought before the courts.</span></label><label class="assess-opt"><input type="radio" name="q6" value="D" onchange="checkAssessReady()"> <span class="assess-letter">D.</span> <span>That indefensible rules could stand in law because they were old or claimed as owed.</span></label></fieldset><fieldset class="check-card assess-item"><legend class="assess-legend">7. Bentham's phrase "nonsense upon stilts" is aimed at which target?</legend><label class="assess-opt"><input type="radio" name="q7" value="A" onchange="checkAssessReady()"> <span class="assess-letter">A.</span> <span>Utilitarians who counted pleasures and pains with too much precision.</span></label><label class="assess-opt"><input type="radio" name="q7" value="B" onchange="checkAssessReady()"> <span class="assess-letter">B.</span> <span>The French Declaration of the Rights of Man and the idea of natural rights.</span></label><label class="assess-opt"><input type="radio" name="q7" value="C" onchange="checkAssessReady()"> <span class="assess-letter">C.</span> <span>Mill's claim that some pleasures are higher in kind than others.</span></label><label class="assess-opt"><input type="radio" name="q7" value="D" onchange="checkAssessReady()"> <span class="assess-letter">D.</span> <span>Kant's claim that duties can never be overridden by the results of an act.</span></label></fieldset><fieldset class="check-card assess-item"><legend class="assess-legend">8. Which of the four pillars asks how well-being is summed across separate lives?</legend><label class="assess-opt"><input type="radio" name="q8" value="A" onchange="checkAssessReady()"> <span class="assess-letter">A.</span> <span>Pillar 3, Who Counts? It asks how the well-being of separate people is added together overall.</span></label><label class="assess-opt"><input type="radio" name="q8" value="B" onchange="checkAssessReady()"> <span class="assess-letter">B.</span> <span>Pillar 1, What Counts? It asks which things make an outcome good for the people in it.</span></label><label class="assess-opt"><input type="radio" name="q8" value="C" onchange="checkAssessReady()"> <span class="assess-letter">C.</span> <span>Pillar 2, Counting It Up? It asks how well-being can be measured and compared over time.</span></label><label class="assess-opt"><input type="radio" name="q8" value="D" onchange="checkAssessReady()"> <span class="assess-letter">D.</span> <span>Pillar 4, One Act at a Time? It asks how an agent should deliberate in a single choice.</span></label></fieldset><fieldset class="check-card assess-item"><legend class="assess-legend">9. According to Julia Driver, what does it mean to call consequentialism modular?</legend><label class="assess-opt"><input type="radio" name="q9" value="A" onchange="checkAssessReady()"> <span class="assess-letter">A.</span> <span>Its theories are built from separate parts: a theory of value, and a rule for promoting it.</span></label><label class="assess-opt"><input type="radio" name="q9" value="B" onchange="checkAssessReady()"> <span class="assess-letter">B.</span> <span>Its theories can be split into pieces, and each piece can be judged on its own, alone.</span></label><label class="assess-opt"><input type="radio" name="q9" value="C" onchange="checkAssessReady()"> <span class="assess-letter">C.</span> <span>Its theories are measured by a formula that, for every person, adds pleasure and subtracts pain.</span></label><label class="assess-opt"><input type="radio" name="q9" value="D" onchange="checkAssessReady()"> <span class="assess-letter">D.</span> <span>Its theories contain a list of rules, with each rule applying to a separate class of acts.</span></label></fieldset><fieldset class="check-card assess-item"><legend class="assess-legend">10. What does act utilitarianism apply to each choice?</legend><label class="assess-opt"><input type="radio" name="q10" value="A" onchange="checkAssessReady()"> <span class="assess-letter">A.</span> <span>Rules of conduct adopted once, then followed without exception by everyone in a community.</span></label><label class="assess-opt"><input type="radio" name="q10" value="B" onchange="checkAssessReady()"> <span class="assess-letter">B.</span> <span>Duties owed to each person, weighed against the strength of each person's claim to them.</span></label><label class="assess-opt"><input type="radio" name="q10" value="C" onchange="checkAssessReady()"> <span class="assess-letter">C.</span> <span>The same well-being calculation, applied to each act separately and without any exceptions.</span></label><label class="assess-opt"><input type="radio" name="q10" value="D" onchange="checkAssessReady()"> <span class="assess-letter">D.</span> <span>Social customs a community has tested over many generations and accepted as binding.</span></label></fieldset>
+      <fieldset class="check-card assess-item"><legend class="assess-legend">1. Which statement captures the consequentialist claim?</legend><label class="assess-opt"><input type="radio" name="q1" value="A" onchange="checkAssessReady()"> <span class="assess-letter">A.</span> <span>An act is right when the person performing it has a sincere and good motive behind it.</span></label><label class="assess-opt"><input type="radio" name="q1" value="B" onchange="checkAssessReady()"> <span class="assess-letter">B.</span> <span>An act is right when it leaves the world with more well-being than any other alternative would.</span></label><label class="assess-opt"><input type="radio" name="q1" value="C" onchange="checkAssessReady()"> <span class="assess-letter">C.</span> <span>An act is right when most of the people it affects would freely approve of it in the end.</span></label><label class="assess-opt"><input type="radio" name="q1" value="D" onchange="checkAssessReady()"> <span class="assess-letter">D.</span> <span>An act is right when it keeps a promise, tells the truth, and respects everyone's rights.</span></label></fieldset><fieldset class="check-card assess-item"><legend class="assess-legend">2. Why does the speed limit drop in front of a school?</legend><label class="assess-opt"><input type="radio" name="q2" value="A" onchange="checkAssessReady()"> <span class="assess-letter">A.</span> <span>Because a car driven at forty miles an hour is wicked in itself, wherever it is driven.</span></label><label class="assess-opt"><input type="radio" name="q2" value="B" onchange="checkAssessReady()"> <span class="assess-letter">B.</span> <span>Because drivers who speed near schools are more likely to be fined by the local police.</span></label><label class="assess-opt"><input type="radio" name="q2" value="C" onchange="checkAssessReady()"> <span class="assess-letter">C.</span> <span>Because a pedestrian struck at forty is far more likely to die than one struck at twenty.</span></label><label class="assess-opt"><input type="radio" name="q2" value="D" onchange="checkAssessReady()"> <span class="assess-letter">D.</span> <span>Because a sign that reads 25 makes drivers feel more responsible for the children nearby.</span></label></fieldset><fieldset class="check-card assess-item"><legend class="assess-legend">3. How does the Kantian view lying to a friend to make them feel good?</legend><label class="assess-opt"><input type="radio" name="q3" value="A" onchange="checkAssessReady()"> <span class="assess-letter">A.</span> <span>It is wrong only when the lie produces a worse result than the truth would have produced.</span></label><label class="assess-opt"><input type="radio" name="q3" value="B" onchange="checkAssessReady()"> <span class="assess-letter">B.</span> <span>It is wrong only in public, where other people can see the harm that the lie causes.</span></label><label class="assess-opt"><input type="radio" name="q3" value="C" onchange="checkAssessReady()"> <span class="assess-letter">C.</span> <span>It is acceptable when most people in the community would agree that the lie is harmless.</span></label><label class="assess-opt"><input type="radio" name="q3" value="D" onchange="checkAssessReady()"> <span class="assess-letter">D.</span> <span>It is wrong in itself, because the wrongness lives in the act and the duty it breaks.</span></label></fieldset><fieldset class="check-card assess-item"><legend class="assess-legend">4. What does W. D. Ross concede to the consequentialist?</legend><label class="assess-opt"><input type="radio" name="q4" value="A" onchange="checkAssessReady()"> <span class="assess-letter">A.</span> <span>That results are the whole story, and duty is only a convenient way of describing them.</span></label><label class="assess-opt"><input type="radio" name="q4" value="B" onchange="checkAssessReady()"> <span class="assess-letter">B.</span> <span>That results have a genuine place among our duties, though they are not the whole story.</span></label><label class="assess-opt"><input type="radio" name="q4" value="C" onchange="checkAssessReady()"> <span class="assess-letter">C.</span> <span>That results matter only when a person has broken a promise or told a lie.</span></label><label class="assess-opt"><input type="radio" name="q4" value="D" onchange="checkAssessReady()"> <span class="assess-letter">D.</span> <span>That results are irrelevant to every duty except the duty of charity toward strangers.</span></label></fieldset><fieldset class="check-card assess-item"><legend class="assess-legend">5. What question did Jeremy Bentham ask about a law?</legend><label class="assess-opt"><input type="radio" name="q5" value="A" onchange="checkAssessReady()"> <span class="assess-letter">A.</span> <span>Whether the law was passed by a legitimate authority after a careful public debate about it.</span></label><label class="assess-opt"><input type="radio" name="q5" value="B" onchange="checkAssessReady()"> <span class="assess-letter">B.</span> <span>Whether the law is written in the natural order that God or nature has ordained for people.</span></label><label class="assess-opt"><input type="radio" name="q5" value="C" onchange="checkAssessReady()"> <span class="assess-letter">C.</span> <span>What the law does in the lives it touches, and for whom it is actually done.</span></label><label class="assess-opt"><input type="radio" name="q5" value="D" onchange="checkAssessReady()"> <span class="assess-letter">D.</span> <span>Whether the law has stood for so long that custom alone is enough to justify keeping it.</span></label></fieldset><fieldset class="check-card assess-item"><legend class="assess-legend">6. What does the eighteenth-century shoplifting law illustrate?</legend><label class="assess-opt"><input type="radio" name="q6" value="A" onchange="checkAssessReady()"> <span class="assess-letter">A.</span> <span>That English courts were more merciful toward shoplifters than toward other kinds of thieves.</span></label><label class="assess-opt"><input type="radio" name="q6" value="B" onchange="checkAssessReady()"> <span class="assess-letter">B.</span> <span>That the value of stolen goods was always measured in shillings rather than in pounds.</span></label><label class="assess-opt"><input type="radio" name="q6" value="C" onchange="checkAssessReady()"> <span class="assess-letter">C.</span> <span>That Bentham supported harsh punishment for every form of theft brought before the courts.</span></label><label class="assess-opt"><input type="radio" name="q6" value="D" onchange="checkAssessReady()"> <span class="assess-letter">D.</span> <span>That indefensible rules could stand in law because they were old or claimed as owed.</span></label></fieldset><fieldset class="check-card assess-item"><legend class="assess-legend">7. Bentham's phrase "nonsense upon stilts" is aimed at which target?</legend><label class="assess-opt"><input type="radio" name="q7" value="A" onchange="checkAssessReady()"> <span class="assess-letter">A.</span> <span>Utilitarians who counted pleasures and pains with too much precision.</span></label><label class="assess-opt"><input type="radio" name="q7" value="B" onchange="checkAssessReady()"> <span class="assess-letter">B.</span> <span>The French Declaration of the Rights of Man and the idea of natural rights.</span></label><label class="assess-opt"><input type="radio" name="q7" value="C" onchange="checkAssessReady()"> <span class="assess-letter">C.</span> <span>Mill's claim that some pleasures are higher in kind than others.</span></label><label class="assess-opt"><input type="radio" name="q7" value="D" onchange="checkAssessReady()"> <span class="assess-letter">D.</span> <span>Kant's claim that duties can never be overridden by the results of an act.</span></label></fieldset><fieldset class="check-card assess-item"><legend class="assess-legend">8. Which of the four pillars asks how well-being is summed across separate lives?</legend><label class="assess-opt"><input type="radio" name="q8" value="A" onchange="checkAssessReady()"> <span class="assess-letter">A.</span> <span>Pillar 3, Who Counts? It asks how the well-being of separate people is added together overall.</span></label><label class="assess-opt"><input type="radio" name="q8" value="B" onchange="checkAssessReady()"> <span class="assess-letter">B.</span> <span>Pillar 1, What Counts? It asks which things make an outcome good for the people in it.</span></label><label class="assess-opt"><input type="radio" name="q8" value="C" onchange="checkAssessReady()"> <span class="assess-letter">C.</span> <span>Pillar 2, Counting It Up? It asks how well-being can be measured and compared over time.</span></label><label class="assess-opt"><input type="radio" name="q8" value="D" onchange="checkAssessReady()"> <span class="assess-letter">D.</span> <span>Pillar 4, One Act at a Time? It asks how an agent should deliberate in a single choice.</span></label></fieldset><fieldset class="check-card assess-item"><legend class="assess-legend">9. According to Julia Driver, what does it mean to call consequentialism modular?</legend><label class="assess-opt"><input type="radio" name="q9" value="A" onchange="checkAssessReady()"> <span class="assess-letter">A.</span> <span>Its theories are built from separate parts: a theory of value, and a rule for promoting it.</span></label><label class="assess-opt"><input type="radio" name="q9" value="B" onchange="checkAssessReady()"> <span class="assess-letter">B.</span> <span>Its theories can be split into pieces, and each piece can be judged on its own, alone.</span></label><label class="assess-opt"><input type="radio" name="q9" value="C" onchange="checkAssessReady()"> <span class="assess-letter">C.</span> <span>Its theories are measured by a formula that, for every person, adds pleasure and subtracts pain.</span></label><label class="assess-opt"><input type="radio" name="q9" value="D" onchange="checkAssessReady()"> <span class="assess-letter">D.</span> <span>Its theories contain a list of rules, with each rule applying to a separate class of acts.</span></label></fieldset><fieldset class="check-card assess-item"><legend class="assess-legend">10. What does act utilitarianism apply to each choice?</legend><label class="assess-opt"><input type="radio" name="q10" value="A" onchange="checkAssessReady()"> <span class="assess-letter">A.</span> <span>Rules of conduct adopted once, then followed without exception by everyone in a community.</span></label><label class="assess-opt"><input type="radio" name="q10" value="B" onchange="checkAssessReady()"> <span class="assess-letter">B.</span> <span>Duties owed to each person, weighed against the strength of each person's claim to them.</span></label><label class="assess-opt"><input type="radio" name="q10" value="C" onchange="checkAssessReady()"> <span class="assess-letter">C.</span> <span>The same well-being calculation, applied to each act separately and without any exceptions.</span></label><label class="assess-opt"><input type="radio" name="q10" value="D" onchange="checkAssessReady()"> <span class="assess-letter">D.</span> <span>Social customs a community has tested over many generations and accepted as binding.</span></label></fieldset>
       <fieldset class="check-card assess-item"><legend class="assess-legend">11. In three to five sentences, explain why the school zone example and the surgeon example point in different directions. Use both examples in your answer.</legend>
         <textarea id="written-item" maxlength="1000" rows="6" class="assess-text" oninput="checkAssessReady()" aria-label="Written response"></textarea>
         <p class="assess-count"><span id="written-count">0</span> / 1000</p>
@@ -1924,20 +1941,28 @@
 
         <div class="rail-actions">
           <button type="button" class="btn btn-compact" id="notepad-toggle" aria-expanded="false" onclick="toggleNotepad()">Notes</button>
-          <button type="button" class="btn btn-compact" id="export-btn" onclick="exportMarkdown()">Export</button>
-          <button type="button" class="btn btn-compact" id="print-btn" onclick="window.print()">Print</button>
+          <button type="button" class="btn btn-compact" id="export-btn" onclick="exportNotes()">Export</button>
+          <button type="button" class="btn btn-compact" id="print-btn" onclick="printPage()">Print</button>
         </div>
 
         <p class="rail-status" id="rail-status" aria-live="polite"></p>
 
         <div class="notepad-panel" id="notepad-panel" hidden>
           <h3>Notes</h3>
+          <div class="free-note-form">
+            <label for="free-note-input" class="rail-label">Write a note</label>
+            <textarea id="free-note-input" placeholder="Type a note about anything in this section."></textarea>
+            <button type="button" class="btn btn-compact" onclick="addFreeNote()">Save note</button>
+          </div>
+          <div id="free-notes-list"></div>
           <p class="notepad-empty" id="notepad-empty">No highlights saved yet.</p>
           <ul class="notepad-list" id="notepad-list"></ul>
         </div>
       </aside>
     </div>
   </div>
+
+  <section class="print-notes" id="print-notes" aria-hidden="true"></section>
 
   <!-- Key Term Popover -->
   <div id="term-popover" class="term-popover" role="dialog" aria-labelledby="term-popover-title" hidden>
@@ -2029,6 +2054,7 @@
     };
 
     let appState = {
+      freeNotes: [],
       highlights: [],
       notepadOpen: false
     };
@@ -2704,6 +2730,7 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           highlights: appState.highlights,
+          freeNotes: appState.freeNotes || [],
           notepadOpen: appState.notepadOpen
         }));
       } catch (err) { /* storage unavailable: notes stay for this visit only */ }
@@ -2715,6 +2742,7 @@
         if (!raw) return;
         const saved = JSON.parse(raw);
         if (saved && Array.isArray(saved.highlights)) appState.highlights = saved.highlights;
+        if (saved && Array.isArray(saved.freeNotes)) appState.freeNotes = saved.freeNotes;
         if (saved && typeof saved.notepadOpen === 'boolean') appState.notepadOpen = saved.notepadOpen;
       } catch (err) { /* ignore corrupt state */ }
     }
@@ -3148,10 +3176,138 @@
     }
     function procrastinateSet() { trackActivity('procrastinate'); procrastinate(); }
 
+
+    /* ---------- Free notes (typed without a highlight) ---------- */
+    function ensureFreeNotes() { if (!Array.isArray(appState.freeNotes)) appState.freeNotes = []; }
+    function addFreeNote() {
+      ensureFreeNotes();
+      const input = document.getElementById('free-note-input');
+      const text = input ? input.value.trim() : '';
+      if (!text) { setRailStatus('Type a note first.'); return; }
+      appState.freeNotes.push({ id: 'fn-' + Date.now(), text: text, created: new Date().toISOString() });
+      input.value = '';
+      persistState(); renderFreeNotes(); setRailStatus('Note saved.');
+    }
+    function deleteFreeNote(id) {
+      ensureFreeNotes();
+      appState.freeNotes = appState.freeNotes.filter(function(n){ return n.id !== id; });
+      persistState(); renderFreeNotes();
+    }
+    function editFreeNote(id) {
+      ensureFreeNotes();
+      const n = appState.freeNotes.find(function(x){ return x.id === id; }); if (!n) return;
+      const next = window.prompt('Edit your note:', n.text);
+      if (next === null) return;
+      n.text = next.trim() || n.text;
+      persistState(); renderFreeNotes();
+    }
+    function renderFreeNotes() {
+      ensureFreeNotes();
+      const box = document.getElementById('free-notes-list'); if (!box) return;
+      box.innerHTML = '';
+      appState.freeNotes.forEach(function(n){
+        const d = document.createElement('div'); d.className = 'free-note-item';
+        const p = document.createElement('p'); p.textContent = n.text;
+        const edit = document.createElement('button'); edit.type = 'button'; edit.textContent = 'Edit'; edit.onclick = function(){ editFreeNote(n.id); };
+        const del = document.createElement('button'); del.type = 'button'; del.textContent = 'Delete'; del.onclick = function(){ deleteFreeNote(n.id); };
+        d.appendChild(p); d.appendChild(edit); d.appendChild(del); box.appendChild(d);
+      });
+    }
+    function setRailStatus(msg) { const s = document.getElementById('rail-status'); if (s) s.textContent = msg; }
+
+    /* ---------- Print: notes and highlights go into the printout ---------- */
+    function buildPrintNotes() {
+      const box = document.getElementById('print-notes'); if (!box) return;
+      ensureFreeNotes();
+      const sorted = [...appState.highlights].sort(function(a, b){ return (a.order || 0) - (b.order || 0); });
+      let html = '<h2>Notes and highlights</h2>';
+      sorted.forEach(function(hl){
+        html += '<div class="pn-item">&ldquo;' + escHtml(hl.text) + '&rdquo;';
+        if (hl.note && hl.note.trim()) html += '<div class="pn-note">' + escHtml(hl.note.trim()) + '</div>';
+        html += '</div>';
+      });
+      appState.freeNotes.forEach(function(n){ html += '<div class="pn-item pn-note">' + escHtml(n.text) + '</div>'; });
+      if (!sorted.length && !appState.freeNotes.length) html += '<div class="pn-item">No highlights or notes recorded.</div>';
+      box.innerHTML = html;
+    }
+    function escHtml(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+    window.addEventListener('beforeprint', buildPrintNotes);
+    function printPage() { buildPrintNotes(); window.print(); }
+
+    /* ---------- Export as a Word document (.docx), built in the browser ---------- */
+    const CRC_TABLE = (function(){ const t = []; for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1); t[n] = c >>> 0; } return t; })();
+    function crc32(bytes) { let c = 0xFFFFFFFF; for (let i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+    function zipStore(files) {
+      const enc = new TextEncoder(); const parts = []; const central = []; let offset = 0;
+      files.forEach(function(f){
+        const name = enc.encode(f.name), data = enc.encode(f.content), crc = crc32(data);
+        const lh = new DataView(new ArrayBuffer(30));
+        lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0, true); lh.setUint16(8, 0, true);
+        lh.setUint16(10, 0, true); lh.setUint16(12, 0x21, true); lh.setUint32(14, crc, true);
+        lh.setUint32(18, data.length, true); lh.setUint32(22, data.length, true); lh.setUint16(26, name.length, true); lh.setUint16(28, 0, true);
+        parts.push(new Uint8Array(lh.buffer), name, data);
+        const ch = new DataView(new ArrayBuffer(46));
+        ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, 0, true); ch.setUint16(10, 0, true);
+        ch.setUint16(12, 0, true); ch.setUint16(14, 0x21, true); ch.setUint32(16, crc, true); ch.setUint32(20, data.length, true); ch.setUint32(24, data.length, true);
+        ch.setUint16(28, name.length, true); ch.setUint16(30, 0, true); ch.setUint16(32, 0, true); ch.setUint16(34, 0, true); ch.setUint16(36, 0, true);
+        ch.setUint32(38, 0, true); ch.setUint32(42, offset, true);
+        central.push(new Uint8Array(ch.buffer), name);
+        offset += 30 + name.length + data.length;
+      });
+      const centralSize = central.reduce(function(s, p){ return s + p.length; }, 0);
+      const end = new DataView(new ArrayBuffer(22));
+      end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true);
+      end.setUint32(12, centralSize, true); end.setUint32(16, offset, true);
+      const all = parts.concat(central, [new Uint8Array(end.buffer)]);
+      const total = all.reduce(function(s, p){ return s + p.length; }, 0);
+      const out = new Uint8Array(total); let pos = 0;
+      all.forEach(function(p){ out.set(p, pos); pos += p.length; });
+      return out;
+    }
+    function docxParagraph(text, opts) {
+      opts = opts || {};
+      const runs = '<w:r>' + (opts.italic ? '<w:rPr><w:i/></w:rPr>' : '') + '<w:t xml:space="preserve">' + escHtml(text) + '</w:t></w:r>';
+      const style = opts.style ? '<w:pPr><w:pStyle w:val="' + opts.style + '"/></w:pPr>' : '';
+      return '<w:p>' + style + runs + '</w:p>';
+    }
+    function exportNotes() {
+      ensureFreeNotes();
+      const sorted = [...appState.highlights].sort(function(a, b){ return (a.order || 0) - (b.order || 0); });
+      const body = [];
+      body.push(docxParagraph('Only the Just Are Free: Judged by Results', { style: 'Title' }));
+      body.push(docxParagraph('Chapter 5, Section 1', { italic: true }));
+      body.push(docxParagraph('Highlights and notes', { style: 'Heading1' }));
+      if (!sorted.length) body.push(docxParagraph('No highlights recorded.'));
+      sorted.forEach(function(hl){
+        body.push(docxParagraph('\u201C' + hl.text + '\u201D'));
+        if (hl.note && hl.note.trim()) body.push(docxParagraph('Note: ' + hl.note.trim(), { italic: true }));
+      });
+      body.push(docxParagraph('My notes', { style: 'Heading1' }));
+      if (!appState.freeNotes.length) body.push(docxParagraph('No notes written.'));
+      appState.freeNotes.forEach(function(n){ body.push(docxParagraph(n.text)); });
+      const documentXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>' + body.join('') + '<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="720" w:footer="720" w:gutter="0"/></w:sectPr></w:body></w:document>';
+      const contentTypes = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>';
+      const rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>';
+      const docRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>';
+      const styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:rPr><w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/><w:sz w:val="22"/></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Title"><w:name w:val="Title"/><w:rPr><w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/><w:b/><w:color w:val="6B1424"/><w:sz w:val="40"/></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:rPr><w:b/><w:color w:val="264938"/><w:sz w:val="28"/></w:rPr></w:style></w:styles>';
+      const zip = zipStore([
+        { name: '[Content_Types].xml', content: contentTypes },
+        { name: '_rels/.rels', content: rels },
+        { name: 'word/document.xml', content: documentXml },
+        { name: 'word/_rels/document.xml.rels', content: docRels },
+        { name: 'word/styles.xml', content: styles }
+      ]);
+      const blob = new Blob([zip], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'judged-by-results-notes.docx';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+      setRailStatus('Downloaded judged-by-results-notes.docx');
+    }
     /* Initialization & Event Listeners */
     async function initApp() {
       updateStoppingFigure(25);
       updateSharing(50);
+      renderFreeNotes();
       renderSort();
       wardChoose('leave');
       drawProc();
