@@ -1223,14 +1223,34 @@
     .assess-submit-row { display: flex; align-items: center; gap: var(--space-md); }
     .assess-submit-row .btn:disabled { opacity: 0.4; cursor: not-allowed; }
     .assess-result { margin-top: var(--space-md); font-size: 1.15rem; color: var(--positive); }
-  </style>
+  
+    .masthead-marks { display:flex; align-items:center; justify-content:center; gap: var(--space-lg); margin-bottom: var(--space-md); flex-wrap: wrap; }
+    .mark-emblem { height: 9rem; width: auto; }
+    .mark-logo { height: 5rem; width: auto; }
+    .stop-canvas { width:100%; height:auto; display:block; background: var(--background); border: var(--hairline-rule); }
+    .card-sort { display:grid; grid-template-columns: repeat(auto-fit, minmax(14rem,1fr)); gap: var(--space-sm); margin-top: var(--space-md); }
+    .sort-card { background: var(--background); border: var(--hairline-rule); padding: var(--space-sm) var(--space-md); cursor:pointer; text-align:left; font: inherit; color: inherit; min-height: 44px; }
+    .sort-card[data-bucket="kant"] { border-left: 4px solid var(--primary); }
+    .sort-card[data-bucket="cons"] { border-left: 4px solid var(--term-accent); }
+    .sort-card[data-bucket="both"] { border-left: 4px solid var(--positive); }
+    .sort-buckets { display:grid; grid-template-columns: repeat(3,1fr); gap: var(--space-sm); margin: var(--space-md) 0; }
+    .bucket { border: var(--gilt-rule); padding: var(--space-sm); min-height: 6rem; background: var(--surface-container-low); }
+    .bucket h4 { margin: 0 0 var(--space-xs); font-family: var(--font-label); text-transform: uppercase; font-size: var(--label-size); letter-spacing: .08em; color: var(--primary); }
+    .bucket-items { font-size: .95rem; margin: 0; padding-left: 1rem; }
+    .law-deck { display:grid; grid-template-columns: repeat(auto-fit,minmax(12rem,1fr)); gap: var(--space-sm); margin: var(--space-md) 0; }
+    .law-card { background: var(--background); border: var(--hairline-rule); padding: var(--space-md); cursor:pointer; font: inherit; text-align:left; color: inherit; min-height: 44px; }
+    .law-card.is-open { border-color: var(--primary); }
+    .law-answer { margin-top: var(--space-sm); font-size: .95rem; color: var(--positive); }
+    </style>
 </head>
 <body>
   <div class="site-wrap">
     <header class="masthead-wrap">
       <div class="masthead">
-        <p class="masthead-series">ONLY THE JUST ARE FREE</p>
-        <p class="masthead-unit">Applied Ethics &middot; Unit 3 &middot; Chapter 5</p>
+        <div class="masthead-marks">
+          <img class="mark-emblem" src="media/brand/emblem-only-the-just-are-free.png" alt="Only the Just Are Free emblem">
+          <img class="mark-logo" src="media/brand/logo-applied-ethics.png" alt="Applied Ethics">
+        </div>
         <h1>Judged by Results</h1>
       </div>
     </header>
@@ -1309,60 +1329,8 @@
               </div>
             </div>
 
-            <div class="svg-stage">
-              <svg id="stopping-svg" viewBox="0 0 760 220" role="img" aria-label="Diagram of a road with a school-zone crosswalk showing reaction distance, braking distance, and total stopping point from 0 to 240 feet.">
-                <!-- Curb and road surface -->
-                <rect x="30" y="48" width="700" height="96" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="1.5"></rect>
-                <!-- Dashed center lane divider -->
-                <line x1="30" y1="96" x2="730" y2="96" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="14 10"></line>
-                <!-- Crosswalk (110 ft to 124 ft on 0-240 ft scale: x = 50 + ft * 2.75) -->
-                <g id="crosswalk-group">
-                  <rect x="352.5" y="52" width="38.5" height="10" fill="var(--on-surface)"></rect>
-                  <rect x="352.5" y="68" width="38.5" height="10" fill="var(--on-surface)"></rect>
-                  <rect x="352.5" y="84" width="38.5" height="10" fill="var(--on-surface)"></rect>
-                  <rect x="352.5" y="100" width="38.5" height="10" fill="var(--on-surface)"></rect>
-                  <rect x="352.5" y="116" width="38.5" height="10" fill="var(--on-surface)"></rect>
-                  <rect x="352.5" y="132" width="38.5" height="10" fill="var(--on-surface)"></rect>
-                </g>
-                <text x="371.75" y="38" text-anchor="middle" fill="var(--primary)" font-family="Cormorant Garamond, serif" font-size="13" font-weight="600">CROSSWALK</text>
-
-                <!-- Reaction bar -->
-                <rect id="svg-reaction-bar" x="50" y="72" width="151.25" height="18" fill="var(--term-accent)"></rect>
-                <!-- Braking bar -->
-                <rect id="svg-braking-bar" x="201.25" y="72" width="82.2" height="18" fill="var(--primary)"></rect>
-
-                <!-- Car marker at brake start (x=50) and stop point -->
-                <rect x="36" y="104" width="24" height="12" fill="var(--on-surface)"></rect>
-                <text x="48" y="133" text-anchor="middle" fill="var(--on-surface)" font-family="IBM Plex Mono, monospace" font-size="11">0 ft</text>
-
-                <!-- Stop marker line -->
-                <line id="svg-stop-line" x1="283.45" y1="54" x2="283.45" y2="144" stroke="var(--positive)" stroke-width="2.5"></line>
-                <rect id="svg-stop-car" x="271.45" y="104" width="24" height="12" fill="var(--positive)"></rect>
-                <text id="svg-stop-label" x="283.45" y="164" text-anchor="middle" fill="var(--positive)" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600">84.9 ft</text>
-
-                <!-- Distance scale -->
-                <line x1="50" y1="184" x2="710" y2="184" stroke="var(--on-surface)" stroke-width="1"></line>
-                <line x1="50" y1="180" x2="50" y2="188" stroke="var(--on-surface)" stroke-width="1"></line>
-                <line x1="187.5" y1="180" x2="187.5" y2="188" stroke="var(--on-surface)" stroke-width="1"></line>
-                <line x1="325" y1="180" x2="325" y2="188" stroke="var(--on-surface)" stroke-width="1"></line>
-                <line x1="462.5" y1="180" x2="462.5" y2="188" stroke="var(--on-surface)" stroke-width="1"></line>
-                <line x1="600" y1="180" x2="600" y2="188" stroke="var(--on-surface)" stroke-width="1"></line>
-                <line x1="710" y1="180" x2="710" y2="188" stroke="var(--on-surface)" stroke-width="1"></line>
-
-                <text x="50" y="203" text-anchor="middle" fill="var(--on-surface)" font-family="IBM Plex Mono, monospace" font-size="11">0</text>
-                <text x="187.5" y="203" text-anchor="middle" fill="var(--on-surface)" font-family="IBM Plex Mono, monospace" font-size="11">50</text>
-                <text x="325" y="203" text-anchor="middle" fill="var(--on-surface)" font-family="IBM Plex Mono, monospace" font-size="11">100</text>
-                <text x="462.5" y="203" text-anchor="middle" fill="var(--on-surface)" font-family="IBM Plex Mono, monospace" font-size="11">150</text>
-                <text x="600" y="203" text-anchor="middle" fill="var(--on-surface)" font-family="IBM Plex Mono, monospace" font-size="11">200</text>
-                <text x="710" y="203" text-anchor="middle" fill="var(--on-surface)" font-family="IBM Plex Mono, monospace" font-size="11">240 ft</text>
-
-                <!-- Inline Legend -->
-                <rect x="50" y="16" width="12" height="10" fill="var(--term-accent)"></rect>
-                <text x="68" y="25" fill="var(--term-accent)" font-family="Cormorant Garamond, serif" font-size="13" font-weight="600">Reaction</text>
-                <rect x="135" y="16" width="12" height="10" fill="var(--primary)"></rect>
-                <text x="153" y="25" fill="var(--primary)" font-family="Cormorant Garamond, serif" font-size="13" font-weight="600">Braking</text>
-              </svg>
-            </div>
+            <div class="svg-stage"><canvas id="stop-canvas" class="stop-canvas" width="760" height="250" role="img" aria-label="Animated road: a car brakes before a school crosswalk at the chosen speed. The stop point and the crosswalk are marked."></canvas></div>
+            <div class="controls-row"><button type="button" class="btn btn-compact" onclick="replayStop()">Replay</button><span class="figure-caption" id="stop-verdict"></span></div>
 
             
           </figure>
@@ -1381,7 +1349,13 @@
             <p data-block-id="b-6">Each side of the Duty vs. Outcomes debate has evidence that the other has to answer. The Kantian points to the horror we feel at a surgeon who would harvest a healthy visitor’s organs to save five dying patients. That kind of horror is strong and widely shared, and it doesn’t really care how the arithmetic shakes out. So the consequentialist has to explain that horror another way. They can try to say that it’s a reliable perception that the act is wrong, though if they do, results can’t be the full story. Or they can say that it’s a reaction that was trained into us by habit, and that the real question is just whether the reaction actually tracks anything. The Kantian, in turn, would have to explain the school zone, and every other case like it, where we change our minds about a rule once we see what it does. Neither of these answers is a quick one.</p>
             <audio class="para-audio" data-para="b-6" preload="none"></audio>
           </div>
-        </section>
+        
+        <div class="prose-measure">
+          <h3>Sort the Rules</h3>
+          <p>Tap a rule to see where the reading places it.</p>
+          <div id="sort-cards" class="card-sort"></div>
+        </div>
+</section>
 
         <section data-section-title="Testing Laws">
           <div class="prose-measure clearfix">
@@ -1411,7 +1385,13 @@
             <p data-block-id="b-8">That question, it turned out, made Bentham into a kind of reformer - which of course made him plenty of enemies. His opponents said that he’d confused a rule’s usefulness with its inherent rightness. Some things, they said - like a person’s claim against being used by someone else - can’t really be balanced against anything else. Bentham’s response to this kind of reasoning was more than skeptical. Answering the French <em>Declaration of the Rights of Man</em> in the 1790s, he famously called the very idea of natural rights “nonsense upon stilts.” Whether he was right is a question people are still fighting over today.</p>
             <audio class="para-audio" data-para="b-8" preload="none"></audio>
           </div>
-        </section>
+        
+        <div class="prose-measure">
+          <h3>Ask Bentham's Question</h3>
+          <p>Tap a law to see what Bentham would ask of it.</p>
+          <div id="law-deck" class="law-deck"></div>
+        </div>
+</section>
 
         <section data-section-title="The Claim: Consequentialism and Its Modular Structure">
           <div class="prose-measure clearfix">
@@ -1921,6 +1901,7 @@
 
     function updateStoppingFigure(rawMph) {
       trackActivity('fig1-slider');
+      stopMph = Math.max(15, Math.min(50, Number(rawMph) || 25)); replayStop();
       const mph = Math.max(15, Math.min(50, Number(rawMph) || 25));
       const fps = mph * 5280 / 3600;
       const reaction = fps * 1.5;
@@ -2715,10 +2696,138 @@
       });
     }
 
+
+    /* ---------- Animated stopping road ---------- */
+    let stopAnim = null, stopT0 = 0, stopMph = 25;
+    function stopModel(mph) {
+      const fps = mph * 5280 / 3600, tr = 1.5, a = 22.5;
+      const reactFt = fps * tr, brakeFt = (fps * fps) / (2 * a), tb = fps / a;
+      return { fps, tr, a, reactFt, brakeFt, tb, totalFt: reactFt + brakeFt };
+    }
+    function drawStopFrame(elapsed) {
+      const cv = document.getElementById('stop-canvas'); if (!cv) return;
+      const ctx = cv.getContext('2d');
+      const m = stopModel(stopMph);
+      const ftToX = function(ft) { return 40 + ft * 2.75; };
+      const total = m.tr + m.tb;
+      const t = Math.min(elapsed, total + 0.6);
+      let ft;
+      if (t <= m.tr) ft = m.fps * t;
+      else if (t <= total) { const tb = t - m.tr; ft = m.reactFt + m.fps * tb - 0.5 * m.a * tb * tb; }
+      else ft = m.totalFt;
+      const carX = ftToX(ft);
+      const W = cv.width, H = cv.height;
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--surface-container-low').trim() || '#F8F3E7';
+      ctx.fillRect(0, 0, W, H);
+      /* sidewalk and road */
+      ctx.fillStyle = '#E4D8BF'; ctx.fillRect(0, 30, W, 26);
+      ctx.fillStyle = '#ECE3CF'; ctx.fillRect(0, 56, W, 150);
+      ctx.strokeStyle = '#A8843F'; ctx.setLineDash([14, 10]); ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(0, 131); ctx.lineTo(W, 131); ctx.stroke(); ctx.setLineDash([]);
+      /* school at right */
+      ctx.fillStyle = '#6B1424'; ctx.fillRect(650, 4, 100, 26); ctx.fillStyle = '#F5EFE0';
+      ctx.font = '600 13px Cormorant Garamond, serif'; ctx.fillText('SCHOOL', 672, 22);
+      /* crosswalk 110-124 ft */
+      ctx.fillStyle = '#1F1A17';
+      for (let k = 0; k < 6; k++) ctx.fillRect(ftToX(110), 62 + k * 24, (ftToX(124) - ftToX(110)), 11);
+      /* stop mark */
+      ctx.strokeStyle = '#264938'; ctx.lineWidth = 2; ctx.setLineDash([4, 3]);
+      ctx.beginPath(); ctx.moveTo(ftToX(m.totalFt), 56); ctx.lineTo(ftToX(m.totalFt), 206); ctx.stroke(); ctx.setLineDash([]);
+      /* child stepping off the curb, a few seconds in */
+      const childPhase = Math.min(1, elapsed / (total + 0.4));
+      const childX = ftToX(116) + (childPhase > 0.6 ? 0 : 0);
+      const childY = 150 + Math.min(1, Math.max(0, childPhase * 2 - 0.6)) * 20;
+      ctx.fillStyle = '#6B1424';
+      ctx.beginPath(); ctx.arc(childX, childY - 22, 5, 0, 6.283); ctx.fill();
+      ctx.fillRect(childX - 3, childY - 16, 6, 14);
+      /* car */
+      ctx.fillStyle = '#264938'; ctx.fillRect(carX - 4, 96, 48, 20);
+      ctx.fillStyle = '#1F1A17'; ctx.beginPath(); ctx.arc(carX + 8, 118, 5, 0, 6.283); ctx.arc(carX + 32, 118, 5, 0, 6.283); ctx.fill();
+      /* labels */
+      ctx.fillStyle = '#1F1A17'; ctx.font = '13px IBM Plex Mono, monospace';
+      ctx.fillText(stopMph + ' mph', carX - 4, 90);
+      ctx.fillText('stops at ' + Math.round(m.totalFt) + ' ft', ftToX(m.totalFt) - 40, 228);
+      const verdict = document.getElementById('stop-verdict');
+      if (verdict) {
+        const stopBeforeCrosswalk = m.totalFt < 110;
+        verdict.textContent = stopBeforeCrosswalk ? 'Stops before the crosswalk, with room to spare.' : 'Runs into the crosswalk.';
+      }
+      if (t < total + 0.6) stopAnim = requestAnimationFrame(function(ts){ drawStopFrame((ts - stopT0) / 1000); });
+    }
+    function replayStop() {
+      cancelAnimationFrame(stopAnim);
+      stopT0 = performance.now();
+      stopAnim = requestAnimationFrame(function(ts){ drawStopFrame((ts - stopT0) / 1000); });
+    }
+
+    /* ---------- Two readings: sort the rules ---------- */
+    const SORT_CARDS = [
+      { id: 'c1', text: 'Keep your promises', bucket: 'both', note: 'Both sides keep promises. The Kantian says the wrong of breaking one lives in the act and the duty it breaks. The consequentialist says the rule is a bundle of results.' },
+      { id: 'c2', text: 'Never lie to a friend, even when a lie would go over well', bucket: 'kant', note: 'The reading names this case for the Kantian: the wrongness lives in the act, whatever the lie produces.' },
+      { id: 'c3', text: 'Reduce speed where children are', bucket: 'cons', note: 'The school zone is the consequentialist case: the limit follows what the act is likely to do.' },
+      { id: 'c4', text: 'Never treat a person as a mere tool', bucket: 'kant', note: 'The reading gives this to the Kantian. The numbers can favor using a person; the rule still forbids it.' },
+      { id: 'c5', text: 'Choose the act that leaves the most well-being', bucket: 'cons', note: 'This is the consequentialist claim as the reading states it.' },
+      { id: 'c6', text: 'Do not hurt people', bucket: 'both', note: 'The reading lists this among the rules both sides would test. The Kantian treats it as a duty; the consequentialist asks what hurting people produces.' }
+    ];
+    const BUCKET_LABEL = { kant: 'Kantian explanation', cons: 'Consequentialist explanation', both: 'Both, for different reasons' };
+    let sortState = {};
+    function cycleSort(id) {
+      trackActivity('sort-cards');
+      const card = SORT_CARDS.find(function(c){ return c.id === id; });
+      const current = sortState[id];
+      sortState[id] = current ? null : 'shown';
+      renderSort();
+      const el = document.getElementById('sortnote-' + id);
+      if (el) el.textContent = sortState[id] ? card.note : '';
+    }
+    function renderSort() {
+      const box = document.getElementById('sort-cards'); if (!box) return;
+      box.innerHTML = '';
+      SORT_CARDS.forEach(function(c) {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'sort-card'; b.setAttribute('data-bucket', c.bucket);
+        b.textContent = c.text; b.onclick = function(){ cycleSort(c.id); };
+        const w = document.createElement('div'); w.appendChild(b);
+        const note = document.createElement('p'); note.id = 'sortnote-' + c.id; note.style.margin = '0.4rem 0 0'; note.style.fontSize = '.92rem';
+        w.appendChild(note); box.appendChild(w);
+        if (sortState[c.id]) note.textContent = c.note;
+      });
+    }
+
+    /* ---------- Bentham's question: five laws ---------- */
+    const LAWS = [
+      { title: 'Stealing five shillings of goods from a shop', answer: 'Under the 1699 Shoplifting Act this was a capital offense. Bentham asked who the rule protected, and at what cost to whom.' },
+      { title: 'A rule kept only because it is old', answer: 'Custom alone answers nothing. Bentham asks what the rule does for the people it governs now.' },
+      { title: 'A privilege claimed by rank', answer: 'The holder says it is owed. Bentham asks what it produces, and for whom, rather than who was born to it.' },
+      { title: 'A safety rule: reduce speed near schools', answer: 'The rule answers a forecast: what happens to children at each speed. That is the question Bentham wanted asked.' },
+      { title: 'A law justified by "nature or God"', answer: 'Bentham rejects the appeal to an unseen standard. He asks for an answer you can check against what the law does.' }
+    ];
+    function openLaw(i) {
+      trackActivity('law-deck');
+      const btns = document.querySelectorAll('.law-card');
+      const b = btns[i]; const a = document.getElementById('law-ans-' + i);
+      const open = b.classList.toggle('is-open');
+      if (a) a.textContent = open ? LAWS[i].answer : '';
+    }
+    function renderLaws() {
+      const deck = document.getElementById('law-deck'); if (!deck) return;
+      deck.innerHTML = '';
+      LAWS.forEach(function(l, i) {
+        const wrap = document.createElement('div');
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'law-card';
+        b.textContent = l.title; b.onclick = function(){ openLaw(i); };
+        const a = document.createElement('p'); a.className = 'law-answer'; a.id = 'law-ans-' + i;
+        wrap.appendChild(b); wrap.appendChild(a); deck.appendChild(wrap);
+      });
+    }
     /* Initialization & Event Listeners */
     async function initApp() {
       updateStoppingFigure(25);
       updateSharing(50);
+      renderSort();
+      renderLaws();
+      replayStop();
       initBookshelf();
       renderTracker();
 
