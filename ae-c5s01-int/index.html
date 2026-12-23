@@ -1257,8 +1257,8 @@
     
     .masthead { position: relative; }
     .corner { position:absolute; width:auto; }
-    .corner-tl { top:.9rem; left:.9rem; height:3.6rem; }
-    .corner-tr { top:.9rem; right:.9rem; height:2rem; }
+    .corner-tl { top:50%; transform:translateY(-50%); left:.9rem; height:3.6rem; }
+    .corner-tr { top:50%; transform:translateY(-50%); right:.9rem; height:2rem; }
     .page-foot { max-width:78rem; margin:0 auto; padding:0 1.5rem 2rem; text-align:right; }
     .foot-seal { height:3.2rem; width:auto; }
     strong { color: var(--primary); font-weight: 700; }
@@ -1278,7 +1278,10 @@
         .outside-figure { margin: var(--space-md) 0 var(--space-lg); }
     .outside-figure img { width:100%; max-width:40rem; height:auto; display:block; border:var(--hairline-rule); }
     .outside-figure figcaption { font-size:.8rem; color:var(--positive); margin-top:.25rem; }
-    </style>
+    
+    a.portrait-link { display:block; text-decoration:none; border:0; }
+    a.portrait-link:hover img { outline: 2px solid var(--term-accent); outline-offset: 3px; }
+        </style>
 </head>
 <body>
   <div class="site-wrap">
@@ -1304,7 +1307,7 @@
             <p data-block-id="b-2">Nobody actually thinks that driving forty is somehow wicked in itself. It’s not an evil speed. It’s still the same car, the same driver, and the same foot on the same pedal that was perfectly legal a quarter mile back. Because if you really think about it, it’s not the act of traveling at a certain speed that was changed. The intrinsic nature of going forty miles per hour didn’t suddenly transform into something bad. What changed here is the spectrum of possible outcomes - what the act is likely to do, and to whom it’s likely to happen. A road sign is just the physical messenger for a traffic law - a rule. But any real rule is grounded in a reason, good or bad. And that reason is often a sort of forecast of what we fear.</p>
             <audio class="para-audio" data-para="b-2" preload="none"></audio>
 
-            <p data-block-id="b-3">We reason this way all day long. We buckle up because of what happens in a crash. We finish the antibiotics we’ve been prescribed because of what happens if we don’t. Smoke detectors go in bedrooms, salt goes on icy steps, and a fence goes up around the pool. If you were to ask why any of these rules is supposed to be a good one, people will tell you to just picture the alternative. Nobody needed an abstract lecture on cosmic duty to revise that speed limit; a neighborhood simply watched what the standing rule produced for children stepping off the curb, and the evidence did the talking.</p>
+            <p data-block-id="b-3">We reason this way all day long. We buckle up because of what happens in a crash. We finish the antibiotics we’ve been prescribed because of what happens if we don’t. Smoke detectors go in bedrooms, salt goes on icy steps, and a fence goes up around the pool. If you were to ask why any of these rules is supposed to be a good one, people will tell you to just picture the alternative. Nobody needed an abstract lecture on cosmic duty to revise that speed limit. A neighborhood simply watched what the standing rule produced for children stepping off the curb, and the evidence did the talking.</p>
             <audio class="para-audio" data-para="b-3" preload="none"></audio>
           </div>
 
@@ -1317,7 +1320,7 @@
 
           <figure class="figure-card" aria-labelledby="fig-1-title">
             <div class="figure-header">
-              <h3 id="fig-1-title">Figure 1: School-Zone Stopping Distance</h3>
+              <h3 id="fig-1-title">Figure 1: Stopping Distance</h3>
               
             </div>
 
@@ -1382,7 +1385,7 @@
             <p data-block-id="b-5">But someone on the other side of moral reasoning hears the school zone differently. For them, it’s not an exception to morality. It’s just the pattern of how morality works. Take any moral rule - keep your promises, don’t lie, don’t hurt people - and ask why it’s a good rule. Press the question far enough and the answers keep arriving at the same place: because of what happens to people when the rule is kept, and what happens to them when it isn’t. From the utilitarian point of view, duties are still real and enormously useful, but they’re also just a condensed bundle of results that have been packed into a rule that’s short enough for us to remember.</p>
             <audio class="para-audio" data-para="b-5" preload="none"></audio>
 
-            <p data-block-id="b-6">Each side of the Duty vs. Outcomes debate has evidence that the other has to answer. The Kantian points to the horror we feel at a surgeon who would harvest a healthy visitor’s organs to save five dying patients. That kind of horror is strong and widely shared, and it doesn’t really care how the arithmetic shakes out. So the consequentialist has to explain that horror another way. They can try to say that it’s a reliable perception that the act is wrong, though if they do, results can’t be the full story. Or they can say that it’s a reaction that was trained into us by habit, and that the real question is just whether the reaction actually tracks anything. The Kantian, in turn, would have to explain the school zone, and every other case like it, where we change our minds about a rule once we see what it does. Neither of these answers is a quick one.</p>
+            <p data-block-id="b-6">Each side of the Duty vs. Outcomes debate has evidence that the other has to answer. We’ve already visited the surgeon’s dilemma before, and here it is again. The Kantian points to the horror we feel at a surgeon who would harvest a healthy visitor’s organs to save five dying patients. That kind of horror is strong and widely shared, and it doesn’t really care how the arithmetic shakes out. So the consequentialist has to explain that horror another way. They can try to say that it’s a reliable perception that the act is wrong, though if they do, results can’t be the full story. Or they can say that it’s a reaction that was trained into us by habit, and that the real question is just whether the reaction actually tracks anything. The Kantian, in turn, would have to explain the school zone, and every other case like it, where we change our minds about a rule once we see what it does. Neither of these answers is a quick one.</p>
             <audio class="para-audio" data-para="b-6" preload="none"></audio>
           </div>
         
@@ -1405,7 +1408,7 @@
 
             <figure class="portrait portrait-right">
               <div class="portrait-frame">
-                <img src="media/portraits/bentham-R.webp" alt="Watercolor portrait of Jeremy Bentham">
+                <a class="portrait-link" href="https://en.wikipedia.org/wiki/Jeremy_Bentham" target="_blank" rel="noopener"><img src="media/portraits/bentham-R.webp" alt="Watercolor portrait of Jeremy Bentham"></a>
                 <div class="portrait-fallback" aria-hidden="true">
                   <span class="portrait-monogram">JB</span>
                 </div>
@@ -1414,7 +1417,7 @@
 
             <figure class="portrait portrait-left">
               <div class="portrait-frame">
-                <img src="media/portraits/driver-L.webp" alt="Watercolor portrait of Julia Driver">
+                <a class="portrait-link" href="https://en.wikipedia.org/wiki/Julia_Driver" target="_blank" rel="noopener"><img src="media/portraits/driver-L.webp" alt="Watercolor portrait of Julia Driver"></a>
                 <div class="portrait-fallback" aria-hidden="true">
                   <span class="portrait-monogram">JD</span>
                 </div>
@@ -1444,7 +1447,7 @@
 
             <figure class="portrait portrait-right">
               <div class="portrait-frame">
-                <img src="media/portraits/mill-R.webp" alt="Watercolor portrait of John Stuart Mill">
+                <a class="portrait-link" href="https://en.wikipedia.org/wiki/John_Stuart_Mill" target="_blank" rel="noopener"><img src="media/portraits/mill-R.webp" alt="Watercolor portrait of John Stuart Mill"></a>
                 <div class="portrait-fallback" aria-hidden="true">
                   <span class="portrait-monogram">JSM</span>
                 </div>
@@ -1456,7 +1459,7 @@
 
             <figure class="portrait portrait-left">
               <div class="portrait-frame">
-                <img src="media/portraits/kagan-L.webp" alt="Watercolor portrait of Shelly Kagan">
+                <a class="portrait-link" href="https://en.wikipedia.org/wiki/Shelly_Kagan" target="_blank" rel="noopener"><img src="media/portraits/kagan-L.webp" alt="Watercolor portrait of Shelly Kagan"></a>
                 <div class="portrait-fallback" aria-hidden="true">
                   <span class="portrait-monogram">SK</span>
                 </div>
@@ -1469,19 +1472,19 @@
             <aside class="callout-box primary-quote">
               <p class="callout-title" data-block-id="b-12"><strong>John Stuart Mill on the Greatest Happiness Principle</strong></p>
               <p class="quote-text" data-block-id="b-13">From <em>Utilitarianism</em> (Chapter II): <em>“Actions are right in proportion as they tend to promote happiness, wrong as they tend to produce the reverse of happiness.”</em></p>
-              <p data-block-id="b-14">Mill leaves zero ambiguity about his terms: happiness means pleasure and the absence of pain; unhappiness means pain and the privation of pleasure.</p>
+              <p data-block-id="b-14">Mill leaves zero ambiguity about his terms: happiness means pleasure and the absence of pain. Unhappiness means pain and the privation of pleasure.</p>
             </aside>
 
             <figure class="portrait portrait-right">
               <div class="portrait-frame">
-                <img src="media/portraits/sidgwick-R.webp" alt="Watercolor portrait of Henry Sidgwick">
+                <a class="portrait-link" href="https://en.wikipedia.org/wiki/Henry_Sidgwick" target="_blank" rel="noopener"><img src="media/portraits/sidgwick-R.webp" alt="Watercolor portrait of Henry Sidgwick"></a>
                 <div class="portrait-fallback" aria-hidden="true">
                   <span class="portrait-monogram">HS</span>
                 </div>
               </div>
             </figure>
 
-            <p data-block-id="b-15">That’s a compact claim, but each part of it points at a different part of what consequentialists think morality really is. It’s totally possible to accept one part of their claim and still reject another, which is why this whole branch of ethical theory has so many friends who disagree with each other. As Driver explains, consequentialism is <button type="button" class="term-chip" data-term="modular">modular</button>: every consequentialist theory combines two distinct modules - first, a theory of what has <em>intrinsic value</em>, and second, a rule for how to <em>promote or aggregate</em> that value across choices. Tweak whose good counts, and the family splits immediately. Ethical egoism, traced back to Epicurus’s focus on personal pleasure, actually qualifies structurally as a partial consequentialism because it judges acts strictly by outcomes for the agent. Kagan labels egoism <em>individualistic consequentialism</em> and utilitarianism <em>universalistic consequentialism</em>; Henry Sidgwick draws the same fork between seeking only your own happiness and seeking the happiness of all - extending concern to every sentient being capable of pleasure and pain, calling any narrower cutoff arbitrary.</p>
+            <p data-block-id="b-15">That’s a compact claim, but each part of it points at a different part of what consequentialists think morality really is. It’s totally possible to accept one part of their claim and still reject another, which is why this whole branch of ethical theory has so many friends who disagree with each other. As Driver explains, consequentialism is <button type="button" class="term-chip" data-term="modular">modular</button>: every consequentialist theory combines two distinct modules - first, a theory of what has <em>intrinsic value</em>, and second, a rule for how to <em>promote or aggregate</em> that value across choices. Tweak whose good counts, and the family splits immediately. Ethical egoism, traced back to Epicurus’s focus on personal pleasure, actually qualifies structurally as a partial consequentialism because it judges acts strictly by outcomes for the agent. Kagan labels egoism <em>individualistic consequentialism</em> and utilitarianism <em>universalistic consequentialism</em>. Henry Sidgwick draws the same fork between seeking only your own happiness and seeking the happiness of all - extending concern to every sentient being capable of pleasure and pain, calling any narrower cutoff arbitrary.</p>
             <audio class="para-audio" data-para="b-15" preload="none"></audio>
 
             <aside class="callout-box">
@@ -1511,9 +1514,9 @@
             <p data-block-id="b-19">Once everyone’s good is on the table, consequentialism’s compact claim breaks into four distinct questions - four pillars that test what holds up and what fractures when morality judges every act solely by its results.</p>
             <audio class="para-audio" data-para="b-19" preload="none"></audio>
 
-            <h3>Pillar 1: What Counts? Welfarism, Pleasure, Preferences, and Objective Goods</h3>
+            <h3>1. What Counts?</h3>
 
-            <p data-block-id="b-20">Okay, so what counts? Well-being. Got it. So that means that goodness is measured by how well people’s lives go: pleasure and pain, suffering and flourishing. A nation’s glory, the beauty of its monuments, and the obedience of its citizens matter only so far as they show up in a person’s life. This commitment is <button type="button" class="term-chip" data-term="welfarism">welfarism</button>. As Driver illustrates, when Sally buys a wheel of artisanal cheese, she does not value the cheese for its own cosmic sake; she values it instrumentally because enjoying its taste adds to her happiness. Combine consequentialism with welfarism counting everyone’s well-being equally, and you have utilitarianism.</p>
+            <p data-block-id="b-20">Okay, so what counts? Well-being. Got it. So that means that goodness is measured by how well people’s lives go: pleasure and pain, suffering and flourishing. A nation’s glory, the beauty of its monuments, and the obedience of its citizens matter only so far as they show up in a person’s life. This commitment is <button type="button" class="term-chip" data-term="welfarism">welfarism</button>. As Driver illustrates, when Sally buys a wheel of artisanal cheese, she does not value the cheese for its own cosmic sake. She values it instrumentally because enjoying its taste adds to her happiness. Combine consequentialism with welfarism counting everyone’s well-being equally, and you have utilitarianism.</p>
             <audio class="para-audio" data-para="b-20" preload="none"></audio>
 
             <p data-block-id="b-21">Whether pleasure is really the one thing that makes a life go well is a whole separate question. Thinkers who accept everything else in consequentialist theory still disagree with each other about whether pleasure is the only thing that counts. Even classical <button type="button" class="term-chip" data-term="hedonists">hedonists</button> split down the middle. <button type="button" class="term-chip" data-term="quantitative hedonists">Quantitative hedonists</button> (following Bentham) insist all pleasure shares one single currency, arguing that higher intellectual joys beat cheap thrills only when they yield more total pleasure (intensity times duration), not because quality adds extra intrinsic worth. <button type="button" class="term-chip" data-term="qualitative hedonists">Qualitative hedonists</button> (following Mill) argue that higher pleasures of intellect and imagination outrank bodily pleasures in kind. Yet Sidgwick spotted a sharp logical snag in qualitative hedonism: if pleasure simply means desirable feeling, preferring a less pleasant feeling because it is “higher” in quality smuggles in a second value besides pleasure.</p>
@@ -1531,10 +1534,10 @@
             <aside class="callout-box">
               <p class="callout-title" data-block-id="b-26"><strong>Do Pleasant Feelings Alone Make a Flourishing Life?</strong></p>
               <p data-block-id="b-27"><strong>The Challenge:</strong> Even if a person’s pleasures and desires remained completely steady, we ordinarily care about what we actually do and accomplish - not merely how our brain buzzes.</p>
-              <p data-block-id="b-28"><strong>Objective Value &amp; Pluralism:</strong> This intuition pushes toward <strong>objective value theories</strong>. Economist Amartya Sen assesses quality of life through <button type="button" class="term-chip" data-term="valued functionings">valued functionings</button> - what a person actually manages to do or be - and clinical studies of advance medical directives confirm that people judge a life worth sustaining by their ability to participate in valued activities, not merely avoiding discomfort. Rejecting welfarism altogether leads to <button type="button" class="term-chip" data-term="pluralistic consequentialism">pluralistic consequentialism</button> (such as G. E. Moore’s ideal utilitarianism, which treats beauty and equality or desert as intrinsic goods) - saving ethics from crude hedonism, while making measurement dramatically harder.</p>
+              <p data-block-id="b-28"><strong>Objective Value &amp. Pluralism:</strong> This intuition pushes toward <strong>objective value theories</strong>. Economist Amartya Sen assesses quality of life through <button type="button" class="term-chip" data-term="valued functionings">valued functionings</button> - what a person actually manages to do or be - and clinical studies of advance medical directives confirm that people judge a life worth sustaining by their ability to participate in valued activities, not merely avoiding discomfort. Rejecting welfarism altogether leads to <button type="button" class="term-chip" data-term="pluralistic consequentialism">pluralistic consequentialism</button> (such as G. E. Moore’s ideal utilitarianism, which treats beauty and equality or desert as intrinsic goods) - saving ethics from crude hedonism, while making measurement dramatically harder.</p>
             </aside>
 
-            <h3>Pillar 2: How Is Well-Being Counted Up? Measurement, Memory, and Ignorance</h3>
+            <h3>2. Counting It Up</h3>
 
             <p data-block-id="b-29">So how is well-being, whatever that might be, supposed to be counted up? If results are supposed to be what make an act right, then it’s results that have to be compared with one another. And comparing things takes something like arithmetic. Pleasure here, pain there, now and later, likely and unlikely. Bentham thought this could actually be done, if done with real care. Plenty of others doubted that what matters most about a person’s experience can even be measured that way. Still others ask whether one kind of pleasure can be added to another. Even Henry Sidgwick admitted that a single person comparing their own pleasures and pains struggles to gauge intensity reliably.</p>
             <audio class="para-audio" data-para="b-29" preload="none"></audio>
@@ -1543,20 +1546,20 @@
               <p class="callout-title" data-block-id="b-30"><strong>Peak-End Rule, Duration Neglect, and Treadmills</strong></p>
               <figure class="portrait portrait-left">
                 <div class="portrait-frame">
-                  <img src="media/portraits/kahneman-L.webp" alt="Watercolor portrait of Daniel Kahneman">
+                  <a class="portrait-link" href="https://en.wikipedia.org/wiki/Daniel_Kahneman" target="_blank" rel="noopener"><img src="media/portraits/kahneman-L.webp" alt="Watercolor portrait of Daniel Kahneman"></a>
                   <div class="portrait-fallback" aria-hidden="true">
                     <span class="portrait-monogram">DK</span>
                   </div>
                 </div>
               </figure>
               <p data-block-id="b-31"><strong>Lived vs. Remembered Utility:</strong> Daniel Kahneman defines <button type="button" class="term-chip" data-term="objective happiness">objective happiness</button> as the average of instant utility over time, scored moment by moment on a good-versus-bad scale with a natural zero point. Most surveys instead capture <button type="button" class="term-chip" data-term="remembered utility">remembered utility</button>, which follows the <button type="button" class="term-chip" data-term="peak-end rule">Peak-End rule</button>: memory weights the single most intense moment and the final moments while ignoring total length (<button type="button" class="term-chip" data-term="duration neglect">duration neglect</button>). In Kahneman and Redelmeier’s colonoscopy study (procedures ranging from 4 minutes to over an hour), remembered misery tracked peak and end pain rather than duration - leaving a consequentialist physician torn between minimizing lived pain or crafting a less painful memory.</p>
-              <p data-block-id="b-32"><strong>Adaptation &amp; Focusing Illusions:</strong> Forecasting future well-being also collides with the <button type="button" class="term-chip" data-term="hedonic treadmill">hedonic treadmill</button> (adapting back to baseline), the <button type="button" class="term-chip" data-term="satisfaction treadmill">satisfaction treadmill</button> (raising one’s internal bar), and the <button type="button" class="term-chip" data-term="focusing illusion">focusing illusion</button>: between 1970 and 1990, inflation-adjusted U.S. personal income quadrupled from $4,000 to $16,000 while average happiness barely budged.</p>
+              <p data-block-id="b-32"><strong>Adaptation &amp. Focusing Illusions:</strong> Forecasting future well-being also collides with the <button type="button" class="term-chip" data-term="hedonic treadmill">hedonic treadmill</button> (adapting back to baseline), the <button type="button" class="term-chip" data-term="satisfaction treadmill">satisfaction treadmill</button> (raising one’s internal bar), and the <button type="button" class="term-chip" data-term="focusing illusion">focusing illusion</button>: between 1970 and 1990, inflation-adjusted U.S. personal income quadrupled from $4,000 to $16,000 while average happiness barely budged.</p>
             </aside>
 
             <p data-block-id="b-33">Even if memory and adaptation did not distort personal forecasts, public policy hits a brick wall of <button type="button" class="term-chip" data-term="private information">private information</button> and <button type="button" class="term-chip" data-term="planner ignorance">planner ignorance</button>. State planners cannot see inside citizens’ heads to know their true values or innate abilities, and central command planning requires vastly more information than market prices just to coordinate ordinary choices. Across nations, national income tracks closely with both human rights and equality, making it nearly impossible to untangle which lever actually drove well-being.</p>
             <audio class="para-audio" data-para="b-33" preload="none"></audio>
 
-            <h3>Pillar 3: Who Counts? Aggregation, Equality, and the Separateness of Persons</h3>
+            <h3>3. Who Counts?</h3>
 
             <p data-block-id="b-34">Who counts? Everyone, together as one. Your happiness gets added into the total, right next to everybody else’s. A friend doesn’t count more than a stranger, and a fellow citizen doesn’t count for more than a foreigner. Critics have asked whether this kind of blunt tally can really do justice to each of the separate persons who are added into it.</p>
             <audio class="para-audio" data-para="b-34" preload="none"></audio>
@@ -1604,7 +1607,7 @@
               <p data-block-id="b-39"><strong>The Utilitarian Verdict:</strong> Pure total maximizing commands Mary to hand every single cent to cheerful Sheila and leave Gloria empty-handed - inviting the specter of a “utility monster” who absorbs everyone else’s resources simply by being more efficient at converting wealth into pleasure.</p>
             </aside>
 
-            <h3>Pillar 4: One Act at a Time - Constraints, Negative Responsibility, and Deliberation</h3>
+            <h3>4. One Act at a Time</h3>
 
             <p data-block-id="b-40">What do you do with the total, once you have it? You act on it, say the utilitarians, one act at a time. The question you’re supposed to ask at any moment of choice is which available act is going to leave the most well-being behind. There’s no categorical list of forbidden acts to reference, and no special exception for those uncomfortable cases where following a preordained rule might feel better. Critics have asked whether anyone could run that kind of calculation in the middle of a real afternoon. And they wonder what becomes of something like a promise, once it’s just one more input for the sum total.</p>
             <audio class="para-audio" data-para="b-40" preload="none"></audio>
@@ -1615,10 +1618,10 @@
             <aside class="callout-box">
               <p class="callout-title" data-block-id="b-42"><strong>Horror at the Transplant Ward vs. Deontological Constraints</strong></p>
               <p data-block-id="b-43"><strong>The Deontological Objection:</strong> Harvesting a healthy visitor’s organs or framing an innocent prisoner strikes commonsense morality as monstrous regardless of how cleanly the five-for-one arithmetic works out.</p>
-              <p data-block-id="b-44"><strong>Three Consequentialist Replies:</strong> Consequentialists respond in one of three ways: (1) deny that killing Chuck maximizes good once hospital trust collapses; (2) bite the bullet if secrecy truly holds; or (3) dismiss gut horror as an evolutionary habit misfiring in freak cases. By contrast, <button type="button" class="term-chip" data-term="moderate deontology">moderate deontology</button> treats rules against killing, lying, and breaking promises as genuine <button type="button" class="term-chip" data-term="constraints">constraints</button> - barriers that carry intrinsic weight (tracking consent, as in leg amputation, and self-defense) unless stakes cross a genuinely high threshold.</p>
+              <p data-block-id="b-44"><strong>Three Consequentialist Replies:</strong> Consequentialists respond in one of three ways: (1) deny that killing Chuck maximizes good once hospital trust collapses; (2) bite the bullet if secrecy truly holds. Or (3) dismiss gut horror as an evolutionary habit misfiring in freak cases. By contrast, <button type="button" class="term-chip" data-term="moderate deontology">moderate deontology</button> treats rules against killing, lying, and breaking promises as genuine <button type="button" class="term-chip" data-term="constraints">constraints</button> - barriers that carry intrinsic weight (tracking consent, as in leg amputation, and self-defense) unless stakes cross a genuinely high threshold.</p>
             </aside>
 
-            <p data-block-id="b-45">Consequentialism’s sharpest counterpunch is <button type="button" class="term-chip" data-term="negative responsibility">negative responsibility</button>: it assigns zero intrinsic weight to the divide between actively doing harm and merely allowing preventable harm. If Mary walks past a car crash without calling an ambulance, she is morally accountable for the preventable harm; apply that same logic to Friday night, and buying a movie ticket instead of donating to save a child’s life becomes morally forbidden - the <button type="button" class="term-chip" data-term="demandingness">demandingness</button> objection.</p>
+            <p data-block-id="b-45">Consequentialism’s sharpest counterpunch is <button type="button" class="term-chip" data-term="negative responsibility">negative responsibility</button>: it assigns zero intrinsic weight to the divide between actively doing harm and merely allowing preventable harm. If Mary walks past a car crash without calling an ambulance, she is morally accountable for the preventable harm. Apply that same logic to Friday night, and buying a movie ticket instead of donating to save a child’s life becomes morally forbidden - the <button type="button" class="term-chip" data-term="demandingness">demandingness</button> objection.</p>
             <audio class="para-audio" data-para="b-45" preload="none"></audio>
 
             <p data-block-id="b-46">To rescue everyday rules and personal ties, consequentialists explore several refinements - each with its own friction:</p>
@@ -1626,7 +1629,7 @@
 
             <ul class="reading-list">
               <li data-block-id="b-47"><strong>Rule, Motive, and Global Consequentialism:</strong> Rule consequentialism judges acts by optimal rules, facing either “rule worship” (obeying a rule when breaking it does more good) or collapsing back into act consequentialism once exceptions are added. Motive consequentialism (John dressing with dignity for his ex-wife’s wedding) and global consequentialism (Alice lovingly urging her aunt to exercise, accidentally breaking her leg) evaluate motives, rules, and acts separately. Day to day, act utilitarians rely on habit-driven secondary rules with priority rankings - though Sidgwick warned that an “esoteric” elite openly permitting expedient lies could erode public trust.</li>
-              <li data-block-id="b-48"><strong>Objective vs. Subjective Consequentialism &amp; Moral Luck:</strong> Objective consequentialism judges rightness by actual outcomes; subjective consequentialism judges by expected or foreseen effects. Driver defends the objective standard against <button type="button" class="term-chip" data-term="moral luck">moral luck</button> (Mary speeding and hitting a child vs. Albert speeding five minutes earlier with no harm) by separating right/wrong from praiseworthy/blameworthy.</li>
+              <li data-block-id="b-48"><strong>Objective vs. Subjective Consequentialism &amp. Moral Luck:</strong> Objective consequentialism judges rightness by actual outcomes. Subjective consequentialism judges by expected or foreseen effects. Driver defends the objective standard against <button type="button" class="term-chip" data-term="moral luck">moral luck</button> (Mary speeding and hitting a child vs. Albert speeding five minutes earlier with no harm) by separating right/wrong from praiseworthy/blameworthy.</li>
               <li data-block-id="b-49"><strong>Sophisticated Consequentialism vs. Action Guidance:</strong> Peter Railton argues you need not think like a utility calculator to live a life that maximizes good - Juan can love his wife Linda from the heart rather than checking an Oxfam spreadsheet. Yet Paul Hurley counters with the <button type="button" class="term-chip" data-term="action-guidance problem">action-guidance problem</button>: if Juan’s objectively right act is donating to Oxfam, telling him not to deliberate by that standard leaves morality oddly mute right when he decides.</li>
               <li data-block-id="b-50"><strong>Satisficing, Actualism, and Possibilism:</strong> Satisficing permits any “good enough” act (easing demandingness, though still failing to block harvesting Chuck). When facing known weakness of will - as in Jackson and Pargetter’s Professor Procrastinate, who knows he will never finish a promised book review - possibilists tell him to say yes because he can finish, whereas actualists tell him to say no to prevent the worst disaster.</li>
             </ul>
@@ -1639,7 +1642,7 @@
 
           <div class="check-card" id="check-2">
             <p class="check-label">Check 2</p>
-            <h3>In Kahneman and Redelmeier's colonoscopy study, what did patients' remembered misery track?</h3>
+            <h3>What did remembered misery track?</h3>
             <div class="check-options">
               <button type="button" class="check-option" onclick="selectCheckOption(2, 0, false)">It tracked only the total number of minutes each procedure actually lasted.</button>
               <button type="button" class="check-option" onclick="selectCheckOption(2, 1, true)">It tracked the single most intense moment and the final moments.</button>
@@ -1654,7 +1657,7 @@
           <div class="prose-measure">
             <h2>Utilitarianism in Public Life: Liberating Spotlight vs. Happy Conformity</h2>
 
-            <p data-block-id="b-53">Before rendering a final verdict, consequentialism deserves credit for its greatest public triumph: as a wrecking ball aimed at cruel, ungrounded tradition. By demanding observable evidence rather than appeals to rank or custom, Bentham and Mill challenged brutal criminal statutes and entrenched hierarchy. In <em>On Liberty</em>, Mill argued that social rules often reflect the likings of powerful groups whose stigma silences dissent; in <em>The Subjection of Women</em>, he turned that same scalpel onto marriage law, calling “superior to dependent” relations “the nursery of these vices of character.”</p>
+            <p data-block-id="b-53">Before rendering a final verdict, consequentialism deserves credit for its greatest public triumph: as a wrecking ball aimed at cruel, ungrounded tradition. By demanding observable evidence rather than appeals to rank or custom, Bentham and Mill challenged brutal criminal statutes and entrenched hierarchy. In <em>On Liberty</em>, Mill argued that social rules often reflect the likings of powerful groups whose stigma silences dissent. In <em>The Subjection of Women</em>, he turned that same scalpel onto marriage law, calling “superior to dependent” relations “the nursery of these vices of character.”</p>
             <audio class="para-audio" data-para="b-53" preload="none"></audio>
 
             <aside class="callout-box primary-quote">
@@ -1677,7 +1680,7 @@
                 <tr>
                   <th>Pillar</th>
                   <th>Core Question</th>
-                  <th>Key Thinkers &amp; Concepts</th>
+                  <th>Key Thinkers &amp. Concepts</th>
                   <th>Primary Fracture</th>
                 </tr>
               </thead>
@@ -1692,12 +1695,12 @@
                   <td data-block-id="b-62"><strong>2. Counting It Up</strong></td>
                   <td data-block-id="b-63">Can well-being be measured &amp; forecast?</td>
                   <td data-block-id="b-64">Sidgwick, Kahneman (Peak-End, duration neglect, treadmills), planner ignorance</td>
-                  <td data-block-id="b-65">Memory distorts the past; adaptation &amp; private info blind planners</td>
+                  <td data-block-id="b-65">Memory distorts the past. Adaptation &amp; private info blind planners</td>
                 </tr>
                 <tr>
                   <td data-block-id="b-66"><strong>3. Who Counts?</strong></td>
                   <td data-block-id="b-67">How do we sum across separate lives?</td>
-                  <td data-block-id="b-68">Total vs. average, Bentham (“count for one”), Driver, Kagan, Rawls, Sen &amp; Williams, Hampshire</td>
+                  <td data-block-id="b-68">Total vs. average, Bentham (“count for one”), Driver, Kagan, Rawls, Sen &amp. Williams, Hampshire</td>
                   <td data-block-id="b-69">Impersonal sums sacrifice individuals and erase special ties</td>
                 </tr>
                 <tr>
