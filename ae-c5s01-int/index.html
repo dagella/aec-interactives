@@ -1282,6 +1282,10 @@
     a.portrait-link { display:block; text-decoration:none; border:0; }
     a.portrait-link:hover img { outline: 2px solid var(--term-accent); outline-offset: 3px; }
             .masthead .corner { top:50% !important; bottom:auto !important; transform:translateY(-50%) !important; }
+        .tracker-reset { margin-top: .6rem; background: none; border: 1px solid var(--primary); color: var(--primary); padding: .35rem .7rem; font: inherit; font-size: .85rem; cursor: pointer; min-height: 36px; }
+    .tracker-reset:hover { background: var(--hl-burgundy); }
+        a.case-link { color: var(--term-accent); font-weight: 700; text-decoration: none; }
+    a.case-link:hover { background-color: var(--hl-teal); }
     </style>
 </head>
 <body>
@@ -1340,7 +1344,7 @@
               <div class="slider-group">
                 <label for="speed-slider">Vehicle Speed (15 to 50 mph)</label>
                 <div class="slider-wrap">
-                  <input type="range" id="speed-slider" min="15" max="50" step="1" value="25" oninput="updateStoppingFigure(this.value)">
+                  <input type="range" id="speed-slider" min="15" max="50" step="1" value="25" oninput="updateStoppingFigure(this.value, true)">
                   <span class="speed-readout" id="speed-mph-out">25 mph</span>
                 </div>
               </div>
@@ -1510,7 +1514,7 @@
 
         <section data-section-title="Four Things">
           <div class="prose-measure">
-            <h2>Four Things: The Four Pillars Under Stress</h2>
+            <h2>Four Things</h2>
 
             <p data-block-id="b-19">Once everyone’s good is on the table, consequentialism’s compact claim breaks into four distinct questions - four pillars that test what holds up and what fractures when morality judges every act solely by its results.</p>
             <audio class="para-audio" data-para="b-19" preload="none"></audio>
@@ -1586,7 +1590,7 @@
             <div class="slider-group">
               <label for="share-slider">Share of $100 given to Sunny Sheila: <span id="share-out" class="mono-num">$50</span></label>
               <div class="slider-wrap">
-                <input type="range" id="share-slider" min="0" max="100" step="1" value="50" oninput="updateSharing(this.value)">
+                <input type="range" id="share-slider" min="0" max="100" step="1" value="50" oninput="updateSharing(this.value, true)">
               </div>
             </div>
             <div class="metrics-strip">
@@ -1656,7 +1660,7 @@
 
         <section data-section-title="Utilitarianism in Public Life">
           <div class="prose-measure">
-            <h2>Utilitarianism in Public Life: Liberating Spotlight vs. Happy Conformity</h2>
+            <h2>Utilitarianism in Public Life</h2>
 
             <p data-block-id="b-53">Before rendering a final verdict, consequentialism deserves credit for its greatest public triumph: as a wrecking ball aimed at cruel, ungrounded tradition. By demanding observable evidence rather than appeals to rank or custom, Bentham and Mill challenged brutal criminal statutes and entrenched hierarchy. In <em>On Liberty</em>, Mill argued that social rules often reflect the likings of powerful groups whose stigma silences dissent. In <em>The Subjection of Women</em>, he turned that same scalpel onto marriage law, calling “superior to dependent” relations “the nursery of these vices of character.”</p>
             <audio class="para-audio" data-para="b-53" preload="none"></audio>
@@ -1664,7 +1668,8 @@
             <aside class="callout-box primary-quote">
               <p class="callout-title" data-block-id="b-54"><strong>Mill on Custom vs. the Old Order Amish Clash</strong></p>
               <p class="quote-text" data-block-id="b-55">John Stuart Mill (<em>On Liberty</em>): <em>“Where the traditions or customs of other people are the rule of conduct, there is wanting one of the principal ingredients of human happiness.”</em></p>
-              <p data-block-id="b-56"><strong>Policy Case (Amy Gutmann):</strong> When happy conformity collides with freedom - as when Old Order Amish parents deny secondary schooling to train children for traditional vocations - the children grow up as happy and secure as peers, yet less free to choose other lives. A consistent utilitarian could deny any need for secondary schooling there, whereas rights theorists defend education as expanding future rational choice. Even Mill warned in <em>On Liberty</em> that an all-absorbing bureaucracy leaves citizens unable to check state power.</p>
+              <figure class="portrait portrait-right"><a class="portrait-link" href="https://en.wikipedia.org/wiki/Amy_Gutmann" target="_blank" rel="noopener"><img src="media/portraits/gutmann-R.webp" alt="Watercolor portrait of Amy Gutmann"></a><figcaption>Amy Gutmann</figcaption></figure>
+            <p data-block-id="b-56"><strong>Policy Case:</strong> When happy conformity collides with freedom - as when <a class="case-link" href="https://en.wikipedia.org/wiki/Wisconsin_v._Yoder" target="_blank" rel="noopener">Old Order Amish parents</a> deny secondary schooling to train children for traditional vocations - the children grow up as happy and secure as peers, yet less free to choose other lives. A consistent utilitarian could deny any need for secondary schooling there, whereas rights theorists defend education as expanding future rational choice. Even Mill warned in <em>On Liberty</em> that an all-absorbing bureaucracy leaves citizens unable to check state power.</p>
             </aside>
 
             <p data-block-id="b-57">Each of these four questions is a place where consequentialism’s friends and critics part ways, and each one has a long history of people on both sides trying to work it out in earnest. Checking real-world outcomes fixes a broken traffic rule in a school zone and clears away arbitrary prejudice. Yet judging solely by results cannot carry morality all by itself: defining, measuring, summing, and acting on well-being forces deep collisions with justice, personal ties, and self-directed freedom.</p>
@@ -1672,8 +1677,8 @@
           </div>
         </section>
 
-        <section data-section-title="The Four Pillars of Consequentialism">
-          <h2>The Four Pillars of Consequentialism</h2>
+        <section data-section-title="Four Pillars of Consequentialism">
+          <h2>Four Pillars of Consequentialism</h2>
 
           <div class="table-wrap">
             <table class="pillars-table">
@@ -1799,6 +1804,7 @@
           <div class="tracker-row"><span>Activities done</span><span class="mono-num" id="trk-acts">0 / 0</span></div>
           <div class="tracker-row"><span>Sources opened</span><span class="mono-num" id="trk-books">0 / 0</span></div>
         </div>
+        <button type="button" class="tracker-reset" onclick="resetTracker()">Reset progress</button>
 
         <div class="rail-actions">
           <button type="button" class="btn btn-compact" id="notepad-toggle" aria-expanded="false" onclick="toggleNotepad()">Notes</button>
@@ -1945,8 +1951,8 @@
       updateStoppingFigure(mph);
     }
 
-    function updateStoppingFigure(rawMph) {
-      trackActivity('fig1-slider');
+    function updateStoppingFigure(rawMph, userAction) {
+      if (userAction) trackActivity('fig1-slider');
       stopMph = Math.max(15, Math.min(50, Number(rawMph) || 25)); replayStop();
       const mph = Math.max(15, Math.min(50, Number(rawMph) || 25));
       const fps = mph * 5280 / 3600;
@@ -2618,6 +2624,10 @@
     function trackActivity(id) { const t = loadTracker(); addUnique(t.activities, id); saveTracker(t); renderTracker(); }
     function trackBook(id) { const t = loadTracker(); addUnique(t.books, id); saveTracker(t); renderTracker(); }
     function trackFocusLoss() { const t = loadTracker(); t.focusLoss = (t.focusLoss || 0) + 1; saveTracker(t); }
+    function resetTracker() {
+      if (!confirm('Reset your progress for this section? Highlights and notes are kept.')) return;
+      const t = loadTracker(); t.terms = []; t.activities = []; t.books = []; t.focusLoss = 0; saveTracker(t); renderTracker();
+    }
     function renderTracker() {
       const t = loadTracker();
       const a = document.getElementById('trk-terms'); if (a) a.textContent = t.terms.length + ' / ' + TOTAL_TERMS;
@@ -2640,8 +2650,8 @@
       for (let s = 0; s <= 100; s++) { const v = SHEILA(s) + GLORIA(s); if (v > bestVal) { bestVal = v; best = s; } }
       return best;
     })();
-    function updateSharing(raw) {
-      trackActivity('share-slider');
+    function updateSharing(raw, userAction) {
+      if (userAction) trackActivity('share-slider');
       const s = Math.max(0, Math.min(100, Number(raw)));
       const u1 = SHEILA(s), u2 = GLORIA(100 - s), tot = u1 + u2;
       const shareOut = document.getElementById('share-out'); if (shareOut) shareOut.textContent = '$' + s;
